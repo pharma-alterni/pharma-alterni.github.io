@@ -2,12 +2,14 @@
 const $ = (s) => document.querySelector(s);
 const CHAR = Object.fromEntries(GAME_DATA.characters.map(c => [c.id, c]));
 const MODES = {
-  story: "物語モード：助け舟を使いながら、時代の物語を読み進めます。",
-  study: "学習モード：助け舟なし。3択の知識確認と詳しい解説で確かめます。",
-  exercise: "演習モード：助け舟あり。判断の正確さで評価が決まります。"
+  story: "物語モード：助け舟を使いながら読み進めます。",
+  study: "学習モード：助け舟なし。知識確認と解説で確かめます。",
+  exercise: "演習モード：助け舟あり。判断の正確さで評価します。"
 };
 const CHAPTER_NUM = ["第一章","第二章","第三章","第四章","第五章","第六章","第七章","最終章"];
 const EP_NUM = ["第一話","第二話","第三話","第四話","第五話"];
+/* 灰原の解説の切り出し（学習内容はそのまま、口調だけ付ける） */
+const HAIBARA_INTRO = ["いい？", "覚えておいて。", "ここが要点よ。", "博士の資料とも一致するわ。", "最後に確認よ。"];
 /* 章ごとの導入と結び（物語の起承転結） */
 const CHAPTER_FRAME = [
   { open:"1928年、ロンドン。偶然の発見が、感染症と戦う人類の切り札になる——その始まりの培養皿が、いま目の前にある。", close:"アオカビの小さな阻止円から始まった物語は、抗菌薬の時代を切り開いた。だが、耐性菌との戦いは今も続いている。" },
@@ -31,7 +33,7 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=4`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=5`; }
 /* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
 const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
@@ -65,7 +67,39 @@ function buildChapter(ci) {
   const steps = [];
   let n = 0;
   const add = (s) => { s.id = "s" + (n++); steps.push(s); return s; };
-  const line = (o) => add(Object.assign({ type: "line" }, o));
+  /* 長い文章は文の切れ目でページ分けし、テキストボックスに収める */
+  const splitText = (text) => {
+    const limit = window.innerWidth <= 900 ? 64 : 118;
+    if (!text || text.length <= limit) return [text];
+    const parts = text.match(/[^。！？]+[。！？]?/g) || [text];
+    const chunks = []; let cur = "";
+    const pushLong = (part) => {
+      const clauses = part.match(/[^、]+、?/g) || [part];
+      clauses.forEach(cl => {
+        if (cur && (cur + cl).length > limit) { chunks.push(cur); cur = cl; }
+        else cur += cl;
+        while (cur.length > limit + 18) { chunks.push(cur.slice(0, limit)); cur = cur.slice(limit); }
+      });
+    };
+    parts.forEach(part => {
+      if (part.length > limit) { const combined = cur + part; cur = ""; pushLong(combined); }
+      else if (cur && (cur + part).length > limit) { chunks.push(cur); cur = part; }
+      else cur += part;
+    });
+    if (cur) chunks.push(cur);
+    return chunks.length ? chunks : [text];
+  };
+  const line = (o) => {
+    const chunks = splitText(o.text);
+    let first = null;
+    chunks.forEach((chunk, i) => {
+      const step = Object.assign({}, o, { type: "line", text: chunk });
+      if (i > 0) { delete step.card; delete step.delta; }
+      const added = add(step);
+      if (!first) first = added;
+    });
+    return first;
+  };
   const pair = (a, b, exprA, exprB) => [
     { id: a, expr: exprA || "normal", pos: "left" },
     { id: b, expr: exprB || "normal", pos: "right" }
@@ -94,13 +128,13 @@ function buildChapter(ci) {
         bg: good ? (era.bg_map.success[ei % era.bg_map.success.length]) : (era.bg_map.fail[ei % era.bg_map.fail.length]),
         chars: pair(a1, a2, good ? "smile" : "tense", good ? "smile" : "tense"),
         speaker: a1, ep: ei, delta: good ? { eff: 8, safe: 6, trust: 6, health: 6, score: 20 } : { eff: -10, safe: -12, trust: -10, health: -8, score: 0 },
-        text: good ? (CHAR[a1].quote_smile || "その判断で、道が開けた。") : "まずい……その手は、状況を悪くしてしまった。"
+        text: good ? CHAR[a1].quote_smile : CHAR[a1].quote_bad
       });
       line({ bg: good ? (era.bg_map.success[(ei + 1) % era.bg_map.success.length]) : (era.bg_map.ripple[ei % era.bg_map.ripple.length]),
         chars: [{ id: "haibara", expr: good ? "smile" : "tense", pos: "left" }, { id: "conan", expr: good ? "smile" : "tense", pos: "right" }],
-        speaker: "haibara", ep: ei, text: turn.exam_point });
+        speaker: "haibara", ep: ei, text: HAIBARA_INTRO[ei % HAIBARA_INTRO.length] + turn.exam_point });
       line({ bg: epBg2, chars: [{ id: "haibara", expr: "normal", pos: "left" }, { id: "conan", expr: good ? "smile" : "normal", pos: "right" }],
-        speaker: "conan", ep: ei, text: good ? turn.blue_pen : turn.red_pen });
+        speaker: "conan", ep: ei, text: good ? ("よし、ここを押さえようぜ。" + turn.blue_pen) : ("待て、ここが罠だ。" + turn.red_pen) });
       return { first: first.id, last: steps[steps.length - 1].id };
     });
     choice.options = turn.chips.map((chip, idx) => ({ label: chip, good: idx !== turn.bad_chip_idx, next: branches[idx].first, last: branches[idx].last }));
@@ -186,11 +220,13 @@ function showChapterCard(card, done) {
   $("#chapterCardTitle").textContent = card.title;
   $("#chapterCardSub").textContent = card.sub || "";
   const el = $("#chapterCard"); el.classList.remove("hidden");
-  const close = () => { el.classList.add("hidden"); el.removeEventListener("click", close); done(); };
+  $("#screenGame").classList.add("card-open");
+  const close = () => { el.classList.add("hidden"); $("#screenGame").classList.remove("card-open"); el.removeEventListener("click", close); done(); };
   el.addEventListener("click", close);
   setTimeout(() => { if (!el.classList.contains("hidden")) close(); }, 2600);
 }
 function renderLine(s) {
+  $("#screenGame").classList.remove("choice-open");
   const plate = $("#namePlate");
   if (s.speaker) { plate.textContent = CHAR[s.speaker].name; plate.classList.remove("hidden"); }
   else plate.classList.add("hidden");
@@ -204,8 +240,10 @@ function renderLine(s) {
   }
   markRead(s);
 }
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 function typeText(text) {
   clearInterval(typeTimer); typing = true;
+  if (REDUCED_MOTION.matches) { fullText = text; finishTyping(); return; }
   const body = $("#textBody"); body.textContent = "";
   $("#nextMark").style.opacity = "0";
   let i = 0;
@@ -247,16 +285,16 @@ function prevPage() {
 }
 function renderChoice(s) {
   const plate = $("#namePlate"); plate.classList.add("hidden");
-  $("#textBody").textContent = s.turn.prompt_hint;
-  $("#textBody").classList.add("narration");
+  $("#screenGame").classList.add("choice-open");
   fullText = s.turn.prompt_hint; typing = false;
-  $("#choiceLead").textContent = s.turn.prompt_hint;
+  $("#choiceLead").innerHTML =
+    `<span class="choice-crisis">${esc(s.turn.crisis.replace(/^第\d+局\s*/, ""))}</span>` +
+    `<span class="choice-ask">どうする？</span>`;
   const list = $("#choiceList"); list.innerHTML = "";
-  const order = s.options.map((o, i) => i);
-  order.forEach(i => {
-    const o = s.options[i];
+  s.options.forEach((o, i) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "choice-btn"; b.textContent = o.label;
+    b.style.setProperty("--i", i);
     if (G.narrowed[s.id] && !o.good) b.disabled = true;
     b.addEventListener("click", () => chooseOption(s, o));
     list.appendChild(b);
@@ -314,13 +352,17 @@ function openHelp() {
   openModal("助け舟", `
     <div class="help-grid">
       <button type="button" class="help-card" data-help="hotline" ${used.hotline ? "disabled" : ""}>
-        <h4>参謀ホットライン</h4><p>この時代の参謀に電話して、助言を聞く。</p></button>
+        <span class="help-seal" aria-hidden="true">電</span>
+        <h4>参謀ホットライン</h4><p>この時代の参謀に電話して、助言を聞く。${used.hotline ? '<br><span class="help-used">使用済み</span>' : ""}</p></button>
       <button type="button" class="help-card" data-help="narrow" ${used.narrow ? "disabled" : ""}>
-        <h4>選択肢の絞り込み</h4><p>誤った選択肢を1つ消す。</p></button>
+        <span class="help-seal" aria-hidden="true">絞</span>
+        <h4>選択肢の絞り込み</h4><p>誤った選択肢を1つ消す。${used.narrow ? '<br><span class="help-used">使用済み</span>' : ""}</p></button>
       <button type="button" class="help-card" data-help="audience" ${used.audience ? "disabled" : ""}>
-        <h4>学会・世論動向照会</h4><p>専門家と世論がどの選択を支持するかを見る。</p></button>
+        <span class="help-seal" aria-hidden="true">世</span>
+        <h4>学会・世論動向照会</h4><p>専門家と世論がどの選択を支持するかを見る。${used.audience ? '<br><span class="help-used">使用済み</span>' : ""}</p></button>
       <button type="button" class="help-card" data-help="trump" ${used.trump ? "disabled" : ""}>
-        <h4>眠りの小五郎</h4><p>切り札の推理で、核心を突く。</p></button>
+        <span class="help-seal" aria-hidden="true">眠</span>
+        <h4>眠りの小五郎</h4><p>切り札の推理で、核心を突く。${used.trump ? '<br><span class="help-used">使用済み</span>' : ""}</p></button>
     </div>`);
   document.querySelectorAll("[data-help]").forEach(b => b.addEventListener("click", () => useHelp(b.dataset.help)));
 }
@@ -334,8 +376,8 @@ function useHelp(kind) {
   if (kind === "audience") {
     const aud = s.turn.audience;
     openModal("学会・世論動向照会", s.options.map((o, i) => `
-      <p>${esc(o.label)}</p>
-      <div class="audience-bar"><div class="track"><div class="fill" style="width:${aud[i]}%"></div></div><b>${aud[i]}%</b></div>`).join(""));
+      <div class="audience-row"><p>${esc(o.label)}</p>
+      <div class="audience-bar"><div class="track"><div class="fill" style="width:${aud[i]}%"></div></div><b>${aud[i]}%</b></div></div>`).join(""));
     return;
   }
   if (kind === "trump") {
@@ -371,7 +413,9 @@ function useHelp(kind) {
 function openModal(title, html) {
   $("#modalTitle").textContent = title;
   $("#modalBody").innerHTML = html;
+  $("#modalBody").scrollTop = 0;
   $("#modal").classList.remove("hidden");
+  $("#modalClose").focus({ preventScroll: true });
 }
 function closeModal() { $("#modal").classList.add("hidden"); }
 function snapshot() {
@@ -412,6 +456,26 @@ function openSaveLoad(kind) {
     }
   }));
 }
+function openGameMenu() {
+  openModal("メニュー", `
+    <div class="game-menu-list">
+      <button type="button" class="menu-btn" data-gm="log"><span class="menu-label">ログ</span><span class="menu-en">LOG</span></button>
+      <button type="button" class="menu-btn" data-gm="auto"><span class="menu-label">オート${G && G.auto ? "（再生中）" : ""}</span><span class="menu-en">AUTO</span></button>
+      <button type="button" class="menu-btn" data-gm="skip"><span class="menu-label">スキップ</span><span class="menu-en">SKIP</span></button>
+      <button type="button" class="menu-btn" data-gm="save"><span class="menu-label">セーブ</span><span class="menu-en">SAVE</span></button>
+      <button type="button" class="menu-btn" data-gm="load"><span class="menu-label">ロード</span><span class="menu-en">LOAD</span></button>
+      <button type="button" class="menu-btn" data-gm="settings"><span class="menu-label">設定</span><span class="menu-en">SETTINGS</span></button>
+    </div>`);
+  document.querySelectorAll("[data-gm]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.gm;
+    if (k === "log") openLog();
+    else if (k === "auto") { closeModal(); toggleAuto(); }
+    else if (k === "skip") { closeModal(); skipRead(); }
+    else if (k === "save") openSaveLoad("save");
+    else if (k === "load") openSaveLoad("load");
+    else if (k === "settings") openSettings();
+  }));
+}
 function openLog() {
   if (!G || !G.log.length) { openModal("ログ", "<p>まだ記録がありません。</p>"); return; }
   openModal("ログ", G.log.map(l => l.speaker
@@ -421,13 +485,23 @@ function openLog() {
 }
 function openSettings() {
   openModal("設定", `
-    <div class="setting-row"><label>文字の速さ</label><input type="range" id="setSpeed" min="4" max="58" value="${settings.textSpeed}"></div>
-    <div class="setting-row"><label>オートの待ち時間</label><input type="range" id="setAuto" min="600" max="4000" step="200" value="${settings.autoWait}"></div>
-    <div class="setting-row"><label>文字の大きさ</label><input type="range" id="setFont" min="92" max="140" step="4" value="${settings.fontSize}"></div>
-    <div class="setting-row"><label>進行記録を消す</label><button type="button" class="head-btn" id="setReset">初期化</button></div>`);
-  $("#setSpeed").addEventListener("input", e => { settings.textSpeed = Number(e.target.value); saveSettings(); });
-  $("#setAuto").addEventListener("input", e => { settings.autoWait = Number(e.target.value); saveSettings(); });
-  $("#setFont").addEventListener("input", e => { settings.fontSize = Number(e.target.value); saveSettings(); applyFont(); });
+    <div class="setting-row"><div class="setting-text"><label for="setSpeed">文字の速さ</label><small>文章が表示される速さ</small></div>
+      <div class="setting-control"><input type="range" id="setSpeed" min="4" max="58" value="${settings.textSpeed}"><span class="setting-value" id="valSpeed"></span></div></div>
+    <div class="setting-row"><div class="setting-text"><label for="setAuto">オートの待ち時間</label><small>オート再生で次の文章へ進むまで</small></div>
+      <div class="setting-control"><input type="range" id="setAuto" min="600" max="4000" step="200" value="${settings.autoWait}"><span class="setting-value" id="valAuto"></span></div></div>
+    <div class="setting-row"><div class="setting-text"><label for="setFont">文字の大きさ</label><small>会話文の文字サイズ</small></div>
+      <div class="setting-control"><input type="range" id="setFont" min="92" max="140" step="4" value="${settings.fontSize}"><span class="setting-value" id="valFont"></span></div></div>
+    <div class="setting-row"><div class="setting-text"><label>進行記録を消す</label><small>クリアした章と話の記録を初期化する</small></div>
+      <button type="button" class="head-btn" id="setReset">初期化</button></div>`);
+  const syncVals = () => {
+    $("#valSpeed").textContent = settings.textSpeed >= 58 ? "一瞬" : settings.textSpeed;
+    $("#valAuto").textContent = (settings.autoWait / 1000).toFixed(1) + "秒";
+    $("#valFont").textContent = settings.fontSize + "%";
+  };
+  syncVals();
+  $("#setSpeed").addEventListener("input", e => { settings.textSpeed = Number(e.target.value); saveSettings(); syncVals(); });
+  $("#setAuto").addEventListener("input", e => { settings.autoWait = Number(e.target.value); saveSettings(); syncVals(); });
+  $("#setFont").addEventListener("input", e => { settings.fontSize = Number(e.target.value); saveSettings(); applyFont(); syncVals(); });
   $("#setReset").addEventListener("click", () => {
     progress = { cleared: {}, eps: {} }; store.set("pa_progress", progress);
     store.set("pa_read", {}); toast("進行記録を初期化しました"); buildChapters();
@@ -441,9 +515,9 @@ function buildChapters() {
   const cleared = Object.keys(progress.cleared).length;
   $("#chapterProgress").textContent = `クリアした章 ${cleared}`;
   $("#chapterGrid").innerHTML = GAME_DATA.eras.map((era, ci) => `
-    <div class="chapter-item" data-chapter="${ci}" role="button" tabindex="0">
+    <div class="chapter-item" data-chapter="${ci}" role="button" tabindex="0" style="--i:${ci}">
       <div class="thumb" style="background-image:url(${bgImg(era.main_bg)})">
-        <span class="era">${CHAPTER_NUM[ci]}　${esc(era.year)} ${esc(era.location)}</span>
+        <span class="era"><small>${CHAPTER_NUM[ci]}</small>${esc(era.year)} ${esc(era.location)}</span>
         ${progress.cleared[ci] ? '<span class="clear">クリア</span>' : ""}
       </div>
       <div class="body">
@@ -464,14 +538,16 @@ function buildChapters() {
   }));
 }
 function buildCast() {
-  $("#castGrid").innerHTML = GAME_DATA.characters.map(c => `
-    <div class="cast-card">
+  $("#castGrid").innerHTML = GAME_DATA.characters.map((c, i) => `
+    <div class="cast-card" style="--i:${Math.min(i, 14)}">
+      <span class="cast-no">No.${String(i + 1).padStart(2, "0")}</span>
       <img class="cast-face" src="${charImg(c.id, "normal")}" alt="${esc(c.name)}" loading="lazy">
       <div>
         <h3>${esc(c.name)}</h3>
         <p class="cast-org">${esc(c.org)}</p>
         <p class="cast-role">${esc(c.role)}</p>
         <p class="cast-bio">${esc(c.bio)}</p>
+        <p class="cast-spec">専門：${esc(c.specialty)}</p>
       </div>
     </div>`).join("");
 }
@@ -531,12 +607,18 @@ function init() {
   document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => showScreen("screenTitle")));
   $("#textBox").addEventListener("click", advance);
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (!$("#trumpLayer").classList.contains("hidden")) { $("#trumpLayer").classList.add("hidden"); return; }
+      if (!$("#modal").classList.contains("hidden")) { closeModal(); return; }
+    }
     if (!$("#screenGame").classList.contains("active")) return;
+    if (!$("#modal").classList.contains("hidden") || !$("#trumpLayer").classList.contains("hidden")) return;
     if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
     if (e.key === "ArrowLeft") prevPage();
   });
   $("#btnPrevPage").addEventListener("click", prevPage);
   $("#btnChapterList").addEventListener("click", () => { buildChapters(); showScreen("screenChapters"); });
+  $("#btnGameMenu").addEventListener("click", openGameMenu);
   $("#btnLog").addEventListener("click", openLog);
   $("#btnAuto").addEventListener("click", toggleAuto);
   $("#btnSkip").addEventListener("click", skipRead);

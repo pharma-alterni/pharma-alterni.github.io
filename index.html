@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>薬学時報 PHARMA ALTERNI</title>
 <meta name="description" content="薬学の歴史を巡る物語。参謀たちとともに、薬の真実を追う。">
-<link rel="stylesheet" href="css/style.css?v=4">
+<meta name="theme-color" content="#07090f">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <div id="app">
@@ -13,15 +14,18 @@
     <div class="title-bg" id="titleBg"></div>
     <div class="title-shade"></div>
     <div class="title-inner">
-      <p class="title-kicker">薬学の歴史を巡る物語</p>
-      <h1 class="title-logo"><span class="title-jp">薬学時報</span><span class="title-en">PHARMA ALTERNI</span></h1>
-      <p class="title-sub">時代を巡り、薬の真実を追う。真実はいつもひとつ。</p>
+      <div class="title-masthead">
+        <p class="title-kicker">薬学の歴史を巡る物語</p>
+        <h1 class="title-logo"><span class="title-jp">薬学時報</span><span class="title-en">PHARMA ALTERNI</span></h1>
+        <p class="title-era">1897 — 2026　全八章</p>
+      </div>
+      <p class="title-sub">時代を巡り、薬の真実を追う。<br>真実はいつもひとつ。</p>
       <nav class="title-menu" aria-label="メインメニュー">
-        <button type="button" class="menu-btn primary" id="btnNewGame">はじめから</button>
-        <button type="button" class="menu-btn" id="btnContinue">つづきから</button>
-        <button type="button" class="menu-btn" id="btnChapters">章選択</button>
-        <button type="button" class="menu-btn" id="btnCast">登場人物</button>
-        <button type="button" class="menu-btn" id="btnSettings">設定</button>
+        <button type="button" class="menu-btn primary" id="btnNewGame"><span class="menu-no">一</span><span class="menu-label">はじめから</span><span class="menu-en">NEW GAME</span></button>
+        <button type="button" class="menu-btn" id="btnContinue"><span class="menu-no">二</span><span class="menu-label">つづきから</span><span class="menu-en">CONTINUE</span></button>
+        <button type="button" class="menu-btn" id="btnChapters"><span class="menu-no">三</span><span class="menu-label">章選択</span><span class="menu-en">CHAPTERS</span></button>
+        <button type="button" class="menu-btn" id="btnCast"><span class="menu-no">四</span><span class="menu-label">登場人物</span><span class="menu-en">CAST</span></button>
+        <button type="button" class="menu-btn" id="btnSettings"><span class="menu-no">五</span><span class="menu-label">設定</span><span class="menu-en">SETTINGS</span></button>
       </nav>
       <div class="mode-select" role="radiogroup" aria-label="モード">
         <span class="mode-label">モード</span>
@@ -37,7 +41,7 @@
     <div class="page-bg"></div>
     <header class="page-head">
       <button type="button" class="head-btn" data-back="title">← タイトルへ</button>
-      <h2>章選択</h2>
+      <div class="page-head-title"><span class="head-kicker">CHAPTERS</span><h2>章選択</h2></div>
       <span class="head-note" id="chapterProgress"></span>
     </header>
     <div class="chapter-grid" id="chapterGrid"></div>
@@ -47,7 +51,7 @@
     <div class="page-bg"></div>
     <header class="page-head">
       <button type="button" class="head-btn" data-back="title">← タイトルへ</button>
-      <h2>登場人物</h2>
+      <div class="page-head-title"><span class="head-kicker">CAST</span><h2>登場人物</h2></div>
       <span class="head-note"></span>
     </header>
     <div class="cast-grid" id="castGrid"></div>
@@ -67,6 +71,7 @@
         <button type="button" class="head-btn" id="btnPrevPage">← 前ページ</button>
       </div>
       <div class="game-head-title" id="gameHeadTitle"></div>
+      <button type="button" class="head-btn game-menu-btn" id="btnGameMenu" aria-haspopup="dialog">メニュー</button>
       <div class="game-head-right">
         <button type="button" class="head-btn" id="btnLog">ログ</button>
         <button type="button" class="head-btn" id="btnAuto">オート</button>
@@ -83,7 +88,7 @@
     </div>
     <button type="button" id="btnHelp" class="help-btn">助け舟</button>
     <div id="choiceLayer" class="choice-layer hidden">
-      <p class="choice-lead" id="choiceLead">どうする？</p>
+      <div class="choice-lead" id="choiceLead"></div>
       <div class="choice-list" id="choiceList"></div>
     </div>
     <div id="textBox" class="text-box" role="button" tabindex="0" aria-label="次の文章へ">
@@ -107,9 +112,9 @@
       <p class="result-text" id="resultText"></p>
       <div class="result-stats" id="resultStats"></div>
       <div class="result-actions">
-        <button type="button" class="menu-btn primary" id="btnNextChapter">次の章へ</button>
-        <button type="button" class="menu-btn" id="btnResultChapters">章選択へ</button>
-        <button type="button" class="menu-btn" id="btnResultTitle">タイトルへ</button>
+        <button type="button" class="menu-btn primary" id="btnNextChapter"><span class="menu-label">次の章へ</span><span class="menu-en">NEXT</span></button>
+        <button type="button" class="menu-btn" id="btnResultChapters"><span class="menu-label">章選択へ</span><span class="menu-en">CHAPTERS</span></button>
+        <button type="button" class="menu-btn" id="btnResultTitle"><span class="menu-label">タイトルへ</span><span class="menu-en">TITLE</span></button>
       </div>
     </div>
   </section>
@@ -129,15 +134,15 @@
         <p class="trump-kicker">眠りの小五郎</p>
         <p class="trump-line">真実はいつもひとつ！</p>
         <p class="trump-hint" id="trumpHint"></p>
-        <button type="button" class="menu-btn primary" id="trumpClose">推理を受け取る</button>
+        <button type="button" class="menu-btn primary" id="trumpClose"><span class="menu-label">推理を受け取る</span></button>
       </div>
       <figure class="trump-fig right"><img id="trumpImgConan" alt="江戸川コナン"></figure>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 </div>
-<script src="js/data.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
