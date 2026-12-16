@@ -33,7 +33,7 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=9`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=10`; }
 /* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
 const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
