@@ -168,6 +168,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
 .agasa-hero{grid-column:1/-1}
 .agasa-note{margin-top:9px;color:var(--ink-dim);font-size:.84rem;line-height:1.75}
 .agasa-note b{color:var(--gold-bright);font-weight:700}
+.material-head{display:flex;gap:15px;align-items:flex-start;margin-bottom:16px}
+.material-head h3{font-family:var(--serif);font-size:1.1rem;letter-spacing:.05em}
+.material-item{border-top:1px solid var(--line-soft);padding:14px 0 6px}
+.material-item h4{font-family:var(--serif);font-size:1rem;letter-spacing:.04em;line-height:1.55}
 @media (max-width:900px){
   #screenCast .cast-grid{height:calc(100% - 126px)}
   .agasa-grid{grid-template-columns:1fr}

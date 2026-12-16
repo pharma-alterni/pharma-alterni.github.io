@@ -33,7 +33,7 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=8`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=9`; }
 /* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
 const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
@@ -547,6 +547,7 @@ function openSaveLoad(kind) {
 function openGameMenu() {
   openModal("メニュー", `
     <div class="game-menu-list">
+      <button type="button" class="menu-btn" data-gm="materials"><span class="menu-label">博士の資料</span><span class="menu-en">ARCHIVE</span></button>
       <button type="button" class="menu-btn" data-gm="log"><span class="menu-label">ログ</span><span class="menu-en">LOG</span></button>
       <button type="button" class="menu-btn" data-gm="auto"><span class="menu-label">オート${G && G.auto ? "（再生中）" : ""}</span><span class="menu-en">AUTO</span></button>
       <button type="button" class="menu-btn" data-gm="skip"><span class="menu-label">スキップ</span><span class="menu-en">SKIP</span></button>
@@ -556,13 +557,34 @@ function openGameMenu() {
     </div>`);
   document.querySelectorAll("[data-gm]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.gm;
-    if (k === "log") openLog();
+    if (k === "materials") openMaterials();
+    else if (k === "log") openLog();
     else if (k === "auto") { closeModal(); toggleAuto(); }
     else if (k === "skip") { closeModal(); skipRead(); }
     else if (k === "save") openSaveLoad("save");
     else if (k === "load") openSaveLoad("load");
     else if (k === "settings") openSettings();
   }));
+}
+function openMaterials() {
+  const ci = G ? G.ci : 0;
+  const era = GAME_DATA.eras[ci];
+  const hints = (era.advisor_hints && era.advisor_hints.agasa) || [];
+  openModal(`博士の資料　${CHAPTER_NUM[ci]}`, `
+    <div class="material-head">
+      <img class="cast-face" src="${charImg("agasa", "normal")}" alt="阿笠博士">
+      <div><h3>${esc(era.year)} ${esc(era.location)}</h3>
+      <p class="cast-role">${esc(era.title)}</p>
+      <p class="cast-bio">${esc(era.opening_exam_note)}</p>
+      <p class="agasa-note"><b>赤ペン</b>　${esc(era.opening_red)}</p>
+      <p class="agasa-note"><b>青ペン</b>　${esc(era.opening_blue)}</p></div>
+    </div>
+    ${era.turns.map(t => `<div class="material-item"><h4>${esc(t.crisis)}</h4>
+      <p class="cast-org">${esc(t.subjects.join("・"))}</p>
+      <p class="cast-bio">${esc(t.exam_point)}</p>
+      <p class="agasa-note"><b>赤ペン</b>　${esc(t.red_pen)}</p>
+      <p class="agasa-note"><b>青ペン</b>　${esc(t.blue_pen)}</p></div>`).join("")}
+    ${hints.map(h => `<p class="agasa-note"><b>博士の助言</b>　${esc(h)}</p>`).join("")}`);
 }
 function openLog() {
   if (!G || !G.log.length) { openModal("ログ", "<p>まだ記録がありません。</p>"); return; }
@@ -668,6 +690,7 @@ function buildAgasa() {
         <p class="cast-bio">${esc(era.opening_exam_note)}</p>
         <p class="agasa-note"><b>赤ペン</b>　${esc(era.opening_red)}</p>
         <p class="agasa-note"><b>青ペン</b>　${esc(era.opening_blue)}</p>
+        ${era.turns.map(t => `<p class="agasa-note"><b>${esc(t.crisis)}</b>（${esc(t.subjects.join("・"))}）<br>${esc(t.exam_point)}<br><b>赤ペン</b>　${esc(t.red_pen)}<br><b>青ペン</b>　${esc(t.blue_pen)}</p>`).join("")}
         ${hints.map(h => `<p class="agasa-note"><b>博士の助言</b>　${esc(h)}</p>`).join("")}
       </div>
     </div>`;
@@ -736,6 +759,7 @@ function init() {
   });
   $("#btnChapters").addEventListener("click", () => { buildChapters(); showScreen("screenChapters"); });
   $("#btnCast").addEventListener("click", () => showScreen("screenCast"));
+  $("#btnMaterials").addEventListener("click", openMaterials);
   $("#btnSettings").addEventListener("click", openSettings);
   document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => showScreen("screenTitle")));
   $("#textBox").addEventListener("click", advance);
