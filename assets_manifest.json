@@ -1,7 +1,7 @@
 {
   "project": "薬学時報 PHARMA ALTERNI",
-  "version": "2.1.0",
-  "architecture": "offline_single_html_with_assets_separation",
+  "version": "3.0.0",
+  "architecture": "novel_game_separated_files",
   "image_loader_fallback_order": [
     ".webp",
     "darkroom_fallback"

@@ -1,0 +1,540 @@
+"use strict";
+const $ = (s) => document.querySelector(s);
+const CHAR = Object.fromEntries(GAME_DATA.characters.map(c => [c.id, c]));
+const MODES = {
+  story: "物語モード：助け舟を使いながら、時代の物語を読み進めます。",
+  study: "学習モード：助け舟なし。3択の知識確認と詳しい解説で確かめます。",
+  exercise: "演習モード：助け舟あり。判断の正確さで評価が決まります。"
+};
+const CHAPTER_NUM = ["第一章","第二章","第三章","第四章","第五章","第六章","第七章","最終章"];
+const EP_NUM = ["第一話","第二話","第三話","第四話","第五話"];
+/* 章ごとの導入と結び（物語の起承転結） */
+const CHAPTER_FRAME = [
+  { open:"1928年、ロンドン。偶然の発見が、感染症と戦う人類の切り札になる——その始まりの培養皿が、いま目の前にある。", close:"アオカビの小さな阻止円から始まった物語は、抗菌薬の時代を切り開いた。だが、耐性菌との戦いは今も続いている。" },
+  { open:"1961年。薬は人を救うはずだった。その信頼が崩れたとき、社会は薬とどう向き合うのかを問われた。", close:"悲劇を繰り返さないための仕組みが、少しずつ形になった。安全は、祈りではなく制度で守るものになった。" },
+  { open:"1973年、東京。約6,000株のカビとの格闘の先に、心臓と血管を守る薬の種が眠っていた。", close:"コレステロールを下げる薬は、世界の循環器医療を変えた。効く薬ほど、使い分けと見守りが要る。" },
+  { open:"1998年。がんの原因を分子のレベルで狙い撃つ時代が、静かに幕を開けようとしていた。", close:"標的を定めて撃つ医療は、耐性と副作用という新しい宿題を残しながらも、確かに前へ進んだ。" },
+  { open:"1897年、ドイツ。一つの化学反応が、痛みと熱に苦しむ人々の日常を変えていく。", close:"アスピリンから始まった合成と製剤の工夫は、現代のDDSへと受け継がれている。" },
+  { open:"2015年、日本。長寿の国で、薬は暮らしのすぐそばにある。だからこそ、薬剤師の目が要る。", close:"地域で人を支える医療は、一人ひとりの暮らしを見ることから始まる。その中心に、薬剤師がいる。" },
+  { open:"2020年。未知のウイルスが世界を止めた。人類は、科学の総力で立ち向かうことになる。", close:"ワクチンと公衆衛生の戦いは、次に備える体制を残した。備えは、平時にこそ作るものだ。" },
+  { open:"2026年、東京。これまでの時代で得た知恵が、すべて試される日が近づいている。", close:"時代を巡って得た知恵は、未来の患者を救う力になる。薬学の物語は、ここから先も続いていく。" }
+];
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
+};
+let settings = Object.assign({ textSpeed: 28, autoWait: 1600, fontSize: 112 }, store.get("pa_settings", {}));
+let progress = Object.assign({ cleared: {}, eps: {} }, store.get("pa_progress", {}));
+let mode = store.get("pa_mode", "story");
+
+let G = null; // game state
+let typeTimer = null, autoTimer = null, typing = false, fullText = "";
+
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp`; }
+function bgImg(id) { return GAME_DATA.bg[id] ? GAME_DATA.bg[id].file : `assets/bg/${id}.webp`; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), 2600);
+}
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  stopAuto();
+}
+
+/* ============ シナリオ構築 ============ */
+function buildChapter(ci) {
+  const era = GAME_DATA.eras[ci];
+  const frame = CHAPTER_FRAME[ci];
+  const adv = era.advisors;
+  const eraBgs = Object.keys(GAME_DATA.bg).filter(k => GAME_DATA.bg[k].era_id === era.id);
+  const steps = [];
+  let n = 0;
+  const add = (s) => { s.id = "s" + (n++); steps.push(s); return s; };
+  const line = (o) => add(Object.assign({ type: "line" }, o));
+  const pair = (a, b, exprA, exprB) => [
+    { id: a, expr: exprA || "normal", pos: "left" },
+    { id: b, expr: exprB || "normal", pos: "right" }
+  ];
+
+  /* プロローグ */
+  line({ bg: era.main_bg, chars: [], speaker: null, text: frame.open, card: { kicker: CHAPTER_NUM[ci] + "　" + era.year + " " + era.location, title: era.title, sub: era.subtitle } });
+  line({ bg: era.main_bg, chars: [], speaker: null, text: era.opening_lead });
+  line({ bg: eraBgs[1] || era.main_bg, chars: pair(adv[0], adv[1], "tense", "normal"), speaker: adv[0], text: CHAR[adv[0]].greeting });
+  line({ bg: eraBgs[1] || era.main_bg, chars: pair(adv[0], adv[1], "normal", "tense"), speaker: adv[1], text: era.opening_articles.pharma });
+  line({ bg: eraBgs[2] || era.main_bg, chars: pair(adv[2 % adv.length], adv[3 % adv.length], "tense", "normal"), speaker: adv[2 % adv.length], text: era.opening_articles.clinical });
+  line({ bg: eraBgs[2] || era.main_bg, chars: pair(adv[2 % adv.length], adv[3 % adv.length], "normal", "tense"), speaker: adv[3 % adv.length], text: era.opening_articles.law });
+  line({ bg: era.main_bg, chars: [{ id: "conan", expr: "tense", pos: "center" }], speaker: "conan", text: "手がかりはそろった。あとは、一つひとつの判断を外さないことだ。" });
+
+  era.turns.forEach((turn, ei) => {
+    const a1 = adv[ei % adv.length], a2 = adv[(ei + 2) % adv.length];
+    const epBg = eraBgs[1 + ei * 2] || era.main_bg;
+    const epBg2 = eraBgs[2 + ei * 2] || epBg;
+    line({ bg: epBg, chars: [], speaker: null, ep: ei, text: `${EP_NUM[ei]}「${turn.crisis.replace(/^第\d+局\s*/, "")}」`, card: { kicker: CHAPTER_NUM[ci] + "　" + EP_NUM[ei], title: turn.crisis.replace(/^第\d+局\s*/, ""), sub: "科目：" + turn.subjects.join("・") } });
+    line({ bg: epBg, chars: pair(a1, a2, "tense", "normal"), speaker: a1, ep: ei, text: (CHAR[a1].quote_tense || "状況は待ってくれない。判断を急ごう。") });
+    line({ bg: epBg2, chars: pair(a1, a2, "normal", "tense"), speaker: a2, ep: ei, text: turn.prompt_hint });
+    const choice = add({ type: "choice", bg: epBg2, chars: pair(a1, a2, "tense", "tense"), ep: ei, turn, lead: "どうする？" });
+    const branches = turn.chips.map((chip, idx) => {
+      const good = idx !== turn.bad_chip_idx;
+      const first = line({
+        bg: good ? (era.bg_map.success[ei % era.bg_map.success.length]) : (era.bg_map.fail[ei % era.bg_map.fail.length]),
+        chars: pair(a1, a2, good ? "smile" : "tense", good ? "smile" : "tense"),
+        speaker: a1, ep: ei, delta: good ? { eff: 8, safe: 6, trust: 6, health: 6, score: 20 } : { eff: -10, safe: -12, trust: -10, health: -8, score: 0 },
+        text: good ? (CHAR[a1].quote_smile || "その判断で、道が開けた。") : "まずい……その手は、状況を悪くしてしまった。"
+      });
+      line({ bg: good ? (era.bg_map.success[(ei + 1) % era.bg_map.success.length]) : (era.bg_map.ripple[ei % era.bg_map.ripple.length]),
+        chars: [{ id: "haibara", expr: good ? "smile" : "tense", pos: "left" }, { id: "conan", expr: good ? "smile" : "tense", pos: "right" }],
+        speaker: "haibara", ep: ei, text: turn.exam_point });
+      line({ bg: epBg2, chars: [{ id: "haibara", expr: "normal", pos: "left" }, { id: "conan", expr: good ? "smile" : "normal", pos: "right" }],
+        speaker: "conan", ep: ei, text: good ? turn.blue_pen : turn.red_pen });
+      return { first: first.id, last: steps[steps.length - 1].id };
+    });
+    choice.options = turn.chips.map((chip, idx) => ({ label: chip, good: idx !== turn.bad_chip_idx, next: branches[idx].first, last: branches[idx].last }));
+    /* 分岐の合流先は次話の冒頭（後で接続） */
+    choice.mergeAfter = steps.length;
+  });
+
+  line({ bg: era.bg_map.success[0], chars: [], speaker: null, text: frame.close });
+  line({ bg: "bg_020", chars: [{ id: "conan", expr: "smile", pos: "left" }, { id: "haibara", expr: "smile", pos: "right" }], speaker: "conan", text: "この時代の真実は、つかめたな。次の時代でも、薬の裏側を見抜いていこうぜ。" });
+  add({ type: "end", bg: "bg_020" });
+
+  /* next接続: choiceの各分岐末尾を次のchoice直前ステップへ */
+  const byId = Object.fromEntries(steps.map(s => [s.id, s]));
+  steps.forEach((s, i) => { if (s.type === "line") s.next = steps[i + 1] ? steps[i + 1].id : null; });
+  steps.forEach((s) => {
+    if (s.type === "choice") {
+      const merge = steps[s.mergeAfter] ? steps[s.mergeAfter].id : null;
+      s.options.forEach(o => { if (byId[o.last]) byId[o.last].next = merge; });
+      delete s.mergeAfter;
+    }
+  });
+  return { era, steps, byId };
+}
+
+/* ============ ゲーム進行 ============ */
+function startChapter(ci, epStart) {
+  const built = buildChapter(ci);
+  G = {
+    ci, era: built.era, steps: built.steps, byId: built.byId,
+    stepId: built.steps[0].id, history: [], log: [],
+    gauges: { eff: 60, safe: 60, trust: 60, health: 60 }, score: 0,
+    helps: {}, narrowed: {}, startedAt: Date.now(), ep: 0
+  };
+  if (epStart) {
+    const target = built.steps.find(s => s.ep === epStart && s.card);
+    if (target) G.stepId = target.id;
+  }
+  showScreen("screenGame");
+  renderStep(true);
+  saveAuto();
+}
+function curStep() { return G.byId[G.stepId]; }
+
+function renderStep(first) {
+  const s = curStep();
+  if (!s) return;
+  if (s.ep !== undefined) G.ep = s.ep;
+  $("#gameHeadTitle").textContent = `${CHAPTER_NUM[G.ci]} ${G.era.year} ${G.era.title}`;
+  $("#stageBg").style.backgroundImage = `url(${bgImg(s.bg || G.era.main_bg)})`;
+  renderTachie(s);
+  renderGauges();
+  $("#btnHelp").classList.toggle("hidden", mode === "study" || s.type !== "choice");
+  $("#choiceLayer").classList.add("hidden");
+  if (s.type === "end") { finishChapter(); return; }
+  if (s.card && !s._cardShown) {
+    s._cardShown = true;
+    showChapterCard(s.card, () => renderLine(s));
+    return;
+  }
+  if (s.type === "choice") { renderChoice(s); return; }
+  renderLine(s);
+}
+function renderTachie(s) {
+  const map = { left: $("#tachieLeft"), center: $("#tachieCenter"), right: $("#tachieRight") };
+  Object.values(map).forEach(el => { el.classList.remove("show", "speaking"); });
+  (s.chars || []).forEach(c => {
+    const el = map[c.pos]; if (!el) return;
+    const img = el.querySelector("img");
+    const src = charImg(c.id, c.expr);
+    if (img.getAttribute("src") !== src) img.src = src;
+    img.alt = CHAR[c.id].name;
+    el.classList.add("show");
+    if (s.speaker === c.id) el.classList.add("speaking");
+  });
+}
+function renderGauges() {
+  [["eff","#gEff","#gEffV"],["safe","#gSafe","#gSafeV"],["trust","#gTrust","#gTrustV"],["health","#gHealth","#gHealthV"]].forEach(([k, bar, val]) => {
+    $(bar).style.width = G.gauges[k] + "%"; $(val).textContent = G.gauges[k];
+  });
+}
+function showChapterCard(card, done) {
+  $("#chapterCardKicker").textContent = card.kicker;
+  $("#chapterCardTitle").textContent = card.title;
+  $("#chapterCardSub").textContent = card.sub || "";
+  const el = $("#chapterCard"); el.classList.remove("hidden");
+  const close = () => { el.classList.add("hidden"); el.removeEventListener("click", close); done(); };
+  el.addEventListener("click", close);
+  setTimeout(() => { if (!el.classList.contains("hidden")) close(); }, 2600);
+}
+function renderLine(s) {
+  const plate = $("#namePlate");
+  if (s.speaker) { plate.textContent = CHAR[s.speaker].name; plate.classList.remove("hidden"); }
+  else plate.classList.add("hidden");
+  const body = $("#textBody");
+  body.classList.toggle("narration", !s.speaker);
+  fullText = s.text;
+  typeText(s.text);
+  if (!s._logged) {
+    s._logged = true;
+    G.log.push({ speaker: s.speaker, text: s.text });
+  }
+  markRead(s);
+}
+function typeText(text) {
+  clearInterval(typeTimer); typing = true;
+  const body = $("#textBody"); body.textContent = "";
+  $("#nextMark").style.opacity = "0";
+  let i = 0;
+  const speed = Math.max(4, 60 - settings.textSpeed);
+  typeTimer = setInterval(() => {
+    i += 1; body.textContent = text.slice(0, i);
+    if (i >= text.length) finishTyping();
+  }, speed);
+  if (settings.textSpeed >= 58) { body.textContent = text; finishTyping(); }
+}
+function finishTyping() {
+  clearInterval(typeTimer); typing = false;
+  $("#textBody").textContent = fullText;
+  $("#nextMark").style.opacity = "1";
+  if (G && G.auto) { clearTimeout(autoTimer); autoTimer = setTimeout(advance, settings.autoWait); }
+}
+function advance() {
+  const s = curStep(); if (!s || s.type !== "line") return;
+  if (typing) { finishTyping(); return; }
+  if (!s.next) return;
+  G.history.push(G.stepId);
+  G.stepId = s.next;
+  const ns = curStep();
+  if (ns && ns.delta && !ns._deltaApplied) {
+    ns._deltaApplied = true;
+    ["eff","safe","trust","health"].forEach(k => { G.gauges[k] = Math.max(0, Math.min(100, G.gauges[k] + (ns.delta[k] || 0))); });
+    G.score += ns.delta.score || 0;
+  }
+  renderStep();
+  saveAuto();
+}
+function prevPage() {
+  if (!G || !G.history.length) { toast("これ以上戻れません"); return; }
+  stopAuto();
+  G.stepId = G.history.pop();
+  const s = curStep();
+  if (s) s._cardShown = true;
+  renderStep();
+}
+function renderChoice(s) {
+  const plate = $("#namePlate"); plate.classList.add("hidden");
+  $("#textBody").textContent = s.turn.prompt_hint;
+  $("#textBody").classList.add("narration");
+  fullText = s.turn.prompt_hint; typing = false;
+  $("#choiceLead").textContent = s.turn.prompt_hint;
+  const list = $("#choiceList"); list.innerHTML = "";
+  const order = s.options.map((o, i) => i);
+  order.forEach(i => {
+    const o = s.options[i];
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "choice-btn"; b.textContent = o.label;
+    if (G.narrowed[s.id] && !o.good) b.disabled = true;
+    b.addEventListener("click", () => chooseOption(s, o));
+    list.appendChild(b);
+  });
+  $("#choiceLayer").classList.remove("hidden");
+  $("#btnHelp").classList.toggle("hidden", mode === "study");
+  markRead(s);
+}
+function chooseOption(s, o) {
+  stopAuto();
+  G.log.push({ speaker: null, text: "選択：" + o.label });
+  G.history.push(G.stepId);
+  G.stepId = o.next;
+  const ns = curStep();
+  if (ns && ns.delta && !ns._deltaApplied) {
+    ns._deltaApplied = true;
+    ["eff","safe","trust","health"].forEach(k => { G.gauges[k] = Math.max(0, Math.min(100, G.gauges[k] + (ns.delta[k] || 0))); });
+    G.score += ns.delta.score || 0;
+  }
+  progress.eps[G.ci + "-" + s.ep] = o.good ? "good" : "bad";
+  store.set("pa_progress", progress);
+  renderStep();
+  saveAuto();
+}
+function finishChapter() {
+  stopAuto();
+  progress.cleared[G.ci] = true;
+  store.set("pa_progress", progress);
+  const rank = G.score >= 100 ? "S" : G.score >= 80 ? "A" : G.score >= 60 ? "B" : G.score >= 40 ? "C" : "D";
+  $("#resultBg").style.backgroundImage = `url(${bgImg("bg_020")})`;
+  $("#resultKicker").textContent = CHAPTER_NUM[G.ci] + " クリア";
+  $("#resultTitle").textContent = G.era.title;
+  $("#resultRank").textContent = rank;
+  $("#resultText").textContent = CHAPTER_FRAME[G.ci].close;
+  $("#resultStats").innerHTML =
+    `<span class="stat-chip">判断スコア <b>${G.score} / 100</b></span>` +
+    `<span class="stat-chip">有効性 <b>${G.gauges.eff}</b></span>` +
+    `<span class="stat-chip">安全性 <b>${G.gauges.safe}</b></span>` +
+    `<span class="stat-chip">信頼 <b>${G.gauges.trust}</b></span>` +
+    `<span class="stat-chip">公衆衛生 <b>${G.gauges.health}</b></span>`;
+  $("#btnNextChapter").classList.toggle("hidden", G.ci >= 7);
+  showScreen("screenResult");
+}
+function markRead(s) {
+  const read = store.get("pa_read", {});
+  read[G.ci + ":" + s.id] = 1;
+  store.set("pa_read", read);
+}
+function isRead(s) { return !!store.get("pa_read", {})[G.ci + ":" + s.id]; }
+
+/* ============ 助け舟 ============ */
+function openHelp() {
+  const s = curStep(); if (!s || s.type !== "choice") return;
+  const used = G.helps[s.id] || {};
+  openModal("助け舟", `
+    <div class="help-grid">
+      <button type="button" class="help-card" data-help="hotline" ${used.hotline ? "disabled" : ""}>
+        <h4>参謀ホットライン</h4><p>この時代の参謀に電話して、助言を聞く。</p></button>
+      <button type="button" class="help-card" data-help="narrow" ${used.narrow ? "disabled" : ""}>
+        <h4>選択肢の絞り込み</h4><p>誤った選択肢を1つ消す。</p></button>
+      <button type="button" class="help-card" data-help="audience" ${used.audience ? "disabled" : ""}>
+        <h4>学会・世論動向照会</h4><p>専門家と世論がどの選択を支持するかを見る。</p></button>
+      <button type="button" class="help-card" data-help="trump" ${used.trump ? "disabled" : ""}>
+        <h4>眠りの小五郎</h4><p>切り札の推理で、核心を突く。</p></button>
+    </div>`);
+  document.querySelectorAll("[data-help]").forEach(b => b.addEventListener("click", () => useHelp(b.dataset.help)));
+}
+function useHelp(kind) {
+  const s = curStep(); if (!s || s.type !== "choice") return;
+  G.helps[s.id] = G.helps[s.id] || {};
+  G.helps[s.id][kind] = true;
+  if (kind === "narrow") {
+    G.narrowed[s.id] = true; closeModal(); renderChoice(s); toast("誤った選択肢を1つ消しました"); return;
+  }
+  if (kind === "audience") {
+    const aud = s.turn.audience;
+    openModal("学会・世論動向照会", s.options.map((o, i) => `
+      <p>${esc(o.label)}</p>
+      <div class="audience-bar"><div class="track"><div class="fill" style="width:${aud[i]}%"></div></div><b>${aud[i]}%</b></div>`).join(""));
+    return;
+  }
+  if (kind === "trump") {
+    closeModal();
+    $("#trumpImgKogoro").src = charImg("kogoro", "tense");
+    $("#trumpImgConan").src = charImg("conan", "tense");
+    $("#trumpHint").textContent = s.turn.trump_hint;
+    $("#trumpLayer").classList.remove("hidden");
+    return;
+  }
+  if (kind === "hotline") {
+    const adv = G.era.advisors;
+    openModal("参謀ホットライン", adv.map(id => `
+      <button type="button" class="advisor-row" data-adv="${id}">
+        <img src="${charImg(id, "normal")}" alt="${esc(CHAR[id].name)}">
+        <span><h4>${esc(CHAR[id].name)}</h4><p>${esc(CHAR[id].role)}</p></span>
+      </button>`).join(""));
+    document.querySelectorAll("[data-adv]").forEach(b => b.addEventListener("click", () => {
+      const id = b.dataset.adv;
+      const hints = (G.era.advisor_hints && G.era.advisor_hints[id]) || [];
+      const hint = hints[Math.min(s.ep, hints.length - 1)] || CHAR[id].greeting;
+      openModal(CHAR[id].name, `
+        <div class="advisor-row" style="cursor:default">
+          <img src="${charImg(id, "tense")}" alt="${esc(CHAR[id].name)}">
+          <span><h4>${esc(CHAR[id].name)}</h4><p>${esc(hint)}</p></span>
+        </div>`);
+      G.log.push({ speaker: id, text: hint });
+    }));
+  }
+}
+
+/* ============ モーダル・セーブ ============ */
+function openModal(title, html) {
+  $("#modalTitle").textContent = title;
+  $("#modalBody").innerHTML = html;
+  $("#modal").classList.remove("hidden");
+}
+function closeModal() { $("#modal").classList.add("hidden"); }
+function snapshot() {
+  return { ci: G.ci, stepId: G.stepId, gauges: G.gauges, score: G.score, helps: G.helps, narrowed: G.narrowed, log: G.log, history: G.history, mode, at: Date.now() };
+}
+function saveAuto() { if (G) store.set("pa_auto", snapshot()); }
+function restore(snap) {
+  mode = snap.mode || mode; syncModeUI();
+  const built = buildChapter(snap.ci);
+  G = { ci: snap.ci, era: built.era, steps: built.steps, byId: built.byId, stepId: snap.stepId,
+    history: snap.history || [], log: snap.log || [], gauges: snap.gauges, score: snap.score,
+    helps: snap.helps || {}, narrowed: snap.narrowed || {}, startedAt: Date.now(), ep: 0 };
+  /* 通過済みステップの二重加算を防ぐ */
+  G.steps.forEach(st => { if (G.history.includes(st.id)) { st._logged = true; st._cardShown = true; } });
+  const cur = curStep(); if (cur) { cur._cardShown = true; }
+  showScreen("screenGame");
+  renderStep();
+}
+function slotLabel(snap, i) {
+  if (!snap) return `スロット ${i + 1}<small>空き</small>`;
+  const era = GAME_DATA.eras[snap.ci];
+  const d = new Date(snap.at);
+  return `<span>スロット ${i + 1}　${CHAPTER_NUM[snap.ci]} ${esc(era.year)}</span><small>${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}　スコア ${snap.score}</small>`;
+}
+function openSaveLoad(kind) {
+  const slots = store.get("pa_slots", [null, null, null, null, null, null]);
+  openModal(kind === "save" ? "セーブ" : "ロード",
+    slots.map((s, i) => `<button type="button" class="slot-btn" data-slot="${i}">${slotLabel(s, i)}</button>`).join(""));
+  document.querySelectorAll("[data-slot]").forEach(b => b.addEventListener("click", () => {
+    const i = Number(b.dataset.slot);
+    if (kind === "save") {
+      if (!G) { toast("ゲーム中のみセーブできます"); return; }
+      slots[i] = snapshot(); store.set("pa_slots", slots);
+      closeModal(); toast("セーブしました");
+    } else {
+      if (!slots[i]) { toast("空きスロットです"); return; }
+      closeModal(); restore(slots[i]); toast("ロードしました");
+    }
+  }));
+}
+function openLog() {
+  if (!G || !G.log.length) { openModal("ログ", "<p>まだ記録がありません。</p>"); return; }
+  openModal("ログ", G.log.map(l => l.speaker
+    ? `<div class="log-line"><span class="log-name">${esc(CHAR[l.speaker].name)}</span><span class="log-text">${esc(l.text)}</span></div>`
+    : `<div class="log-line log-narr">${esc(l.text)}</div>`).join(""));
+  const body = $("#modalBody"); body.scrollTop = body.scrollHeight;
+}
+function openSettings() {
+  openModal("設定", `
+    <div class="setting-row"><label>文字の速さ</label><input type="range" id="setSpeed" min="4" max="58" value="${settings.textSpeed}"></div>
+    <div class="setting-row"><label>オートの待ち時間</label><input type="range" id="setAuto" min="600" max="4000" step="200" value="${settings.autoWait}"></div>
+    <div class="setting-row"><label>文字の大きさ</label><input type="range" id="setFont" min="92" max="140" step="4" value="${settings.fontSize}"></div>
+    <div class="setting-row"><label>進行記録を消す</label><button type="button" class="head-btn" id="setReset">初期化</button></div>`);
+  $("#setSpeed").addEventListener("input", e => { settings.textSpeed = Number(e.target.value); saveSettings(); });
+  $("#setAuto").addEventListener("input", e => { settings.autoWait = Number(e.target.value); saveSettings(); });
+  $("#setFont").addEventListener("input", e => { settings.fontSize = Number(e.target.value); saveSettings(); applyFont(); });
+  $("#setReset").addEventListener("click", () => {
+    progress = { cleared: {}, eps: {} }; store.set("pa_progress", progress);
+    store.set("pa_read", {}); toast("進行記録を初期化しました"); buildChapters();
+  });
+}
+function saveSettings() { store.set("pa_settings", settings); }
+function applyFont() { document.documentElement.style.setProperty("--text-size", (settings.fontSize / 100) + "rem"); }
+
+/* ============ 章選択・登場人物 ============ */
+function buildChapters() {
+  const cleared = Object.keys(progress.cleared).length;
+  $("#chapterProgress").textContent = `クリアした章 ${cleared}`;
+  $("#chapterGrid").innerHTML = GAME_DATA.eras.map((era, ci) => `
+    <div class="chapter-item" data-chapter="${ci}" role="button" tabindex="0">
+      <div class="thumb" style="background-image:url(${bgImg(era.main_bg)})">
+        <span class="era">${CHAPTER_NUM[ci]}　${esc(era.year)} ${esc(era.location)}</span>
+        ${progress.cleared[ci] ? '<span class="clear">クリア</span>' : ""}
+      </div>
+      <div class="body">
+        <h3>${esc(era.title)}</h3>
+        <p>${esc(era.subtitle)}</p>
+        <div class="eps">${era.turns.map((t, ei) => `<button type="button" class="ep-chip ${progress.eps[ci + "-" + ei] ? "done" : ""}" data-ep="${ci}:${ei}">${EP_NUM[ei]}</button>`).join("")}</div>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll(".chapter-grid .chapter-item").forEach(card => {
+    card.addEventListener("click", e => {
+      if (e.target.closest(".ep-chip")) return;
+      startChapter(Number(card.dataset.chapter), 0);
+    });
+  });
+  document.querySelectorAll(".ep-chip").forEach(chip => chip.addEventListener("click", () => {
+    const [ci, ei] = chip.dataset.ep.split(":").map(Number);
+    startChapter(ci, ei);
+  }));
+}
+function buildCast() {
+  $("#castGrid").innerHTML = GAME_DATA.characters.map(c => `
+    <div class="cast-card">
+      <img class="cast-face" src="${charImg(c.id, "normal")}" alt="${esc(c.name)}" loading="lazy">
+      <div>
+        <h3>${esc(c.name)}</h3>
+        <p class="cast-org">${esc(c.org)}</p>
+        <p class="cast-role">${esc(c.role)}</p>
+        <p class="cast-bio">${esc(c.bio)}</p>
+      </div>
+    </div>`).join("");
+}
+
+/* ============ オート・スキップ ============ */
+function stopAuto() {
+  clearTimeout(autoTimer);
+  if (G) G.auto = false;
+  const b = $("#btnAuto"); if (b) b.classList.remove("on");
+}
+function toggleAuto() {
+  if (!G) return;
+  G.auto = !G.auto;
+  $("#btnAuto").classList.toggle("on", G.auto);
+  if (G.auto && !typing && curStep() && curStep().type === "line") {
+    autoTimer = setTimeout(advance, settings.autoWait);
+  }
+}
+function skipRead() {
+  if (!G) return;
+  let guard = 0;
+  while (guard++ < 300) {
+    const s = curStep();
+    if (!s || s.type !== "line" || !isRead(s) || !s.next) break;
+    G.history.push(G.stepId);
+    G.stepId = s.next;
+    const ns = curStep();
+    if (ns && ns.delta && !ns._deltaApplied) {
+      ns._deltaApplied = true;
+      ["eff","safe","trust","health"].forEach(k => { G.gauges[k] = Math.max(0, Math.min(100, G.gauges[k] + (ns.delta[k] || 0))); });
+      G.score += ns.delta.score || 0;
+    }
+    if (ns) ns._cardShown = true;
+  }
+  renderStep();
+  toast("既読をスキップしました");
+}
+
+/* ============ 初期化・イベント ============ */
+function syncModeUI() {
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  $("#modeDesc").textContent = MODES[mode];
+}
+function init() {
+  applyFont(); syncModeUI(); buildChapters(); buildCast();
+  document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.mode; store.set("pa_mode", mode); syncModeUI();
+  }));
+  $("#btnNewGame").addEventListener("click", () => startChapter(0, 0));
+  $("#btnContinue").addEventListener("click", () => {
+    const auto = store.get("pa_auto", null);
+    if (auto) restore(auto); else toast("続きの記録がありません");
+  });
+  $("#btnChapters").addEventListener("click", () => { buildChapters(); showScreen("screenChapters"); });
+  $("#btnCast").addEventListener("click", () => showScreen("screenCast"));
+  $("#btnSettings").addEventListener("click", openSettings);
+  document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => showScreen("screenTitle")));
+  $("#textBox").addEventListener("click", advance);
+  document.addEventListener("keydown", e => {
+    if (!$("#screenGame").classList.contains("active")) return;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
+    if (e.key === "ArrowLeft") prevPage();
+  });
+  $("#btnPrevPage").addEventListener("click", prevPage);
+  $("#btnChapterList").addEventListener("click", () => { buildChapters(); showScreen("screenChapters"); });
+  $("#btnLog").addEventListener("click", openLog);
+  $("#btnAuto").addEventListener("click", toggleAuto);
+  $("#btnSkip").addEventListener("click", skipRead);
+  $("#btnSave").addEventListener("click", () => openSaveLoad("save"));
+  $("#btnLoad").addEventListener("click", () => openSaveLoad("load"));
+  $("#btnHelp").addEventListener("click", openHelp);
+  $("#modalClose").addEventListener("click", closeModal);
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+  $("#trumpClose").addEventListener("click", () => $("#trumpLayer").classList.add("hidden"));
+  $("#btnNextChapter").addEventListener("click", () => startChapter(Math.min(7, G.ci + 1), 0));
+  $("#btnResultChapters").addEventListener("click", () => { buildChapters(); showScreen("screenChapters"); });
+  $("#btnResultTitle").addEventListener("click", () => showScreen("screenTitle"));
+}
+document.addEventListener("DOMContentLoaded", init);
