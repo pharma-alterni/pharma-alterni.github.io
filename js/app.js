@@ -153,15 +153,15 @@ function renderStep(first) {
 function renderTachie(s) {
   const map = { left: $("#tachieLeft"), center: $("#tachieCenter"), right: $("#tachieRight") };
   Object.values(map).forEach(el => { el.classList.remove("show", "speaking"); });
-  (s.chars || []).forEach(c => {
-    const el = map[c.pos]; if (!el) return;
-    const img = el.querySelector("img");
-    const src = charImg(c.id, c.expr);
-    if (img.getAttribute("src") !== src) img.src = src;
-    img.alt = CHAR[c.id].name;
-    el.classList.add("show");
-    if (s.speaker === c.id) el.classList.add("speaking");
-  });
+  // 話者1人だけを中央に表示する。地の文・選択肢では立ち絵を出さない。
+  if (!s.speaker) return;
+  const c = (s.chars || []).find(ch => ch.id === s.speaker) || { id: s.speaker, expr: "normal" };
+  const el = map.center;
+  const img = el.querySelector("img");
+  const src = charImg(c.id, c.expr);
+  if (img.getAttribute("src") !== src) img.src = src;
+  img.alt = CHAR[c.id].name;
+  el.classList.add("show", "speaking");
 }
 function renderGauges() {
   [["eff","#gEff","#gEffV"],["safe","#gSafe","#gSafeV"],["trust","#gTrust","#gTrustV"],["health","#gHealth","#gHealthV"]].forEach(([k, bar, val]) => {
