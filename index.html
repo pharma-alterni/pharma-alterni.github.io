@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>薬学時報 PHARMA ALTERNI 第2.1版</title>
+<style>
+:root {
+  --bg: #0a0c10;
+  --paper: #13161d;
+  --paper-2: #191d26;
+  --paper-3: #212733;
+  --ink: #efeae0;
+  --ink-muted: #ada596;
+  --ink-dim: #7c7568;
+  --gold: #cfa959;
+  --gold-bright: #e9c97b;
+  --gold-soft: rgba(207, 169, 89, 0.16);
+  --crimson: #c94444;
+  --crimson-soft: rgba(201, 68, 68, 0.18);
+  --emerald: #4aa876;
+  --emerald-soft: rgba(74, 168, 118, 0.16);
+  --amber: #d89a3d;
+  --amber-soft: rgba(216, 154, 61, 0.16);
+  --blue: #5893d4;
+  --blue-soft: rgba(88, 147, 212, 0.16);
+  --border: #2a303c;
+  --border-strong: #464e5e;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body {
+  padding-bottom: 140px;
+  background-image:
+    radial-gradient(rgba(207, 169, 89, 0.04) 1px, transparent 0),
+    radial-gradient(circle at 18% 0%, rgba(207, 169, 89, 0.07), transparent 46%);
+  background-size: 18px 18px, 100% 100%;
+}
+button, textarea, select, input { font-family: inherit; color: inherit; }
+button {
+  cursor: pointer; border: none; background: none; min-height: 44px;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+button:active { transform: scale(0.98); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.hidden { display: none !important; }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(10, 12, 16, 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 8px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.brand-title { font-family: var(--serif); font-size: 1.24rem; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); }
+.brand-sub { font-size: 0.72rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; }
+.brand-ver { font-size: 0.66rem; padding: 2px 7px; border-radius: 4px; border: 1px solid rgba(207, 169, 89, 0.45); color: var(--gold-bright); background: var(--gold-soft); }
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.btn-ghost {
+  padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-strong);
+  background: var(--paper-2); color: var(--ink); font-size: 0.82rem; font-weight: 600;
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-bright); }
+.btn-primary {
+  padding: 10px 18px; border-radius: 6px;
+  background: linear-gradient(135deg, #d7b261, #a88235); color: #12100c;
+  font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-danger {
+  padding: 8px 14px; border-radius: 6px; border: 1px solid var(--crimson);
+  background: var(--crimson-soft); color: #f6b7b7; font-size: 0.82rem; font-weight: 600;
+}
+.btn-phone {
+  padding: 8px 13px; border-radius: 6px; border: 1px solid var(--gold);
+  background: var(--gold-soft); color: var(--gold-bright); font-size: 0.82rem; font-weight: 700;
+}
+.btn-phone:hover:not(:disabled) { background: rgba(207, 169, 89, 0.28); }
+.btn-trump {
+  padding: 9px 14px; border-radius: 6px; border: 1px solid #d95252;
+  background: linear-gradient(135deg, rgba(198, 52, 52, 0.3), rgba(44, 18, 24, 0.92));
+  color: #ffd5d5; font-size: 0.84rem; font-weight: 700;
+}
+.btn-trump:hover:not(:disabled) { border-color: #ff8080; background: linear-gradient(135deg, rgba(215, 62, 62, 0.44), rgba(55, 22, 28, 0.95)); }
+
+.container { max-width: 1240px; margin: 0 auto; padding: 18px 16px 36px; }
+
+/* Title Masthead + Dashboard */
+.hero-masthead {
+  background:
+    radial-gradient(circle at top right, rgba(207, 169, 89, 0.16), transparent 52%),
+    linear-gradient(180deg, #171b24 0%, #0e1117 100%);
+  border: 1px solid var(--border-strong);
+  border-top: 4px double var(--gold);
+  border-bottom: 4px double var(--gold);
+  border-radius: 8px; padding: 24px 20px 20px; text-align: center; margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.hero-kicker { font-size: 0.78rem; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 8px; }
+.hero-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: 0.18em; color: var(--ink); margin-bottom: 4px; white-space: nowrap; }
+.hero-en { font-family: Georgia, serif; font-size: 0.92rem; letter-spacing: 0.36em; color: var(--ink-muted); margin-bottom: 12px; }
+.hero-desc { max-width: 760px; margin: 0 auto 16px; font-size: 0.9rem; color: var(--ink-muted); }
+.hero-meta-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.meta-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.03); font-size: 0.76rem; color: var(--ink); }
+
+.dash-strip {
+  display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-bottom: 22px; align-items: stretch;
+}
+@media (max-width: 820px) { .dash-strip { grid-template-columns: 1fr; } }
+.dash-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.dash-card-title { font-family: var(--serif); font-size: 0.96rem; font-weight: 700; color: var(--gold); letter-spacing: 0.06em; }
+.radar-wrap { display: flex; justify-content: center; align-items: center; min-height: 220px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.kpi-box { background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+.kpi-label { font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 4px; }
+.kpi-val { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+.kpi-sub { font-size: 0.72rem; color: var(--gold); }
+.dash-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 22px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.section-head h2 { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.08em; }
+.section-head span { font-size: 0.8rem; color: var(--ink-muted); }
+
+/* Era Grid */
+.era-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
+.era-card {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column; text-align: left; padding: 0;
+  transition: border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+.era-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); }
+.era-thumb { width: 100%; aspect-ratio: 16 / 9; position: relative; background: #101318; overflow: hidden; border-bottom: 1px solid var(--border); }
+.era-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(207,169,89,0.2), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 8px),
+    linear-gradient(160deg, #1b212c 0%, #0d1016 100%);
+}
+.photo-fallback-tag {
+  align-self: flex-start; font-size: 0.7rem; letter-spacing: 0.12em; padding: 2px 8px;
+  border: 1px solid rgba(207,169,89,0.5); border-radius: 4px; color: var(--gold); background: rgba(10,12,16,0.78);
+}
+.photo-fallback-title { font-family: var(--serif); font-size: 0.92rem; color: var(--ink); text-shadow: 0 2px 8px rgba(0,0,0,0.85); }
+.era-card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.era-year-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.era-year { font-family: var(--serif); font-size: 0.86rem; font-weight: 700; color: var(--gold); }
+.era-rank-badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; border: 1px solid var(--emerald); color: #a7e6c2; background: var(--emerald-soft); font-weight: 700; }
+.era-name { font-family: var(--serif); font-size: 1.04rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.era-sub { font-size: 0.8rem; color: var(--ink-muted); flex: 1; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.subj-tag { font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; background: var(--paper-3); border: 1px solid var(--border); color: var(--ink-muted); }
+.era-advisors { font-size: 0.76rem; color: var(--ink-dim); padding-top: 6px; border-top: 1px dashed var(--border); }
+
+/* HUD */
+.hud-bar {
+  background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+}
+.gauge-box { background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+.gauge-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 5px; gap: 6px; }
+.gauge-val { font-weight: 700; color: var(--ink); }
+.gauge-delta { font-size: 0.72rem; font-weight: 700; margin-left: 4px; }
+.delta-up { color: #7be0a7; }
+.delta-down { color: #f58c8c; }
+.gauge-track { height: 7px; border-radius: 99px; background: #090b0f; overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 99px; transition: width 0.45s ease; }
+
+/* Play Grid */
+.play-grid { display: grid; grid-template-columns: 1.44fr 0.92fr; gap: 16px; align-items: start; }
+@media (max-width: 960px) { .play-grid { grid-template-columns: 1fr; } }
+
+/* Broadsheet Newspaper */
+.newspaper {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.025) 0%, transparent 18%),
+    var(--paper);
+  border: 1px solid var(--border-strong); border-radius: 6px;
+  padding: 20px 20px 24px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+  position: relative; overflow: hidden;
+}
+.paper-running-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 0.72rem; color: var(--ink-dim); letter-spacing: 0.1em; padding-bottom: 6px;
+}
+.paper-masthead {
+  border-top: 4px double var(--gold); border-bottom: 2px solid var(--border-strong);
+  padding: 10px 0 11px; margin-bottom: 14px;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+}
+.paper-name { font-family: var(--serif); font-size: 1.65rem; font-weight: 700; letter-spacing: 0.2em; }
+.paper-edition { font-size: 0.8rem; color: var(--gold-bright); letter-spacing: 0.08em; }
+.paper-stamp {
+  position: absolute; top: 62px; right: 18px; transform: rotate(-9deg);
+  padding: 4px 12px; border: 2px solid var(--gold); border-radius: 4px;
+  font-family: var(--serif); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
+  background: rgba(19, 22, 29, 0.88); color: var(--gold-bright); pointer-events: none; z-index: 5;
+}
+.stamp-success { border-color: var(--emerald); color: #9de8bd; }
+.stamp-fail { border-color: var(--crimson); color: #ff9c9c; }
+.stamp-ripple { border-color: var(--amber); color: #f6ce89; }
+
+.verdict-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.verdict-banner { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 700; }
+.verdict-success { background: var(--emerald-soft); border: 1px solid var(--emerald); color: #9fe0ba; }
+.verdict-partial { background: var(--gold-soft); border: 1px solid var(--gold); color: #ebd090; }
+.verdict-ripple { background: var(--amber-soft); border: 1px solid var(--amber); color: #f2c780; }
+.verdict-fail { background: var(--crimson-soft); border: 1px solid var(--crimson); color: #f5a6a6; }
+
+.paper-headline {
+  font-family: var(--serif); font-size: clamp(1.3rem, 2.8vw, 1.82rem); font-weight: 700;
+  line-height: 1.36; margin-bottom: 12px; color: var(--ink);
+  border-left: 4px solid var(--gold); padding-left: 12px;
+}
+.lead-photo { width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; position: relative; border: 1px solid var(--border-strong); margin-bottom: 8px; background: #0d1015; }
+.lead-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-caption { font-size: 0.75rem; color: var(--ink-dim); margin-bottom: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.paper-lead { font-size: 0.95rem; color: var(--ink); margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+
+.paper-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 720px) { .paper-cols { grid-template-columns: 1fr; } }
+.article-box { background: var(--paper-2); border: 1px solid var(--border); border-radius: 5px; padding: 11px 12px; }
+.article-kicker { font-family: var(--serif); font-size: 0.82rem; font-weight: 700; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 7px; }
+.article-box p { font-size: 0.83rem; color: var(--ink-muted); }
+
+/* Delta Breakdown */
+.delta-panel {
+  background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px;
+  padding: 12px 14px; margin-bottom: 14px;
+}
+.delta-panel-title { font-size: 0.78rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.06em; }
+.delta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (max-width: 620px) { .delta-grid { grid-template-columns: 1fr; } }
+.delta-item { background: #101319; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; font-size: 0.79rem; }
+.delta-item-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 3px; }
+.delta-item-reason { color: var(--ink-muted); font-size: 0.76rem; }
+.hit-kw-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hit-kw-pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--emerald-soft); border: 1px solid rgba(74, 168, 118, 0.5); color: #a7e6c2; }
+
+/* Exam 112 Red/Blue Pen Box */
+.exam-memo {
+  background: linear-gradient(135deg, rgba(207,169,89,0.11), rgba(24,29,38,0.96));
+  border: 1px solid rgba(207,169,89,0.45); border-left: 4px solid var(--gold); border-radius: 6px; padding: 13px 14px;
+}
+.exam-memo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.exam-memo-title { font-size: 0.82rem; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.06em; }
+.exam-memo-body { font-size: 0.84rem; color: var(--ink); margin-bottom: 10px; }
+.pen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (max-width: 680px) { .pen-grid { grid-template-columns: 1fr; } }
+.pen-box { border-radius: 5px; padding: 9px 11px; font-size: 0.8rem; line-height: 1.55; }
+.pen-red { background: rgba(201, 68, 68, 0.14); border: 1px solid rgba(201, 68, 68, 0.45); color: #f8d4d4; }
+.pen-blue { background: rgba(88, 147, 212, 0.14); border: 1px solid rgba(88, 147, 212, 0.45); color: #d4e6f9; }
+.pen-label { font-weight: 700; font-size: 0.74rem; margin-bottom: 4px; letter-spacing: 0.05em; }
+.pen-red .pen-label { color: #ff9c9c; }
+.pen-blue .pen-label { color: #96c4f6; }
+
+/* Command Panel */
+.command-panel { background: var(--paper); border: 1px solid var(--border-strong); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.crisis-box { background: var(--crimson-soft); border: 1px solid rgba(201, 68, 68, 0.55); border-radius: 6px; padding: 12px 13px; }
+.crisis-label { font-size: 0.74rem; font-weight: 700; color: #f6a9a9; letter-spacing: 0.08em; margin-bottom: 4px; }
+.crisis-title { font-family: var(--serif); font-size: 1.02rem; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.crisis-hint { font-size: 0.82rem; color: #e8ddd4; }
+
+.cmd-label { font-size: 0.82rem; font-weight: 700; color: var(--gold); }
+.cmd-textarea {
+  width: 100%; min-height: 112px; padding: 12px; border-radius: 6px;
+  border: 1px solid var(--border-strong); background: #0d1016; color: var(--ink); font-size: 0.92rem; line-height: 1.6; resize: vertical;
+}
+.cmd-textarea:focus { outline: none; border-color: var(--gold); }
+
+.chips-wrap { display: flex; flex-direction: column; gap: 7px; }
+.chip-btn {
+  text-align: left; padding: 9px 11px; border-radius: 6px; border: 1px solid var(--border-strong);
+  background: var(--paper-2); font-size: 0.8rem; line-height: 1.48; color: var(--ink-muted);
+}
+.chip-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--ink); background: var(--paper-3); }
+.chip-eliminated {
+  opacity: 0.4; text-decoration: line-through; border-color: rgba(201, 68, 68, 0.4);
+  background: rgba(201, 68, 68, 0.08); pointer-events: none;
+}
+
+.audience-box {
+  background: var(--paper-2); border: 1px solid rgba(88, 147, 212, 0.45); border-radius: 6px; padding: 10px 12px;
+}
+.audience-title { font-size: 0.78rem; font-weight: 700; color: #9bc7f6; margin-bottom: 7px; }
+.aud-row { display: grid; grid-template-columns: 44px 1fr 42px; align-items: center; gap: 8px; font-size: 0.78rem; margin-bottom: 5px; }
+.aud-track { height: 10px; border-radius: 99px; background: #0b0e14; overflow: hidden; }
+.aud-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #5893d4, #cfa959); }
+.aud-note { font-size: 0.68rem; color: var(--ink-dim); margin-top: 4px; }
+
+.cmd-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.cmd-actions .btn-primary { flex: 1; }
+
+/* 4 Lifelines Box */
+.lifeline-box { border-top: 1px solid var(--border); padding-top: 12px; }
+.lifeline-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lifeline-title { font-size: 0.8rem; font-weight: 700; color: var(--gold); }
+.lifeline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (max-width: 520px) { .lifeline-grid { grid-template-columns: 1fr; } }
+.lifeline-btn {
+  text-align: left; padding: 9px 11px; border-radius: 6px;
+  border: 1px solid var(--border-strong); background: var(--paper-2);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.lifeline-btn:hover:not(:disabled) { border-color: var(--gold); background: var(--paper-3); }
+.lifeline-btn-name { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+.lifeline-btn-sub { font-size: 0.7rem; color: var(--ink-muted); }
+.lifeline-btn.is-trump { border-color: rgba(217, 82, 82, 0.7); background: linear-gradient(135deg, rgba(198, 52, 52, 0.24), rgba(25, 29, 38, 0.95)); }
+.lifeline-btn.is-trump .lifeline-btn-name { color: #ffd4d4; }
+.lifeline-used { opacity: 0.42; }
+
+.advisor-strip { border-top: 1px solid var(--border); padding-top: 10px; }
+.advisor-strip-title { font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 7px; }
+.advisor-mini-list { display: flex; gap: 7px; flex-wrap: wrap; }
+.advisor-mini-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--paper-2); font-size: 0.79rem; color: var(--ink);
+}
+.advisor-mini-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+/* Finale Card */
+.finale-card { background: linear-gradient(160deg, #1b1f29, #101319); border: 1px solid var(--gold); border-radius: 8px; padding: 20px; text-align: center; }
+.finale-rank { font-family: var(--serif); font-size: 3.2rem; font-weight: 700; color: var(--gold-bright); line-height: 1.1; margin: 8px 0; }
+.finale-summary { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 16px; }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80; background: rgba(5, 7, 10, 0.84); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-box {
+  width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto;
+  background: var(--paper); border: 1px solid var(--border-strong); border-top: 3px solid var(--gold); border-radius: 8px; padding: 18px;
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.modal-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 700; color: var(--gold); }
+
+/* Hotline Modal */
+.hotline-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+.hotline-tab { padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--paper-2); font-size: 0.82rem; }
+.hotline-tab.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); font-weight: 700; }
+.hotline-stage { display: grid; grid-template-columns: 152px 1fr; gap: 14px; align-items: start; background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+@media (max-width: 560px) { .hotline-stage { grid-template-columns: 1fr; } }
+.portrait-frame { width: 100%; max-width: 152px; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; border: 1px solid var(--gold); background: #101319; position: relative; margin: 0 auto; }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait-fallback {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at top, rgba(207,169,89,0.22), #11151c 75%); padding: 8px; text-align: center;
+}
+.portrait-initial { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; color: var(--gold); }
+.portrait-sub { font-size: 0.7rem; color: var(--ink-muted); }
+.expr-pill { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--ink-muted); background: #0f1218; }
+.speech-bubble { background: #0d1016; border: 1px solid var(--border-strong); border-radius: 6px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.72; margin: 8px 0 10px; white-space: pre-line; }
+
+/* Archive Search */
+.archive-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.archive-input {
+  flex: 1; min-width: 180px; min-height: 44px; padding: 8px 12px; border-radius: 6px;
+  border: 1px solid var(--border-strong); background: #0d1016; color: var(--ink); font-size: 0.86rem;
+}
+.archive-select {
+  min-height: 44px; padding: 8px 10px; border-radius: 6px;
+  border: 1px solid var(--border-strong); background: #0d1016; color: var(--ink); font-size: 0.82rem;
+}
+.archive-item { background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 10px; }
+.archive-meta { font-size: 0.75rem; color: var(--gold); margin-bottom: 4px; }
+.archive-hl { font-family: var(--serif); font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+
+/* Cast Modal */
+.cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.cast-card { background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 11px; display: flex; flex-direction: column; gap: 6px; }
+.cast-top { display: flex; align-items: center; gap: 10px; }
+.cast-avatar { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 1px solid var(--gold); background: #101319; flex-shrink: 0; position: relative; }
+.cast-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cast-avatar-fb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-weight: 700; color: var(--gold); font-size: 1.05rem; }
+.cast-name { font-family: var(--serif); font-weight: 700; font-size: 0.94rem; }
+.cast-role { font-size: 0.73rem; color: var(--gold); }
+.cast-bio { font-size: 0.78rem; color: var(--ink-muted); }
+
+/* Full-screen Trump Cut-in Overlay (5-Beat) */
+.trump-overlay {
+  position: fixed; inset: 0; z-index: 120;
+  background: radial-gradient(circle at center, #1f1419 0%, #07080c 78%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; overflow: hidden;
+}
+.trump-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.trump-stage {
+  position: relative; z-index: 3; width: 100%; max-width: 820px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+}
+.trump-band {
+  width: 100%; max-width: 720px; padding: 12px 16px; border-top: 2px solid #d94a4a; border-bottom: 2px solid #d94a4a;
+  background: linear-gradient(90deg, rgba(10,12,16,0.92), rgba(76,18,24,0.88), rgba(10,12,16,0.92));
+  display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+  animation: bandSlide 0.55s ease-out;
+}
+@keyframes bandSlide {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.trump-portrait {
+  width: 112px; height: 112px; border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--gold-bright); background: #0e1118; position: relative; flex-shrink: 0;
+}
+.trump-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.trump-title {
+  font-family: var(--serif); font-size: clamp(1.7rem, 5.2vw, 3rem); font-weight: 700;
+  letter-spacing: 0.16em; color: #fff5e1;
+  text-shadow: 0 0 22px rgba(217, 74, 74, 0.85), 0 3px 10px rgba(0, 0, 0, 0.9);
+  min-height: 1.4em;
+}
+.trump-kicker { font-size: 0.8rem; letter-spacing: 0.24em; color: var(--gold-bright); }
+.trump-line {
+  max-width: 680px; background: rgba(12, 15, 22, 0.92); border: 1px solid rgba(207, 169, 89, 0.65);
+  border-radius: 8px; padding: 14px 16px; font-size: 0.94rem; line-height: 1.75; color: var(--ink);
+}
+.trump-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.trump-skip-hint { font-size: 0.74rem; color: var(--ink-dim); }
+
+.shake-brief { animation: briefShake 0.24s ease-in-out; }
+@keyframes briefShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trump-band, .shake-brief { animation: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 150;
+  background: #1c2029; border: 1px solid var(--gold); color: var(--ink); padding: 10px 18px;
+  border-radius: 999px; font-size: 0.84rem; box-shadow: 0 8px 24px rgba(0,0,0,0.55); max-width: 92vw; text-align: center;
+}
+
+/* Print PDF Broadsheet Layout */
+@media print {
+  body { background: #ffffff !important; color: #111111 !important; padding: 0 !important; background-image: none !important; }
+  .topbar, #viewTitle, #commandArea, #finaleArea, .hud-bar, #btnBackHomeBottom, .modal-backdrop, .trump-overlay, .toast { display: none !important; }
+  #viewPlay { display: block !important; }
+  .play-grid { display: block !important; }
+  .newspaper {
+    background: #ffffff !important; color: #111111 !important; border: 2px solid #111111 !important;
+    box-shadow: none !important; padding: 16px !important;
+  }
+  .paper-masthead { border-top: 3px double #111111 !important; border-bottom: 2px solid #111111 !important; }
+  .paper-name, .paper-headline, .paper-lead, .exam-memo-body, .article-box p, .delta-item-reason { color: #111111 !important; }
+  .paper-edition, .article-kicker, .exam-memo-title, .delta-panel-title { color: #333333 !important; }
+  .article-box, .delta-panel, .delta-item, .exam-memo, .pen-red, .pen-blue {
+    background: #f8f8f8 !important; border-color: #666666 !important; color: #111111 !important;
+  }
+  .pen-red .pen-label { color: #a01818 !important; }
+  .pen-blue .pen-label { color: #124682 !important; }
+  .paper-cols { grid-template-columns: repeat(3, 1fr) !important; }
+  .paper-stamp { background: #ffffff !important; color: #111111 !important; border-color: #111111 !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-title">薬学時報</div>
+    <div class="brand-sub">PHARMA ALTERNI</div>
+    <span class="brand-ver">第2.1版</span>
+  </div>
+  <div class="topbar-actions">
+    <button id="btnHome" class="btn-ghost hidden" type="button">時代選択へ</button>
+    <button id="btnHotlineTop" class="btn-phone hidden" type="button">参謀へ電話</button>
+    <button id="btnArchiveTop" class="btn-ghost hidden" type="button">バックナンバー</button>
+    <button id="btnPrintTop" class="btn-ghost hidden" type="button">紙面印刷</button>
+    <button id="btnCast" class="btn-ghost" type="button">参謀名鑑 40名</button>
+    <button id="btnSettings" class="btn-ghost" type="button">設定</button>
+    <button id="btnSound" class="btn-ghost" type="button">音 OFF</button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="viewTitle">
+    <div class="hero-masthead">
+      <div class="hero-kicker">歴史創薬・第112回 薬剤師国家試験 全9科目横断 戦略新聞シミュレーション</div>
+      <h1 class="hero-title">薬学時報</h1>
+      <div class="hero-en">PHARMA ALTERNI</div>
+      <p class="hero-desc">8つの歴史的転換点へ降り立ち、自由記述の薬学指令で危機を切り拓け。毎号発行されるブロードシート紙面と赤ペン青ペン要点、名探偵コナン正本40名の参謀ホットライン、そして4種の助け舟が歴史と国試合格を繋ぐ。</p>
+      <div class="hero-meta-row">
+        <span class="meta-pill">完全オフライン内蔵裁定</span>
+        <span class="meta-pill">全8時代・国試全9科目網羅</span>
+        <span class="meta-pill">正本40名 3表情自動切替</span>
+        <span class="meta-pill">全100枚 assets 多段読込</span>
+      </div>
+    </div>
+
+    <div class="dash-strip">
+      <div class="dash-card">
+        <div class="dash-card-title">第112回 全9科目 習得度レーダー</div>
+        <div id="radarContainer" class="radar-wrap"></div>
+      </div>
+      <div class="dash-card">
+        <div>
+          <div class="dash-card-title" style="margin-bottom:10px;">攻略進捗と学習ログ管理</div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">攻略済み時代</div>
+              <div id="kpiCleared" class="kpi-val">0 / 8</div>
+              <div id="kpiOverallRank" class="kpi-sub">総合評価 未判定</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">発行紙面総数</div>
+              <div id="kpiIssues" class="kpi-val">0 号</div>
+              <div class="kpi-sub">バックナンバー保存</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">完全成功の指令</div>
+              <div id="kpiSuccess" class="kpi-val">0 回</div>
+              <div id="kpiAvgScore" class="kpi-sub">平均指標 0 点</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-actions">
+          <button id="btnGlobalArchive" class="btn-ghost" type="button">全時代バックナンバー検索</button>
+          <button id="btnExportJson" class="btn-ghost" type="button">学習ログ JSON出力</button>
+          <button id="btnExportMd" class="btn-ghost" type="button">学習ログ Markdown出力</button>
+          <button id="btnCopyMd" class="btn-ghost" type="button">Markdownコピー</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>時代シナリオ一覧（全8時代）</h2>
+      <span id="progressSummary">攻略済み 0 / 8 時代</span>
+    </div>
+    <div id="eraGrid" class="era-grid"></div>
+
+    <div style="margin-top:26px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+      <button id="btnResetProgress" class="btn-danger" type="button">保存記録を初期化</button>
+    </div>
+  </section>
+
+  <section id="viewPlay" class="hidden">
+    <div class="hud-bar">
+      <div class="gauge-box">
+        <div class="gauge-head"><span>舞台と号数</span><span id="hudIssue" class="gauge-val">第1号</span></div>
+        <div id="hudEraLabel" style="font-size:0.78rem; color:var(--gold); font-weight:700;">1928年 ロンドン</div>
+      </div>
+      <div class="gauge-box">
+        <div class="gauge-head"><span>臨床有効性</span><span><span id="valEff" class="gauge-val">60</span><span id="deltaEff" class="gauge-delta"></span></span></div>
+        <div class="gauge-track"><div id="barEff" class="gauge-fill" style="width:60%; background:#4aa876;"></div></div>
+      </div>
+      <div class="gauge-box">
+        <div class="gauge-head"><span>安全性と品質</span><span><span id="valSafe" class="gauge-val">60</span><span id="deltaSafe" class="gauge-delta"></span></span></div>
+        <div class="gauge-track"><div id="barSafe" class="gauge-fill" style="width:60%; background:#cfa959;"></div></div>
+      </div>
+      <div class="gauge-box">
+        <div class="gauge-head"><span>法規と社会信頼</span><span><span id="valTrust" class="gauge-val">60</span><span id="deltaTrust" class="gauge-delta"></span></span></div>
+        <div class="gauge-track"><div id="barTrust" class="gauge-fill" style="width:60%; background:#5893d4;"></div></div>
+      </div>
+      <div class="gauge-box">
+        <div class="gauge-head"><span>公衆衛生と供給網</span><span><span id="valHealth" class="gauge-val">60</span><span id="deltaHealth" class="gauge-delta"></span></span></div>
+        <div class="gauge-track"><div id="barHealth" class="gauge-fill" style="width:60%; background:#b96dc9;"></div></div>
+      </div>
+    </div>
+
+    <div class="play-grid">
+      <article class="newspaper">
+        <div class="paper-running-head">
+          <span id="paperRunningLeft">PHARMA ALTERNI BROADSHEET</span>
+          <span id="paperRunningRight">第112回 国試連動版</span>
+        </div>
+        <div class="paper-masthead">
+          <div class="paper-name">薬学時報</div>
+          <div id="paperMeta" class="paper-edition">第1号 創刊緊急号</div>
+        </div>
+        <div id="paperStamp" class="paper-stamp">緊急速報</div>
+
+        <div id="verdictWrap" class="verdict-row"></div>
+        <h2 id="paperHeadline" class="paper-headline"></h2>
+        <div id="leadPhotoBox" class="lead-photo"></div>
+        <div id="photoCaption" class="photo-caption"></div>
+        <p id="paperLead" class="paper-lead"></p>
+
+        <div class="paper-cols">
+          <div class="article-box">
+            <div class="article-kicker">創薬と薬理面</div>
+            <p id="artPharma"></p>
+          </div>
+          <div class="article-box">
+            <div class="article-kicker">臨床と実務面</div>
+            <p id="artClinical"></p>
+          </div>
+          <div class="article-box">
+            <div class="article-kicker">法規と衛生面</div>
+            <p id="artLaw"></p>
+          </div>
+        </div>
+
+        <div id="deltaPanel" class="delta-panel hidden">
+          <div class="delta-panel-title">4指標の変動理由内訳と解析ヒット語</div>
+          <div id="deltaGrid" class="delta-grid"></div>
+          <div id="hitKwRow" class="hit-kw-row"></div>
+        </div>
+
+        <div class="exam-memo">
+          <div class="exam-memo-head">
+            <div class="exam-memo-title">第112回 薬剤師国家試験 関連領域・赤ペン青ペン要点</div>
+            <div id="examSubjectTags" class="tag-row"></div>
+          </div>
+          <p id="examMemoText" class="exam-memo-body"></p>
+          <div class="pen-grid">
+            <div class="pen-box pen-red">
+              <div class="pen-label">赤ペン 合否の決め手・ひっかけ注意</div>
+              <div id="examRedPen"></div>
+            </div>
+            <div class="pen-box pen-blue">
+              <div class="pen-label">青ペン 基礎原理・比較整理</div>
+              <div id="examBluePen"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside id="commandArea" class="command-panel">
+        <div class="crisis-box">
+          <div id="crisisStep" class="crisis-label">緊急課題</div>
+          <div id="crisisTitle" class="crisis-title"></div>
+          <div id="crisisHint" class="crisis-hint"></div>
+        </div>
+
+        <label for="cmdInput" class="cmd-label">指令文の自由記述（日本語で入力・略語や表記ゆれ対応）</label>
+        <textarea id="cmdInput" class="cmd-textarea" placeholder="例 β-ラクタマーゼ阻害薬を併用し、投与間隔を短縮して%T>MICを確保する"></textarea>
+
+        <div>
+          <div style="font-size:0.76rem; color:var(--ink-muted); margin-bottom:6px;">戦術起案チップ（タップで入力欄へ下書き挿入・自由に編集可能）</div>
+          <div id="chipsWrap" class="chips-wrap"></div>
+        </div>
+
+        <div id="audienceBox" class="audience-box hidden">
+          <div class="audience-title">学会・現場世論動向の照会結果</div>
+          <div id="audienceBars"></div>
+          <div class="aud-note">この支持率はゲーム内の戦術評価演出であり、実在の統計データではありません。</div>
+        </div>
+
+        <div class="cmd-actions">
+          <button id="btnExecute" class="btn-primary" type="button">指令を発令し次号を発行</button>
+          <button id="btnClearCmd" class="btn-ghost" type="button">消去</button>
+        </div>
+
+        <div class="lifeline-box">
+          <div class="lifeline-head">
+            <div class="lifeline-title">緊急支援 4種の助け舟（1時代につき各1回）</div>
+          </div>
+          <div class="lifeline-grid">
+            <button id="btnLifePhone" class="lifeline-btn" type="button">
+              <span class="lifeline-btn-name">参謀ホットライン</span>
+              <span class="lifeline-btn-sub">主担当参謀へ直通相談</span>
+            </button>
+            <button id="btnLifeFifty" class="lifeline-btn" type="button">
+              <span class="lifeline-btn-name">戦術案の絞り込み</span>
+              <span class="lifeline-btn-sub">危険な誤答案を排除</span>
+            </button>
+            <button id="btnLifeAudience" class="lifeline-btn" type="button">
+              <span class="lifeline-btn-name">学会・世論動向照会</span>
+              <span class="lifeline-btn-sub">各戦術案の支持率を表示</span>
+            </button>
+            <button id="btnLifeTrump" class="lifeline-btn is-trump" type="button">
+              <span class="lifeline-btn-name">眠りの小五郎</span>
+              <span class="lifeline-btn-sub">真実はいつもひとつ 全画面推理</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="advisor-strip">
+          <div class="advisor-strip-title">この時代の主担当参謀へ直通電話</div>
+          <div id="advisorMiniList" class="advisor-mini-list"></div>
+        </div>
+      </aside>
+
+      <aside id="finaleArea" class="finale-card hidden">
+        <div style="font-size:0.8rem; color:var(--gold); letter-spacing:0.14em;">歴史改変 最終評価号外</div>
+        <div id="finaleRank" class="finale-rank">S</div>
+        <div id="finaleTitle" style="font-family:var(--serif); font-size:1.15rem; font-weight:700; margin-bottom:8px;"></div>
+        <p id="finaleSummary" class="finale-summary"></p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button id="btnReplayEra" class="btn-primary" type="button">この時代をもう一度やり直す</button>
+          <button id="btnFinalePrint" class="btn-ghost" type="button">最終号紙面を印刷・PDF保存</button>
+          <button id="btnFinaleArchive" class="btn-ghost" type="button">全号バックナンバーと国試メモを見る</button>
+          <button id="btnFinaleHome" class="btn-ghost" type="button">時代選択へ戻る</button>
+        </div>
+      </aside>
+    </div>
+
+    <div style="margin-top:26px; text-align:center;">
+      <button id="btnBackHomeBottom" class="btn-ghost" type="button">タイトルへ戻る</button>
+    </div>
+  </section>
+</main>
+
+<!-- Hotline Modal -->
+<div id="modalHotline" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">参謀ホットライン 秘密直通回線</div>
+      <button id="btnCloseHotline" class="btn-ghost" type="button">通話を切る</button>
+    </div>
+    <div id="hotlineTabs" class="hotline-tabs"></div>
+    <div class="hotline-stage">
+      <div id="hotlinePortrait" class="portrait-frame"></div>
+      <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div id="hotlineName" style="font-family:var(--serif); font-size:1.12rem; font-weight:700;"></div>
+          <span id="hotlineExprBadge" class="expr-pill">通常</span>
+        </div>
+        <div id="hotlineRole" style="font-size:0.78rem; color:var(--gold); margin-top:2px;"></div>
+        <div id="hotlineSpeech" class="speech-bubble"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnSpeakHint" class="btn-phone" type="button">音声で読み上げる</button>
+          <button id="btnRingAgain" class="btn-ghost" type="button">別の角度から聞く</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Archive Modal -->
+<div id="modalArchive" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">薬学時報 バックナンバー書庫・全文検索</div>
+      <button id="btnCloseArchive" class="btn-ghost" type="button">閉じる</button>
+    </div>
+    <div class="archive-controls">
+      <input id="archiveSearchInput" class="archive-input" type="search" placeholder="キーワード検索（例 CYP3A4、TERMS、MRSA、ワルファリン）">
+      <select id="archiveVerdictFilter" class="archive-select">
+        <option value="all">すべての判定</option>
+        <option value="success">完全成功</option>
+        <option value="partial">部分的成功</option>
+        <option value="ripple">副作用と波紋</option>
+        <option value="fail">危機悪化</option>
+      </select>
+    </div>
+    <div id="archiveCount" style="font-size:0.76rem; color:var(--ink-muted); margin-bottom:10px;"></div>
+    <div id="archiveList"></div>
+  </div>
+</div>
+
+<!-- Cast Modal -->
+<div id="modalCast" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title">参謀名鑑 名探偵コナン正本40名</div>
+      <button id="btnCloseCast" class="btn-ghost" type="button">閉じる</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:12px;">名探偵コナン正本40名・3表情（通常・真剣・笑顔）を、局面と結果に応じて自動で切り替えます。</p>
+    <div id="castGrid" class="cast-grid"></div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div id="modalSettings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-head">
+      <div class="modal-title">演出と音声の設定</div>
+      <button id="btnCloseSettings" class="btn-ghost" type="button">閉じる</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--gold); margin-bottom:6px;">切り札の全画面演出モード</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnTrumpFull" class="btn-ghost" type="button">フル演出</button>
+          <button id="btnTrumpShort" class="btn-ghost" type="button">短縮版</button>
+          <button id="btnTrumpOff" class="btn-ghost" type="button">静止表示のみ</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--gold); margin-bottom:6px;">新聞社アンビエントBGM（効果音ON時）</div>
+        <button id="btnBgmToggle" class="btn-ghost" type="button">BGM OFF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Full-screen Trump Cut-in Overlay -->
+<div id="trumpOverlay" class="trump-overlay hidden" role="dialog" aria-modal="true">
+  <canvas id="trumpCanvas" class="trump-canvas"></canvas>
+  <div id="trumpStage" class="trump-stage">
+    <div id="trumpKicker" class="trump-kicker">作品固有の切り札 眠りの小五郎</div>
+    <div id="trumpBand" class="trump-band">
+      <div id="trumpPortraitKogoro" class="trump-portrait"></div>
+      <div id="trumpPortraitConan" class="trump-portrait"></div>
+    </div>
+    <div id="trumpTitle" class="trump-title"></div>
+    <div id="trumpLine" class="trump-line"></div>
+    <div id="trumpActions" class="trump-actions hidden">
+      <button id="btnApplyTrumpHint" class="btn-primary" type="button">この推理要点を指令欄へ反映</button>
+      <button id="btnCloseTrump" class="btn-ghost" type="button">司令室へ戻る</button>
+    </div>
+    <div id="trumpSkipHint" class="trump-skip-hint">画面タップで演出を最後まで進める</div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const GAME_DATA = {"version":"2.1.0","subjects9":["物理","化学","生物","衛生","薬理","薬剤","病態","法規","実務"],"synonyms":{"β-ラクタム":["ベータラクタム","beta-lactam","βラクタム","ベータ-ラクタム","β-lactam"],"β-ラクタマーゼ":["ベータラクタマーゼ","ラクタマーゼ","beta-lactamase","βラクタマーゼ"],"%t>mic":["t>mic","時間依存","時間依存性","time above mic","micを上回る時間","投与間隔を短縮","分割投与"],"pbp":["ペニシリン結合タンパク","ペニシリン結合タンパク質","細胞壁合成","ペプチドグリカン"],"pbp2":["pbp2'","pbp2a","メチシリン耐性","mrsa"],"tdm":["薬物血中濃度モニタリング","血中濃度測定","血中濃度モニタリング","トラフ濃度","トラフ"],"バンコマイシン":["vcm","グリコペプチド"],"mrsa":["メチシリン耐性黄色ブドウ球菌"],"amr":["薬剤耐性","耐性菌対策","抗菌薬適正使用","ast"],"ラセミ化":["光学異性体","鏡像異性体","エナンチオマー","r体","s体","光学分割"],"glp":["非臨床試験基準","安全性試験基準"],"gcp":["治験基準","臨床試験実施基準"],"gmp":["製造管理及び品質管理","製造品質管理"],"gvp":["製造販売後安全管理","市販後安全管理"],"pmda":["医薬品医療機器総合機構","救済制度","副作用被害救済"],"terms":["サリドマイド製剤安全管理手順","安全管理手順","登録管理"],"rmp":["医薬品リスク管理計画","リスク管理計画"],"hmg-coa":["hmgcoa","スタチン","コレステロール生合成","メバスタチン"],"ldl受容体":["ldlレセプター","srebp","アップレギュレーション"],"cyp3a4":["3a4","シトクロムp450","グレープフルーツ","gfj","アゾール","イトラコナゾール","クラリスロマイシン"],"cyp2c9":["2c9","ミコナゾール"],"oatp1b1":["有機アニオントランスポーター","肝取り込みトランスポーター","シクロスポリン"],"横紋筋融解症":["ミオグロビン","赤褐色尿","ck上昇","クレアチンキナーゼ","筋肉痛"],"npc1l1":["エゼチミブ","小腸コレステロール"],"pcsk9":["エボロクマブ","アリロクマブ"],"bcr-abl":["フィラデルフィア染色体","t(9;22)","チロシンキナーゼ","イマチニブ"],"t315i":["ゲートキーパー変異","ポナチニブ","アシミニブ","第3世代tki"],"irae":["免疫関連有害事象","免疫チェックポイント","pd-1","pd-l1","ctla-4","ニボルマブ","ペムブロリズマブ"],"インフュージョン":["infusion reaction","投与時反応","前投薬","抗ヒスタミン"],"バイオシミラー":["バイオ後続品","同等性","同質性"],"塩化鉄":["fecl3","塩化鉄(iii)","塩化鉄iii","紫呈色","フェノール性水酸基"],"ph分配仮説":["ヘンダーソン","ハッセルバルヒ","分子形","非解離形","pka"],"腸溶":["腸溶錠","腸溶コーティング","崩壊試験第1液","第2液","pH1.2","pH6.8"],"アスピリンジレンマ":["txa2","pgi2","低用量アスピリン","不可逆的アセチル化","無核"],"アスピリン喘息":["nsaids過敏喘息","ロイコトリエン","5-リポキシゲナーゼ"],"ライ症候群":["小児インフルエンザ","水痘","アセトアミノフェン"],"dds":["ドラッグデリバリー","徐放","プロドラッグ","リポソーム","epr効果","ターゲティング"],"疑義照会":["薬剤師法第24条","24条","処方医へ確認","処方確認"],"トレーシングレポート":["服薬情報等提供書","服薬情報提供"],"ポリファーマシー":["多剤併用","重複処方","減薬","お薬手帳"],"ccr":["egfr","cockcroft","コッククロフト","腎機能","クレアチニンクリアランス"],"od錠":["口腔内崩壊錠","剤形変更","貼付剤"],"医療用麻薬":["オピオイド","堅固な設備","施錠","レスキュー","緩下薬"],"tpn":["中心静脈栄養","高カロリー輸液","クリーンベンチ","無菌調製"],"lnp":["脂質ナノ粒子","シュードウリジン","修飾ウリジン","エンドソーム","コールドチェーン"],"エンベロープ":["ノンエンベロープ","次亜塩素酸ナトリウム","ノロウイルス","消毒用エタノール"],"陽性的中率":["ppv","有病率","感度","特異度","偽陽性","ベイズ"],"基本再生産数":["r0","実効再生産数","rt","集団免疫"],"リトナビル":["ニルマトレルビル","パキロビッド","併用禁忌"],"感染症法":["1類","2類","3類","4類","5類","新型インフルエンザ"],"hplc":["逆相","ods","分離度","クロマトグラフィー"],"nmr":["1h-nmr","化学シフト","スピン結合","カップリング"],"ms":["lc-ms","質量分析","分子量","フラグメント"],"ワルファリン":["pt-inr","ビタミンk","凝固因子","納豆","エポキシド還元酵素"],"css":["定常状態","cltot","全身クリアランス","分布容積","vd","半減期","0.693","負荷投与"],"モバイルファーマシー":["災害派遣","遊離残留塩素","0.1mg/l","dvt","深部静脈血栓","エコノミークラス"],"ebm":["科学的根拠","医療安全","薬薬連携","患者中心"]},"eras":[{"id":"era_1928","year":"1928年","location":"ロンドン","title":"ペニシリン発見と抗菌薬革命","subtitle":"アオカビの阻止円から始まる抗菌薬の夜明けと耐性菌との戦い","subjects":["生物","化学","薬理","衛生"],"main_bg":"bg_002","advisors":["haibara","agasa","heiji","araide","chianti","shinichi"],"date_base":"1928年9月28日 ロンドン支局発","opening_headline":"ブドウ球菌が溶けた 謎のアオカビ培養皿に医学界騒然","opening_lead":"ロンドンの病院研究室で、放置された培養皿に混入したアオカビの周囲だけ黄色ブドウ球菌が溶解する現象が報告された。精製法も量産体制も未確立のまま、感染症死が絶えない戦時医療の現場から緊急の指揮要請が届いている。","opening_articles":{"pharma":"アオカビ産生物質は細菌の細胞壁合成を阻害すると推測されるが、抽出時の熱や酸で容易に失活する不安定さが最大の壁となっている。","clinical":"敗血症や創傷感染による死亡率は依然として極めて高い。投与経路と投与間隔の設計を誤れば、有効血中濃度を維持できない。","law":"戦時下の増産には品質の均一化と無菌管理が不可欠であり、将来的な耐性菌出現を見据えた適正使用の原則づくりも急務である。"},"opening_exam_note":"ペニシリン系はβ-ラクタム環を持ち、細菌のペニシリン結合タンパク質（PBP）を阻害して細胞壁（ペプチドグリカン）合成を抑制する殺菌性抗菌薬である。PK/PDパラメータは時間依存性の%T>MICが指標となる。","opening_red":"β-ラクタム環の開裂（加水分解）は失活直結。PK/PDはCmax/MICではなく時間依存性の%T>MIC。","opening_blue":"PBP阻害による細胞壁合成阻害＝ヒト細胞に細胞壁がないため選択毒性が高い。","bg_map":{"success":["bg_027","bg_028","bg_021","bg_022"],"partial":["bg_023","bg_024","bg_025","bg_026"],"ripple":["bg_010","bg_026","bg_029"],"fail":["bg_029","bg_030"]},"turns":[{"crisis":"第1局 不安定な抽出液の精製と作用機序の特定","subjects":["化学","生物","薬剤"],"prompt_hint":"β-ラクタム環の分解を防ぎつつ、細菌特異的な作用点（細胞壁・PBP）を活かした抽出・精製方針を指令せよ。","chips":["低温・中性条件で凍結乾燥し、β-ラクタム環の加水分解を防ぎながらPBP阻害活性を保持して精製する","深部培養法と有機溶媒抽出を組み合わせて収量を上げ、無菌ろ過で注射用原薬を確立する","高温で一気に煮沸濃縮して大量抽出を急ぐ"],"audience":[56,36,8],"bad_chip_idx":2,"strong_kw":["β-ラクタム","pbp","細胞壁","ペプチドグリカン","凍結乾燥","低温","中性","深部培養","無菌ろ過","加水分解","抽出"],"safety_kw":["無菌","安定","分解","精製","品質","力価"],"bad_kw":["煮沸","高温","強酸","強アルカリ","放置"],"exam_point":"ペニシリンGは酸に不安定なため経口投与に不向きで注射剤として用いる。β-ラクタム環の開裂（加水分解）を防ぐ低温・中性条件と凍結乾燥が安定性確保の鍵となる。","red_pen":"ペニシリンGは酸でβ-ラクタム環が加水分解されるため経口不可・注射用。高温煮沸は完全失活のひっかけ。","blue_pen":"4員環のβ-ラクタム環がひずみを持ち、PBPのセリン残基をアシル化して細胞壁架橋を阻害する。","trump_hint":"β-ラクタム環は熱と酸に極端に弱い4員環だ。低温・中性条件と凍結乾燥で分解を防ぎ、細菌特異的なPBP阻害活性を守り抜け！"},{"crisis":"第2局 臨床投与設計と時間依存性PK/PDの確立","subjects":["薬理","薬剤","実務"],"prompt_hint":"敗血症病棟での実戦投与が始まった。有効性を最大化しつつアナフィラキシーを防ぐ投与設計を指令せよ。","chips":["時間依存性抗菌薬として%T>MICを確保するため投与間隔を短縮し分割投与とし、即時型アレルギー歴を事前確認する","腎排泄型のため腎機能に応じて投与量を調整し、感受性試験でMICを確認してから適正投与する","1日1回の超高用量単回投与で一気に菌を叩く"],"audience":[61,31,8],"bad_chip_idx":2,"strong_kw":["%t>mic","時間依存","投与間隔","分割","持続","mic","感受性","腎排泄","腎機能"],"safety_kw":["アレルギー","アナフィラキシー","過敏","問診","アドレナリン","ショック"],"bad_kw":["1日1回","単回","確認せず","問診なし"],"exam_point":"β-ラクタム系は時間依存性抗菌薬であり、血中濃度がMICを上回る時間割合（%T>MIC）を長くするため頻回投与や持続点滴が有効である。重大な副作用としてI型アレルギーによるアナフィラキシーに注意する。","red_pen":"β-ラクタム系は時間依存性（%T>MIC）なので1日1回高用量は誤り。I型アレルギー歴の事前確認が必須。","blue_pen":"濃度依存性（アミノグリコシド・キノロン）のCmax/MICと対比して整理。ショック時はアドレナリン筋注。","trump_hint":"1日1回のドカン打ちは濃度依存性薬のやり方だ！β-ラクタム系は%T>MICを稼ぐ分割投与と、I型アレルギー問診の徹底が決め手だぜ！"},{"crisis":"第3局 β-ラクタマーゼ産生菌と耐性菌MRSAの台頭","subjects":["生物","薬理","病態"],"prompt_hint":"ペニシリンが効かない黄色ブドウ球菌が病棟に広がった。耐性機序を見抜き対抗策を指令せよ。","chips":["β-ラクタマーゼ阻害薬（クラブラン酸など）を併用し、MRSA疑いにはPBP2'に依存しないバンコマイシンとTDMへ切り替える","抗菌薬適正使用支援チームを編成し、広域抗菌薬の乱用制限と手指衛生・接触予防策を徹底する","ペニシリンGの投与量を単純に3倍へ増量して押し切る"],"audience":[64,29,7],"bad_chip_idx":2,"strong_kw":["β-ラクタマーゼ","クラブラン酸","スルバクタム","タゾバクタム","mrsa","バンコマイシン","tdm","pbp2","適正使用","手指衛生"],"safety_kw":["耐性","隔離","接触予防","トラフ","腎毒性","レッドマン"],"bad_kw":["3倍","増量","乱用","放置"],"exam_point":"β-ラクタマーゼによる加水分解にはβ-ラクタマーゼ阻害薬（クラブラン酸、スルバクタム、タゾバクタム）の配合が有効。PBP2'を産生するMRSAにはバンコマイシン（グリコペプチド系）を用い、腎毒性予防のためTDMでトラフ濃度を管理する。","red_pen":"MRSAの耐性機序はβ-ラクタマーゼではなく親和性の低いPBP2'産生。バンコマイシンはTDM（AUC/MIC・トラフ）と緩徐点滴（レッドマン症候群予防）が鉄則。","blue_pen":"β-ラクタマーゼ阻害薬配合（アモキシシリン・クラブラン酸、ピペラシリン・タゾバクタム等）と抗MRSA薬の使い分けを整理。","trump_hint":"MRSAはPBP2'を持っていてペニシリン増量じゃ絶対に効かない！β-ラクタマーゼ阻害薬と、バンコマイシン＋TDMへの切り替えが真実だ！"},{"crisis":"第4局 グラム陰性桿菌への拡大と緑膿菌対策","subjects":["化学","生物","薬理"],"prompt_hint":"グラム陽性菌だけでなくグラム陰性桿菌や緑膿菌による重症肺炎が発生した。構造修飾と抗菌スペクトルの戦略を指令せよ。","chips":["側鎖を化学修飾した広域ペニシリン（ピペラシリン等）やセフェム系を開発し、外膜ポーリン透過性を高めて緑膿菌に対応する","カルバペネム系は最後の切り札として温存し、培養結果に基づくデ・エスカレーションを徹底する","グラム陽性菌専用のペニシリンGだけで全感染症を統一治療する"],"audience":[54,38,8],"bad_chip_idx":2,"strong_kw":["側鎖","ピペラシリン","セフェム","カルバペネム","緑膿菌","グラム陰性","ポーリン","外膜","デ・エスカレーション","培養"],"safety_kw":["温存","耐性菌","適正","スペクトル"],"bad_kw":["統一","ペニシリンgだけ","培養なし"],"exam_point":"グラム陰性菌は外膜を持つためペニシリンGは透過しにくい。側鎖修飾によりピペラシリンなどの抗緑膿菌ペニシリンや第3・4世代セフェム系が開発された。カルバペネム系の乱用防止とデ・エスカレーションが重要。","red_pen":"緑膿菌に有効なβ-ラクタムはピペラシリン、セフタジジム、セフェピム、メロペネム等。第1世代セフェム（セファゾリン）は緑膿菌に無効。","blue_pen":"グラム陰性菌の外膜透過性（ポーリン通過）を側鎖修飾で改善した構造活性相関と、培養後の狭域化（デ・エスカレーション）を繋げて理解。","trump_hint":"グラム陰性菌には外膜の壁がある！側鎖修飾したピペラシリン等でポーリンを突破し、培養結果でデ・エスカレーションを徹底するんだ！"},{"crisis":"第5局 抗菌薬時代の永続化と世界保健基準の策定","subjects":["衛生","法規","実務"],"prompt_hint":"最終局。AMR（薬剤耐性）から未来の医療を守るための国際指針と次世代研究体制を指令せよ。","chips":["AMR対策アクションプランとして処方監視・感受性サーベイランス・ワンヘルス連携を制度化し、新規作用点の創薬投資を継続する","患者への飲み切り指導と不要なウイルス性感冒への抗菌薬処方抑制を国際標準に定める","全抗菌薬を処方箋不要で自由販売して普及を最優先する"],"audience":[58,36,6],"bad_chip_idx":2,"strong_kw":["amr","ワンヘルス","サーベイランス","適正使用","飲み切り","ウイルス","処方抑制","新規作用点","国際"],"safety_kw":["教育","監視","品質","ガイドライン"],"bad_kw":["自由販売","処方箋不要","全員に配布"],"exam_point":"薬剤耐性（AMR）対策では、ヒト・動物・環境を一体で捉えるワンヘルス・アプローチ、ウイルス性上気道炎への不要な抗菌薬処方の回避、および患者のアドヒアランス向上が国試衛生・実務の重要論点となる。","red_pen":"抗菌薬は細菌に効くものでありウイルス性感冒には無効。自己中断や自由販売は耐性菌選択を加速させる。","blue_pen":"ワンヘルス・アプローチ（ヒト・動物・環境の統合監視）とAST（抗菌薬適正使用支援チーム）の役割を押さえる。","trump_hint":"ウイルス性の風邪に抗菌薬は無効だし、自由販売は耐性菌の温床だ！ワンヘルス連携のAMR対策と適正使用の制度化で未来を守れ！"}],"advisor_hints":{"haibara":["ペニシリンの命はβ-ラクタム環よ。熱や酸で開裂したらただの無力な化合物。低温・中性条件と凍結乾燥、そして標的のPBPを忘れないことね。","β-ラクタム系は時間依存性よ。ピークの高さじゃなく%T>MICを伸ばす分割投与、それにI型アレルギーの事前確認が基本中の基本だわ。","β-ラクタマーゼには阻害薬の配合、PBP2'を持つMRSAにはバンコマイシンとTDMよ。力押しで増量しても効かないものは効かないわ。"],"agasa":["おお、アオカビの培養液は繊細なんじゃ。深部培養と無菌ろ過、低温精製で安定性を保つ工夫が歴史を変えたんじゃよ。","MICを上回る時間を保つことが大事なんじゃな。腎排泄型じゃから、患者さんの腎機能も忘れずに見ておくのじゃぞ。","細菌も進化して外膜や分解酵素で対抗してくるんじゃ。側鎖を修飾した広域薬と、培養結果に応じた使い分けが鍵じゃ。"],"heiji":["現場の培養皿をよく見ぃや！菌が溶けてんのは細胞壁がやられとる証拠や。熱かけたら元も子もあらへんで。","1日1回ドカンと打つんちゃうで！時間依存性やから%T>MICを意識して間隔を詰めるんが正解や。","MRSAが出たらペニシリン増やしても無駄やで！バンコマイシンに切り替えてTDMで血中濃度見張るんが現場の鉄則や。"],"araide":["敗血症の患者さんには、精製を待つ時間も治療の一部です。投与間隔と腎機能を見ながら有効血中濃度を保ちましょう。","アレルギーの既往確認を怠ると、救うはずの薬が危機になります。初回投与の観察体制を整えてください。","培養結果に応じて使い分ける姿勢が、耐性菌を増やさない臨床の基本です。"],"chianti":["的はβ-ラクタム環だ！熱と酸で開裂したら終わりだ、冷やして守り抜きな！","時間依存性だ、ピークじゃなく%T>MICを伸ばすんだよ！間隔を詰めて撃ち続けな！","MRSAにペニシリン増量は無駄弾だ！バンコマイシンとTDMに切り替えな！"],"shinichi":["アオカビの周りだけ菌が溶けた——偶然じゃない、細胞壁合成を止める物質の証拠だ。精製条件を詰めるぞ。","%T>MICが鍵だ。血中濃度がMICを上回る時間を伸ばす分割投与が、推理の筋道に合ってる。","耐性菌が出たら標的が変わった証拠だ。PBP2'を持つMRSAにはバンコマイシン、ここを外すなよ。"]}},{"id":"era_1961","year":"1961年","location":"欧州・日本","title":"サリドマイド薬害と薬事法制の夜明け","subtitle":"鏡像異性体の罠を見抜き、GCP・GMP・救済制度で安全の礎を築け","subjects":["法規","化学","衛生"],"main_bg":"bg_003","advisors":["eri","kuriyama","megure","shiratori","kir","james"],"date_base":"1961年11月26日 欧州・東京同時発","opening_headline":"安全と謳われた催眠薬に重大疑惑 世界各地で催奇形性報告が急増","opening_lead":"「妊婦にも安全」として広く市販されたサリドマイド製剤に関し、欧州の小児科医から四肢奇形との関連が強く警告された。しかし企業側は因果関係の未証明を理由に出荷停止を渋り、規制当局の初動も遅れている。","opening_articles":{"pharma":"サリドマイドは不斉炭素を1つ持つラセミ体として供給されており、R体に鎮静作用、S体に催奇形性が関与すると議論されている。","clinical":"妊娠初期の器官形成期における服用歴と先天異常の集積が疫学調査で浮かび上がり、即時回収と情報提供が急務となっている。","law":"現行の薬事制度には臨床試験の厳格な基準や市販後副作用報告の義務が整っておらず、被害拡大を防ぐ法改正が避けられない。"},"opening_exam_note":"サリドマイドはR体（鎮静作用）とS体（催奇形性）の鏡像異性体を持つが、生体内で容易にラセミ化するためR体のみを分離投与しても催奇形性は防げない。この薬害を契機にGCP・GLP・GMPおよび医薬品副作用被害救済制度の整備が進んだ。","opening_red":"「R体だけ分離すれば安全」は国試最頻出の誤答ひっかけ。生体内で速やかにラセミ化してS体が生じる。","opening_blue":"薬害を契機にGLP・GCP・GMP・GVP・PMDA副作用被害救済制度・TERMSへと安全網が体系化された。","bg_map":{"success":["bg_037","bg_038","bg_012"],"partial":["bg_031","bg_032","bg_035","bg_036"],"ripple":["bg_033","bg_034","bg_014"],"fail":["bg_039","bg_040"]},"turns":[{"crisis":"第1局 出荷停止・緊急回収と予防原則の発動","subjects":["法規","衛生","実務"],"prompt_hint":"因果関係の完全証明を待つべきか、即時出荷停止・回収へ踏み切るべきか。緊急安全措置を指令せよ。","chips":["予防原則に基づき即時出荷停止と自主回収命令を発出し、全国の医療機関・薬局へ妊婦服用中止の緊急安全性情報を伝達する","産科カルテの後ろ向き疫学調査を全国一斉に開始し、服用時期（器官形成期）との関連を迅速に集計する","完全な動物実験の証明が揃うまで現行の販売を継続する"],"audience":[62,31,7],"bad_chip_idx":2,"strong_kw":["出荷停止","回収","予防原則","緊急安全性情報","妊婦","服用中止","疫学","器官形成期","即時"],"safety_kw":["情報提供","薬局","医療機関","調査","安全"],"bad_kw":["販売を継続","様子見","証明が揃うまで","放置"],"exam_point":"薬害拡大防止には疑わしき段階で迅速な出荷停止・回収と情報伝達を行う予防原則が不可欠である。妊娠4〜7週頃の器官形成期は特に催奇形性リスクが高い。","red_pen":"因果関係の完全証明を待つ間に被害が拡大した歴史が教訓。妊娠4〜7週の器官形成期が最も催奇形性感受性が高い。","blue_pen":"緊急安全性情報（イエローレター）と安全性速報（ブルーレター）、回収クラス分類（クラスI〜III）の整理へ接続。","trump_hint":"完全証明を待ってから回収では手遅れだ！予防原則で即時出荷停止・回収と緊急安全性情報の伝達を命じるのが唯一の正解だぜ！"},{"crisis":"第2局 光学異性体（R体・S体）と生体内ラセミ化の罠","subjects":["化学","衛生","生物"],"prompt_hint":"「鎮静作用のあるR体だけを光学分割して再発売すれば安全だ」という提案が出た。化学的根拠で裁定せよ。","chips":["R体のみを単離しても生体内の生理的pH条件下で容易にラセミ化してS体が生成するため、光学分割での再発売を却下する","動物種差を考慮しウサギを含む複数動物種での生殖発生毒性試験（GLP準拠）を承認要件に義務付ける","R体だけ精製すれば催奇形性はゼロになるため再発売を承認する"],"audience":[65,29,6],"bad_chip_idx":2,"strong_kw":["ラセミ化","生体内","光学分割","r体","s体","却下","生殖発生毒性","ウサギ","種差","glp"],"safety_kw":["催奇形性","動物","試験","安全"],"bad_kw":["再発売を承認","ゼロになる","r体だけなら安全"],"exam_point":"サリドマイドの光学異性体は生体内で速やかにラセミ化するため、R体単独投与でも催奇形性を回避できない。またマウス・ラットでは催奇形性が出にくくウサギで発現する種差も国試頻出である。","red_pen":"R体単離でも生体内pHで速やかにラセミ化してS体へ変換される。マウス・ラットではなくウサギで催奇形性が発現した種差も必出。","blue_pen":"グルタルイミド環の不斉炭素α位プロトンが脱離しやすくエノール化を介してラセミ化する有機化学的機序とGLPの生殖発生毒性試験。","trump_hint":"R体だけを分けても生体内で速やかにラセミ化してS体に戻る！光学分割の再発売は却下し、ウサギを含む複数種でのGLP試験を義務付けろ！"},{"crisis":"第3局 承認審査の厳格化とGCP・GMP・GVP体制の法制化","subjects":["法規","薬剤","実務"],"prompt_hint":"二度と薬害を起こさないための医薬品開発・製造・市販後の3本柱を制度設計せよ。","chips":["非臨床のGLP、臨床試験のGCP、製造品質のGMP、市販後安全管理のGVPおよび再審査・再評価制度を法制化する","企業・医療関係者からの副作用等報告制度を義務付け、規制当局の独立審査体制を強化する","企業の自主基準に委ねて審査期間短縮だけを優先する"],"audience":[60,34,6],"bad_chip_idx":2,"strong_kw":["gcp","gmp","glp","gvp","gpsp","再審査","再評価","副作用報告","法制化","薬機法","薬事法"],"safety_kw":["品質","倫理","インフォームド","市販後","審査"],"bad_kw":["自主基準","短縮だけ","審査省略"],"exam_point":"医薬品の品質・有効性・安全性を担保するため、GLP（非臨床）、GCP（治験）、GMP（製造管理・品質管理）、GQP（品質管理）、GVP（製造販売後安全管理）の基準が体系化された。","red_pen":"GQP（製造販売業の品質管理）とGMP（製造業の製造管理・品質管理）、GVP（安全管理）とGPSP（製造販売後調査・試験）の取り違えに注意。","blue_pen":"開発（GLP→GCP）→製造（GMP/GQP）→市販後（GVP/GPSP・再審査・再評価）の時系列フローで丸ごと整理。","trump_hint":"企業の自主基準任せでは薬害は防げない！GLP・GCP・GMP・GVPの4基準と副作用報告制度を法制化して安全網を固めるんだ！"},{"crisis":"第4局 医薬品副作用被害救済制度の創設","subjects":["法規","実務"],"prompt_hint":"適正使用にもかかわらず副作用被害を受けた患者を迅速に救済する制度の要件と仕組みを指令せよ。","chips":["製薬企業の拠出金を財源とし、適正使用による入院相当以上の重篤な副作用被害を民事責任とは切り離してPMDAが迅速救済する制度を設ける","医療費・障害年金・遺族年金などの給付区分を定め、抗がん剤など一部対象外医薬品の明示と周知を徹底する","裁判で企業の過失が確定した被害者のみに限定して補償する"],"audience":[63,30,7],"bad_chip_idx":2,"strong_kw":["救済制度","pmda","拠出金","適正使用","入院","医療費","障害年金","遺族年金","迅速"],"safety_kw":["無過失","対象外","抗がん剤","周知"],"bad_kw":["裁判で過失","確定した被害者のみ","補償しない"],"exam_point":"医薬品副作用被害救済制度（PMDA運営）は、製造販売業者の拠出金を財源とし、適正使用にもかかわらず生じた入院治療を必要とする程度以上の健康被害を迅速に救済する。なお、がん化学療法薬や免疫抑制薬の一部は対象除外医薬品とされる。","red_pen":"財源は税金ではなく製造販売業者からの拠出金。対象は「適正使用」かつ「入院相当以上」で、抗がん剤等の対象除外医薬品がある。","blue_pen":"民事訴訟の過失責任追及を待たずに無過失で迅速救済するPMDAの公的制度。請求は被害者本人または遺族が行う。","trump_hint":"裁判の決着を待っていては患者は救えない！製薬企業の拠出金を財源に、適正使用での入院相当以上の被害をPMDAが迅速救済する制度だ！"},{"crisis":"第5局 現代への継承 サリドマイドの多発性骨髄腫への再評価とTERMS管理","subjects":["法規","病態","実務"],"prompt_hint":"最終局。後に血管新生阻害・免疫調節作用が見出されたサリドマイドを多発性骨髄腫へ安全に用いる厳格管理手順を指令せよ。","chips":["処方医師・責任薬剤師・患者を登録する安全管理手順（TERMS）を導入し、妊娠検査・避妊徹底・残薬回収と調剤前確認を義務付ける","薬害の歴史を薬学教育と添付文書警告に刻み、有効性とリスク管理計画（RMP）の両立モデルを確立する","有効性が証明されたため一般の処方薬と同じ通常流通へ戻す"],"audience":[66,28,6],"bad_chip_idx":2,"strong_kw":["terms","多発性骨髄腫","登録","妊娠検査","避妊","残薬","rmp","リスク管理","血管新生","安全管理"],"safety_kw":["警告","厳格","確認","管理手順"],"bad_kw":["通常流通","一般の処方薬と同じ","制限解除"],"exam_point":"サリドマイドは多発性骨髄腫治療薬として再承認されたが、催奇形性防止のため極めて厳格な安全管理手順（TERMS）による登録・妊娠検査・避妊・処方毎の確認が必須となっている。","red_pen":"サリドマイドはTERMS、レナリドミド・ポマリドミドはRevMate。通常流通は絶対に認められない。","blue_pen":"セレブロン結合による血管新生阻害・免疫調節作用（IMiDs）というドラッグリポジショニングとRMP（医薬品リスク管理計画）の代表例。","trump_hint":"通常流通へ戻すなんてもってのほかだ！多発性骨髄腫への再承認には、登録・妊娠検査・避妊・残薬回収を義務付けるTERMS管理が絶対条件だぜ！"}],"advisor_hints":{"eri":["まずは原則からよ。因果関係の完全証明を待ってから回収していては被害が広がるわ。予防原則に基づく即時出荷停止と緊急安全性情報の伝達を急ぎなさい。","化学の罠を見落とさないで。R体だけ分けても生体内でラセミ化してS体に変わるのよ。光学分割での再発売は法的にも科学的にも却下すべきだわ。","制度設計の柱はGLP・GCP・GMP・GVP、そして適正使用の被害を迅速に救うPMDAの副作用被害救済制度よ。財源は製薬企業の拠出金、ここを正確に押さえなさい。"],"kuriyama":["妃先生のおっしゃる通り、回収の遅れが最も致命的です。全国の医療機関・薬局への一斉通知と疫学調査を同時に動かしましょう。","動物種差の資料を照合しました。マウスやラットでは出にくくウサギで発現するため、複数種での生殖発生毒性試験の義務化が必要です。","現代の再承認では多発性骨髄腫への有効性と引き換えに、TERMSによる医師・薬剤師・患者の登録管理と妊娠回避確認が不可欠になります。"],"megure":["な、なにィ！？危険の疑いがある薬を売り続けるなど言語道断だ！直ちに出荷停止と回収、そして現場への周知を徹底せよ！","法改正でGLP・GCP・GMP・GVPの規律をビシッと固めねば、現場の安全は守れんぞ！","被害者救済も待ったなしだ。裁判を待たずに適正使用の被害を救う制度と、厳格な安全管理手順TERMSの両輪で守るんだ！"],"shiratori":["予防原則に基づく出荷停止と回収は、因果の完全証明を待たずに執行すべき行政措置です。","GLP・GCP・GMP・GVPの四本柱と、PMDAの副作用被害救済制度を条文の趣旨から押さえてください。","再承認の際はTERMSによる登録管理が条件となります。手続きの根拠を厳密に確認しましょう。"],"kir":["緊急安全性情報を正確に伝えることが、被害拡大を止める第一報になります。一次ソースの裏取りを徹底しましょう。","R体とS体のラセミ化は、視聴者にも分かる言葉で伝えるべき科学の核心です。","救済制度と安全管理手順の両輪を、速報と特集の両方で繰り返し伝える必要があります。"],"james":["疫学データの偏りを見抜くことが肝要だ。動物種差を無視した安全性評価は、統計の罠にはまる。","複数種での生殖発生毒性試験を義務化し、症例集積を待たずに判断する体制を築きたまえ。","救済と再発防止は両輪だ。制度の効果を継続的に検証する疫学の目を忘れてはならない。"]}},{"id":"era_1973","year":"1973年","location":"東京","title":"スタチン発見と循環器・代謝の革新","subtitle":"遠藤章博士の6000株スクリーニングから世界を救う脂質異常症治療へ","subjects":["薬理","病態","生物"],"main_bg":"bg_004","advisors":["haibara","okiya","amuro","vermouth","yui","sonoko"],"date_base":"1973年8月14日 東京・品川発","opening_headline":"青カビからコレステロール合成阻害物質を発見 6000株探索の執念実る","opening_lead":"東京の研究所で遠藤章博士らのチームが、青カビ培養液からHMG-CoA還元酵素を競合阻害するメバスタチン（ML-236B）を発見した。しかしラットでは血中コレステロールが下がらず、開発中止の危機が迫っている。","opening_articles":{"pharma":"コレステロール生合成の律速酵素であるHMG-CoA還元酵素を狙う独創的戦略だが、実験動物の代謝特性による壁が立ちはだかる。","clinical":"欧米を中心に心筋梗塞など虚血性心疾患が死因の上位を占め、LDLコレステロールを確実に下げる新薬への期待は極めて高い。","law":"長期服用となる生活習慣病薬では、横紋筋融解症や薬物相互作用を含む安全性データの緻密な検証が承認の分水嶺となる。"},"opening_exam_note":"スタチン系（HMG-CoA還元酵素阻害薬）は肝細胞内のコレステロール合成を抑制し、SREBP活性化を介して肝細胞表面のLDL受容体発現を増加させることで血中LDL-Cを低下させる。","opening_red":"直接血中LDLを分解するのではなく、肝内コレステロール減少→LDL受容体増加→血中LDL取り込み促進が正統機序。","opening_blue":"CYP3A4代謝型（シンバスタチン・アトルバスタチン）と非依存型（プラバスタチン）、OATP1B1阻害、横紋筋融解症、妊婦禁忌の5点セット。","bg_map":{"success":["bg_047","bg_048","bg_041","bg_042"],"partial":["bg_043","bg_044","bg_045","bg_046"],"ripple":["bg_049","bg_010"],"fail":["bg_049","bg_050"]},"turns":[{"crisis":"第1局 ラットで効かない謎と動物モデルの転換","subjects":["生物","薬理"],"prompt_hint":"メバスタチンはラットの血中コレステロールを下げず開発中止の危機にある。LDL受容体と動物種差を見抜き次の一手を指令せよ。","chips":["ラットはHDL優位で肝臓の酵素誘導が起きやすいため、ヒトに近いLDL代謝を持つニワトリ・イヌ・サルへ動物モデルを切り替えて検証を継続する","肝細胞内コレステロール減少に伴うLDL受容体のアップレギュレーション機序を証明し、家族性高コレステロール血症へ応用する","ラットで効果が出ないため研究プロジェクトを即時打ち切る"],"audience":[57,36,7],"bad_chip_idx":2,"strong_kw":["ldl受容体","hmg-coa","ニワトリ","イヌ","サル","種差","hdl","アップレギュレーション","家族性","メバスタチン"],"safety_kw":["継続","機序","検証","律速酵素"],"bad_kw":["打ち切る","中止","廃棄"],"exam_point":"スタチンはHMG-CoA還元酵素（コレステロール生合成の律速酵素）を競合阻害し、肝細胞内のコレステロール低下に反応してLDL受容体の発現を増加させ、血中LDL取り込みを促進する。","red_pen":"HMG-CoA還元酵素はメバロン酸経路の律速酵素。LDL受容体発現は減少ではなく増加（アップレギュレーション）。","blue_pen":"ラットの血中リポタンパクはHDL優位であり、ヒトに近いLDL代謝の動物モデル（ニワトリ・イヌ・サル）へ転換して道が開けた。","trump_hint":"ラットはHDL優位だから結果が出ないだけだ！ニワトリ・イヌ・サルへモデルを切り替え、LDL受容体増加の機序を証明して開発を続けろ！"},{"crisis":"第2局 CYP3A4相互作用と脂溶性・水溶性スタチンの使い分け","subjects":["薬剤","薬理","実務"],"prompt_hint":"臨床応用が進む中、アゾール系抗真菌薬やグレープフルーツジュースとの併用で血中濃度が急上昇する事例が報告された。","chips":["シンバスタチンやアトルバスタチン等のCYP3A4代謝型は阻害薬・グレープフルーツジュースに注意し、相互作用を避けたい症例ではプラバスタチンやロスバスタチン等を選択する","OATP1B1などの肝取り込みトランスポーターを介するシクロスポリン等との相互作用も添付文書と疑義照会で厳重管理する","全てのスタチンは同じ代謝経路なので併用薬の確認は不要とする"],"audience":[61,32,7],"bad_chip_idx":2,"strong_kw":["cyp3a4","グレープフルーツ","プラバスタチン","ロスバスタチン","ピタバスタチン","シンバスタチン","アトルバスタチン","oatp1b1","シクロスポリン","相互作用"],"safety_kw":["水溶性","脂溶性","疑義照会","併用","代謝"],"bad_kw":["確認は不要","同じ代謝経路","併用可"],"exam_point":"シンバスタチン・アトルバスタチンは主にCYP3A4で代謝されるため、イトラコナゾールやクラリスロマイシン、グレープフルーツジュースとの相互作用に注意。プラバスタチンは主にCYP非依存、ロスバスタチン・ピタバスタチンはCYP3A4の影響を受けにくい。OATP1B1阻害（シクロスポリン等）も重要。","red_pen":"シンバスタチン＋イトラコナゾール等はCYP3A4阻害で併用禁忌。プラバスタチンはCYP非依存だがOATP1B1阻害（シクロスポリン）には注意。","blue_pen":"脂溶性（シンバ・アトルバ・ピタバ・フルバ）と水溶性（プラバ・ロスバ）の代謝酵素・トランスポーター整理表を頭に入れる。","trump_hint":"全スタチンが同じ代謝経路なわけがない！CYP3A4代謝型とプラバスタチン等の違い、さらにOATP1B1阻害のシクロスポリン相互作用まで押さえろ！"},{"crisis":"第3局 横紋筋融解症の早期発見と腎機能低下時のフィブラート併用","subjects":["病態","薬理","実務"],"prompt_hint":"筋肉痛と赤褐色尿を訴える患者が外来を訪れた。重大な副作用の鑑別と安全な対応策を指令せよ。","chips":["横紋筋融解症を疑い直ちに血清CK（クレアチンキナーゼ）とミオグロビン尿・腎機能を確認し、被疑薬を中止して補液・管理を行う","腎機能障害患者でのフィブラート系併用リスクを評価し、必要に応じてエゼチミブ（NPC1L1阻害）やPCSK9阻害薬の併用を検討する","軽度の筋肉痛は一時的な慣れなので服用を継続させる"],"audience":[65,29,6],"bad_chip_idx":2,"strong_kw":["横紋筋融解症","ck","クレアチンキナーゼ","ミオグロビン","赤褐色尿","フィブラート","腎機能","エゼチミブ","npc1l1","pcsk9"],"safety_kw":["中止","筋肉痛","脱力","早期発見","検査"],"bad_kw":["服用を継続","一時的な慣れ","放置"],"exam_point":"スタチンの代表的な重大副作用は横紋筋融解症であり、初期症状は筋肉痛・脱力感・赤褐色尿、検査値では血清CK著増と血中・尿中ミオグロビン上昇がみられる。小腸コレステロールトランスポーターNPC1L1阻害薬のエゼチミブや、LDL受容体分解を抑えるPCSK9阻害薬（エボロクマブ等）との併用も重要。","red_pen":"筋肉痛・脱力・赤褐色尿＝横紋筋融解症のサイン。血清CK著増・ミオグロビン尿を確認し即中止。放置すれば急性腎障害へ進行。","blue_pen":"エゼチミブ（小腸NPC1L1阻害）、PCSK9阻害薬（LDL受容体分解抑制）、陰イオン交換樹脂（胆汁酸吸着）の作用点を対比。","trump_hint":"筋肉痛と赤褐色尿は横紋筋融解症の決定的なサインだ！血清CKとミオグロビンを即座に確認して中止、代替併用はエゼチミブやPCSK9阻害薬を検討しろ！"},{"crisis":"第4局 妊婦禁忌と大規模臨床試験によるエビデンス確立","subjects":["法規","病態","衛生"],"prompt_hint":"妊娠可能年齢の女性患者への処方判断と、冠動脈疾患予防の国際エビデンス確立を指令せよ。","chips":["胎児の正常な発育に必要なコレステロール合成を阻害する恐れがあるため妊婦・授乳婦は禁忌とし、妊娠希望時は事前に休薬・代替管理を行う","ランダム化比較試験（4S試験等）により総死亡率と心筋梗塞発症率の有意な低下を実証し、一次・二次予防ガイドラインへ反映する","妊婦にもコレステロール低下目的で積極的に投与する"],"audience":[64,30,6],"bad_chip_idx":2,"strong_kw":["妊婦","禁忌","授乳婦","ランダム化比較試験","rct","4s","心筋梗塞","二次予防","ガイドライン","エビデンス"],"safety_kw":["胎児","休薬","総死亡","安全"],"bad_kw":["妊婦にも投与","積極的に投与","問題ない"],"exam_point":"スタチンは胎児のコレステロール合成を阻害する恐れがあるため妊婦または妊娠している可能性のある女性には禁忌である。また大規模RCT（4S試験など）により心血管イベント抑制と総死亡低下が証明された。","red_pen":"スタチンは原則として妊婦・妊娠の可能性のある女性・授乳婦に禁忌。胎児の細胞膜・ステロイドホルモン合成にコレステロールが必須なため。","blue_pen":"EBMのエビデンスレベル最上位に近い大規模RCT（4S試験など）が心筋梗塞二次予防と総死亡低下を裏付けた。","trump_hint":"胎児の発育にコレステロールは不可欠、だからスタチンは妊婦禁忌だ！同時に大規模RCT（4S試験等）で心血管イベント抑制を実証しろ！"},{"crisis":"第5局 循環器・代謝トータルケアと生活習慣介入の融合","subjects":["実務","病態","衛生"],"prompt_hint":"最終局。薬物療法と食事・運動・服薬アドヒアランスを組み合わせた地域循環器予防戦略を指令せよ。","chips":["高血圧・糖尿病・喫煙を含む包括的リスク評価に基づきLDL-C管理目標値を設定し、食事療法（飽和脂肪酸制限）と継続服薬支援を連携させる","コレステロール合成が夜間に亢進する生理リズムを踏まえ、短時間作用型は夕食後投与とし、長時間作用型は生活に合わせた服薬支援を行う","スタチンを飲めば食事や禁煙は一切不要と広報する"],"audience":[59,35,6],"bad_chip_idx":2,"strong_kw":["目標値","飽和脂肪酸","夜間","夕食後","長時間作用","アドヒアランス","禁煙","包括","二次予防","動脈硬化"],"safety_kw":["生活習慣","運動","食事","継続"],"bad_kw":["食事不要","禁煙不要","薬だけ"],"exam_point":"動脈硬化性疾患予防ガイドラインではリスク区分別のLDL-C管理目標値を設定する。肝臓でのコレステロール合成は夜間に亢進するため、半減期の短いスタチンは夕食後投与が合理的である。","red_pen":"二次予防（冠動脈疾患既往あり）は一次予防よりLDL-C管理目標値が厳しい（100未満、高リスク病態では70未満）。","blue_pen":"時間薬理学の好例＝肝コレステロール合成は夜間亢進するため短時間作用型は夕食後、長時間作用型（アトルバ・ロスバ等）は時間帯不問。","trump_hint":"薬だけで食事や禁煙が不要になるわけがない！包括リスク別のLDL-C目標値と、夜間合成亢進を踏まえた夕食後投与の使い分けが決め手だ！"}],"advisor_hints":{"haibara":["ラットで効かないからといって諦めるのは早計よ。ラットはHDL優位で酵素誘導も起きやすいの。肝細胞のLDL受容体が増える機序を、ヒトに近い動物モデルで証明することね。","筋肉痛と赤褐色尿が出たら横紋筋融解症のサインよ。血清CKとミオグロビンを確認して即中止。併用ならNPC1L1阻害のエゼチミブやPCSK9阻害薬も視野に入るわ。","胎児の発育にコレステロールは必須よ。だからスタチンは妊婦禁忌。ここを外すと臨床では致命的だわ。"],"amuro":["臨床の現場では、薬物相互作用だけでなく服薬の継続性と生活習慣の指導が結果を分けます。横紋筋融解症の初期症状を患者さんへ分かりやすく伝えておきましょう。","LDL-Cの管理目標値は、心筋梗塞の既往や糖尿病・高血圧の有無で変わります。包括的なリスク評価で地域予防を組み立てましょう。","大規模臨床試験のエビデンスを現場の服薬指導へ落とし込むことが、日本の循環器医療を前進させますよ。"],"okiya":["シンバスタチンやアトルバスタチンはCYP3A4で代謝されます。阻害薬やグレープフルーツジュースとの飲み合わせを避けたいなら、プラバスタチンやロスバスタチンなど代謝経路の違いに着目しましょう。","OATP1B1という肝臓への取り込みトランスポーターも忘れずに。シクロスポリンとの併用で血中濃度が跳ね上がる仕組みは国試でも頻出ですよ。","肝臓のコレステロール合成は夜間に高まります。半減期の短い薬剤と長い薬剤で、服用タイミングの工夫が変わってきますね。"],"vermouth":["スタチンの相互作用は秘密の毒よ。CYP3A4阻害薬との併用で血中濃度が跳ね上がるわ。","筋肉痛と赤褐色尿は横紋筋融解症のサイン。CKを確認して即中止、それが命を守る一手よ。","妊婦禁忌を忘れないで。胎児の発育にコレステロールは必須なのよ。"],"yui":["毎日続けられる飲み方が大切です。服用タイミングと生活リズムを一緒に確認しましょう！","筋肉の痛みや尿の色の変化があったら、すぐ相談してくださいね。早めの受診が安心につながります！","グレープフルーツジュースとの飲み合わせも、服薬指導でしっかりお伝えしましょう！"],"sonoko":["アタシに任せなさい！LDLの目標値は、その人のリスクで変わるってことね！","横紋筋融解症の初期症状、患者さんに分かりやすく伝えるのが薬剤師の腕の見せどころよ！","エゼチミブやPCSK9阻害薬まで視野に入れれば、治療の選択肢がぐっと広がるわ！"]}},{"id":"era_1998","year":"1998年","location":"米国・世界","title":"イマチニブと分子標的・抗体医薬の幕開け","subtitle":"がんの分子原因を精密に狙い撃ち、耐性変異とirAEを制する","subjects":["薬理","病態","生物"],"main_bg":"bg_005","advisors":["akai","haibara","sera","jodie","chiba","kid"],"date_base":"1998年6月18日 米国ポートランド発","opening_headline":"フィラデルフィア染色体の標的を直撃 慢性骨髄性白血病で劇的寛解の速報","opening_lead":"従来の細胞傷害性抗がん薬とは一線を画すチロシンキナーゼ阻害薬イマチニブの初期臨床試験で、慢性骨髄性白血病（CML）患者の大多数が血液学的寛解に到達した。分子標的薬とモノクローナル抗体医薬の新時代が幕を開ける。","opening_articles":{"pharma":"t(9;22)転座により生じるBCR-ABL融合タンパク質のATP結合部位を競合阻害する精密設計が、正常細胞へのダメージを大幅に抑えた。","clinical":"一方で点突然変異（T315I等）による耐性化や、後続の抗体医薬・免疫チェックポイント阻害薬に伴う特有の副作用管理が新たな課題となる。","law":"標的分子の発現や遺伝子変異を事前に確認するコンパニオン診断薬の同時開発と適正使用ガイドラインの整備が急務である。"},"opening_exam_note":"イマチニブはフィラデルフィア染色体由来のBCR-ABLチロシンキナーゼを阻害する低分子分子標的薬（語尾-nib）。抗体医薬（語尾-mab）は細胞外抗原を標的とし、免疫チェックポイント阻害薬では特有の免疫関連有害事象（irAE）の管理が必須となる。","opening_red":"-nib（低分子・経口・細胞内標的）と-mab（高分子・注射・細胞外標的）の取り違えに注意。","opening_blue":"BCR-ABL（t(9;22)）→T315I耐性（ポナチニブ）→抗体医薬（HER2心毒性）→ICIのirAE管理の流れで整理。","bg_map":{"success":["bg_057","bg_058","bg_051","bg_052"],"partial":["bg_053","bg_054","bg_055","bg_056"],"ripple":["bg_059","bg_010"],"fail":["bg_059","bg_060"]},"turns":[{"crisis":"第1局 BCR-ABL標的の確認とコンパニオン診断の確立","subjects":["生物","病態","薬理"],"prompt_hint":"すべての白血病患者に闇雲に投与すべきか、標的分子を確認してから投与すべきか。精密医療の原則を指令せよ。","chips":["FISH法やRT-PCR法でフィラデルフィア染色体（BCR-ABL）陽性を確認するコンパニオン診断を必須とし、適応患者へ確実にイマチニブを届ける","CYP3A4代謝や浮腫・骨髄抑制のモニタリング体制を整え、内服アドヒアランス維持を支援する","遺伝子検査を省略して全血液がん患者へ一律投与する"],"audience":[63,30,7],"bad_chip_idx":2,"strong_kw":["bcr-abl","フィラデルフィア","コンパニオン","fish","pcr","チロシンキナーゼ","atp","cyp3a4","cml","標的"],"safety_kw":["浮腫","骨髄抑制","モニタリング","陽性","確認"],"bad_kw":["検査を省略","一律投与","確認せず"],"exam_point":"分子標的薬では標的分子・遺伝子異常の有無を確認するコンパニオン診断が重要。イマチニブはBCR-ABL（CML）のほかKIT（GIST）も阻害し、主にCYP3A4で代謝される。","red_pen":"イマチニブはCML（BCR-ABL陽性）とGIST（KIT陽性）に適応。コンパニオン診断を省いた一律投与は不可。","blue_pen":"フィラデルフィア染色体＝9番と22番染色体の相互転座 t(9;22) により恒常的活性化チロシンキナーゼが生じる。","trump_hint":"標的分子を確認せずに撃つな！FISHやRT-PCRでBCR-ABL陽性を確かめるコンパニオン診断と、CYP3A4・浮腫の監視が精密医療の鉄則だ！"},{"crisis":"第2局 耐性変異T315Iの出現と次世代TKIの展開","subjects":["薬理","病態","生物"],"prompt_hint":"長期寛解の後にBCR-ABLのATP結合部位に点突然変異（特にT315I）が生じて再発する症例が現れた。対抗策を指令せよ。","chips":["変異解析を実施し、一般的な耐性変異には第2世代TKI（ダサチニブ・ニロチニブ）、ゲートキーパー変異T315Iには第3世代のポナチニブやアシミニブを選択する","血栓塞栓症やQT延長、胸水貯留など各TKI特有の副作用プロファイルに応じた定期検査を組み込む","耐性変異が出た患者でもイマチニブを漫然と継続する"],"audience":[65,28,7],"bad_chip_idx":2,"strong_kw":["t315i","ポナチニブ","ダサチニブ","ニロチニブ","ボシュチニブ","アシミニブ","変異","第2世代","第3世代","tki"],"safety_kw":["血栓","qt延長","胸水","解析","切替"],"bad_kw":["漫然と継続","そのまま放置","変えない"],"exam_point":"イマチニブ耐性にはBCR-ABLの点突然変異が多く、特にT315I変異には第1・第2世代TKIが無効で、第3世代のポナチニブ（またはアロステリック阻害薬アシミニブ）が有効である。","red_pen":"T315I変異に有効なのはポナチニブ（第3世代）とアシミニブ（ミリストイルポケット結合）。ダサチニブ・ニロチニブは無効。","blue_pen":"副作用対比＝ダサチニブは胸水、ニロチニブはQT延長・高血糖、ポナチニブは血管閉塞性事象（血栓）に警戒。","trump_hint":"T315I変異にイマチニブ継続は完全な手遅れだ！変異解析からポナチニブやアシミニブへ切り替え、血栓やQT延長を監視するんだ！"},{"crisis":"第3局 モノクローナル抗体医薬（-mab）とインフュージョンリアクション","subjects":["薬理","薬剤","病態"],"prompt_hint":"リツキシマブやトラスツズマブなど抗体医薬の臨床導入が進む。ステムの意味と投与時安全管理を指令せよ。","chips":["キメラ抗体（-ximab）・ヒト化抗体（-zumab）・ヒト抗体（-umab）の免疫原性の違いを踏まえ、抗ヒスタミン薬等の前投薬と緩徐な点滴速度でインフュージョンリアクションを防ぐ","HER2陽性乳がんに対するトラスツズマブでは心毒性（心機能低下）の定期エコー評価を徹底する","抗体医薬は分子が小さいため経口錠剤として全例に処方する"],"audience":[60,34,6],"bad_chip_idx":2,"strong_kw":["mab","リツキシマブ","トラスツズマブ","キメラ","ヒト化","ヒト抗体","インフュージョン","前投薬","her2","心毒性","adcc"],"safety_kw":["点滴","速度","心機能","エコー","過敏"],"bad_kw":["経口錠剤","急速静注","前投薬なし"],"exam_point":"モノクローナル抗体は高分子タンパク質のため注射剤として投与し、ADCC・CDC活性やシグナル遮断で作用する。投与初期のインフュージョンリアクション対策、トラスツズマブの心毒性監視が必須。","red_pen":"抗体医薬は分子量約15万のタンパク質であり消化管分解されるため経口不可・注射限定。トラスツズマブはHER2陽性確認と心機能低下監視。","blue_pen":"ステム整理＝-omab（マウス）→-ximab（キメラ・リツキシマブ）→-zumab（ヒト化・トラスツズマブ）→-umab（完全ヒト・ニボルマブ）。","trump_hint":"高分子タンパクの抗体医薬を経口錠剤になんてできない！前投薬と緩徐点滴でインフュージョンリアクションを防ぎ、トラスツズマブは心エコーを徹底しろ！"},{"crisis":"第4局 免疫チェックポイント阻害薬とirAE（免疫関連有害事象）","subjects":["生物","薬理","病態"],"prompt_hint":"PD-1/PD-L1阻害薬（ニボルマブ等）やCTLA-4阻害薬が登場した。T細胞活性化の裏で起きる自己免疫様副作用への備えを指令せよ。","chips":["間質性肺疾患・1型糖尿病・重症筋無力症・甲状腺機能異常・大腸炎などのirAEを早期察知する多職種チームを組み、必要時はステロイド等で速やかに介入する","投与終了後もしばらくirAEが発症し得ることを患者カードで周知し、倦怠感や口渇・息切れの早期連絡体制を整える","免疫を高める薬なので副作用は従来の抗がん薬より気にしなくてよいと説明する"],"audience":[64,30,6],"bad_chip_idx":2,"strong_kw":["irae","免疫チェックポイント","pd-1","pd-l1","ctla-4","ニボルマブ","間質性肺炎","1型糖尿病","ステロイド","甲状腺","大腸炎"],"safety_kw":["早期","多職種","連絡","カード","ホルモン"],"bad_kw":["気にしなくてよい","副作用なし","放置"],"exam_point":"ニボルマブ（抗PD-1抗体）やイピリムマブ（抗CTLA-4抗体）はT細胞のブレーキを解除して抗腫瘍免疫を高める。特有のirAE（間質性肺炎、劇症1型糖尿病、大腸炎、内分泌障害など）は投与終了後にも起こり得るため継続監視とステロイド対応が重要。","red_pen":"irAEは全身のあらゆる臓器に起こり、投与中止から数か月後にも発症し得る。劇症1型糖尿病の口渇・多飲・倦怠感を見逃さない。","blue_pen":"抗PD-1（ニボルマブ・ペムブロリズマブ）、抗PD-L1（アテゾリズマブ等）、抗CTLA-4（イピリムマブ）の標的分子を明確に区別。","trump_hint":"免疫のブレーキを外せば自己臓器にも矛先が向く！間質性肺炎や劇症1型糖尿病などirAEの早期察知とステロイド介入、投与後の継続監視が決め手だ！"},{"crisis":"第5局 バイオシミラーとがんゲノム医療の持続可能性","subjects":["法規","薬剤","実務"],"prompt_hint":"最終局。高額化する抗体医薬・分子標的薬の医療経済と個別化医療を両立する国家戦略を指令せよ。","chips":["がん遺伝子パネル検査とエキスパートパネルで最適治療を届けつつ、同等性・同質性が検証されたバイオシミラーの適正導入で医療財政を持続可能にする","外来化学療法センターで薬剤師が曝露対策（閉鎖式薬物移送システム等）と支持療法・服薬フォローを標準化する","高額な分子標的薬とバイオ医薬品の審査・使用を全面凍結する"],"audience":[58,36,6],"bad_chip_idx":2,"strong_kw":["バイオシミラー","ゲノム","パネル検査","エキスパートパネル","外来化学療法","支持療法","閉鎖式","同等性","同質性","個別化"],"safety_kw":["曝露対策","医療経済","フォロー","品質"],"bad_kw":["全面凍結","禁止","廃止"],"exam_point":"バイオ後続品（バイオシミラー）は先行バイオ医薬品との品質・安全性・有効性の同等性／同質性を検証して承認される。また外来化学療法での支持療法（制吐薬等）と抗がん薬曝露対策も実務の重要領域である。","red_pen":"バイオシミラーは低分子後発品と異なり「同一」ではなく「同等・同質」を品質・非臨床・臨床試験で検証する。","blue_pen":"がん遺伝子パネル検査のエキスパートパネル検討と、外来化学療法におけるCSTD（閉鎖式薬物移送システム）による職業曝露対策。","trump_hint":"全面凍結では患者を救えない！がん遺伝子パネルと、同等性・同質性を検証したバイオシミラーの導入、さらに閉鎖式システムによる曝露対策を両立しろ！"}],"advisor_hints":{"akai":["フッ……標的を見極めずに撃つな。FISHやRT-PCRでBCR-ABL陽性を確認するコンパニオン診断、それが精密狙撃の第一歩だ。","T315I変異はATP結合部位の門番が変わる厄介な耐性だ。第1・第2世代は弾かれる。ポナチニブやアシミニブへ照準を切り替えろ。","PD-1阻害でT細胞の安全装置を外せば、味方の臓器にも弾が飛ぶ。間質性肺炎や1型糖尿病といったirAEには、早期察知とステロイド対応が不可欠だ。"],"haibara":["低分子の-nibは細胞内のチロシンキナーゼを狙う経口薬、高分子の-mabは細胞外抗原を狙う注射薬よ。性質の違いを混同しないことね。","トラスツズマブならHER2陽性確認と心機能エコー、リツキシマブならCD20確認とインフュージョンリアクション予防の前投薬が基本だわ。","バイオシミラーは低分子の後発品と違って構造が複雑なの。だからこそ同等性・同質性の検証が鍵になるわよ。"],"sera":["ボクの観察じゃ、分子標的薬は『効く患者を選ぶ』ことと『耐性が出た瞬間に切り替える』ことが勝負さ！","免疫チェックポイント阻害薬のirAEは、投与が終わった後にも時間差で出ることがあるんだぞ。患者さんへの声かけが命を守るさ！","外来化学療法じゃ薬剤師の支持療法と曝露対策も大事な推理ピースだぜ。"],"jodie":["OK、コンパニオン診断でBCR-ABL陽性を確認してからイマチニブよ。国際基準でもここがスタート！","T315I変異にはポナチニブやアシミニブ。耐性の種類で薬を選ぶのが精密医療よ！","irAEは投与終了後にも出ることがあるわ。長期フォローの体制を忘れないで！"],"chiba":["FISHとRT-PCRの検査データを照合しておきました！陽性確認が治療開始の条件ですね！","トラスツズマブの心機能エコー、リツキシマブの前投薬、記録どおりに確認しましょう！","バイオシミラーの同等性・同質性のデータも、アーカイブからすぐ出せますよ！"],"kid":["分子標的薬は、標的という宝の在処を正確に盗み見ることから始まるのさ。","耐性変異は鍵の付け替えだ。新しい鍵に合う薬へ、華麗にすり替えるんだな。","免疫の安全装置を外す薬は、味方への誤射にも注意だ。irAEの見張りを怠るなよ。"]}},{"id":"era_1897","year":"1897年","location":"ドイツ","title":"アスピリン合成と有機化学・DDSの礎","subtitle":"サリチル酸のアセチル化から始まる有機合成・物理化学・放出制御の原点","subjects":["化学","物理","薬剤"],"main_bg":"bg_006","advisors":["agasa","okiya","mitsuhiko","ayumi","yukiko","kazuha"],"date_base":"1897年8月10日 ドイツ・エルバーフェルト発","opening_headline":"純粋アセチルサリチル酸の合成に成功 胃腸障害を抑える新解熱鎮痛薬誕生","opening_lead":"ドイツの化学工場研究室で、フェリックス・ホフマンらがサリチル酸のフェノール性水酸基をアセチル化し、純粋で安定したアセチルサリチル酸（アスピリン）の合成に成功した。しかし湿気による加水分解や胃粘膜障害、投与量による作用変化など物理化学と製剤の課題が次々と浮上している。","opening_articles":{"pharma":"サリチル酸の強い苦味と胃粘膜刺激を低減するため無水酢酸でエステル化したが、エステル結合は水分存在下で加水分解を受けやすい。","clinical":"高用量では抗炎症・解熱鎮痛作用を示す一方、後に低用量で血小板COX-1を不可逆的にアセチル化して抗血栓作用を示すことが明らかになる。","law":"純度試験（塩化鉄(III)による遊離サリチル酸の呈色確認）や腸溶錠の溶出規格など、日本薬局方にも連なる品質基準の確立が急務である。"},"opening_exam_note":"アスピリンは酸性薬物（pKa約3.5）であり、pH分配仮説により強酸性の胃内では分子形割合が高く受動拡散で吸収されやすい。COXのセリン残基を不可逆的にアセチル化し、低用量では血小板のTXA2産生を抑制して抗血小板作用を発揮する。","opening_red":"遊離サリチル酸は塩化鉄(III)で紫呈色。腸溶錠は粉砕不可。抗血小板作用は高用量ではなく低用量。","opening_blue":"有機合成（アセチル化）→物理化学（pH分配仮説・アレニウス式）→薬理（COX不可逆阻害・アスピリンジレンマ）→製剤（腸溶DDS）の王道連携。","bg_map":{"success":["bg_067","bg_068","bg_061","bg_062"],"partial":["bg_063","bg_064","bg_065","bg_066"],"ripple":["bg_069","bg_011"],"fail":["bg_069","bg_070"]},"turns":[{"crisis":"第1局 アセチル化反応の最適化と純度試験（塩化鉄呈色）","subjects":["化学","物理"],"prompt_hint":"合成ロットの一部に未反応のサリチル酸が混入し、保管中に酢酸臭が発生した。有機化学と品質試験で解決せよ。","chips":["無水酢酸によるフェノール性水酸基のアセチル化と再結晶で純度を高め、塩化鉄(III)試液で遊離サリチル酸の紫呈色がないことを確認し防湿包装を徹底する","エステル加水分解の反応速度を温度・湿度管理（アレニウス式・加速試験）で評価し、有効期間と乾燥剤規格を設定する","少量の酢酸臭は無視してそのまま裸錠で長期出荷する"],"audience":[62,31,7],"bad_chip_idx":2,"strong_kw":["無水酢酸","アセチル化","フェノール性水酸基","塩化鉄","呈色","加水分解","再結晶","防湿","アレニウス","エステル"],"safety_kw":["純度","品質","乾燥","安定性","局方"],"bad_kw":["無視して出荷","裸錠","水で湿らせる"],"exam_point":"サリチル酸はフェノール性OHを持つため塩化鉄(III)試液で紫色を呈するが、アセチル化されたアスピリンは呈色しない。ただし加水分解してサリチル酸と酢酸に戻ると酢酸臭と呈色が生じる。","red_pen":"塩化鉄(III)で紫色になるのは遊離のフェノール性OHを持つサリチル酸。アスピリンが酢酸臭を放つのはエステル加水分解のサイン。","blue_pen":"温度と反応速度定数の関係（アレニウス式）を用いた加速試験で有効期間を推定する物理化学の基礎。","trump_hint":"酢酸臭はエステル結合が加水分解してサリチル酸に戻った証拠だ！塩化鉄(III)試液の純度試験と防湿包装・アレニウス式評価で品質を守れ！"},{"crisis":"第2局 pH分配仮説と胃粘膜障害を防ぐ腸溶錠DDS設計","subjects":["物理","薬剤"],"prompt_hint":"酸性薬物アスピリンによる胃粘膜障害が多発している。pH分配仮説と製剤学的工夫（腸溶コーティング）で解決せよ。","chips":["弱酸性薬物（pKa約3.5）の胃内分子形増加による局所障害を避けるため、胃液（pH1.2）で溶けず腸液（pH6.8）で溶解する腸溶コーティング錠を設計し、粉砕・噛み砕き禁止を徹底する","溶出試験（崩壊試験第1液・第2液）で胃内不溶性と腸内速放性を検証し、プロトンポンプ阻害薬併用など消化管保護策も整える","胃で最も速く溶けるように腸溶錠を全例で粉砕して服用させる"],"audience":[64,30,6],"bad_chip_idx":2,"strong_kw":["ph分配仮説","分子形","腸溶","pka","崩壊試験","第1液","第2液","溶出試験","粉砕禁止","胃粘膜"],"safety_kw":["コーティング","ppi","潰瘍","dds","保護"],"bad_kw":["腸溶錠を粉砕","噛み砕く","胃で溶かす"],"exam_point":"ヘンダーソン・ハッセルバルヒ式より、弱酸性薬物は低pHで非解離形（分子形）割合が増えて生体膜を透過しやすい。胃粘膜障害や酸分解を防ぐ腸溶製剤は、崩壊試験第1液（pH1.2）で崩壊せず第2液（pH6.8）で崩壊する設計であり、粉砕・簡易懸濁は原則不可。","red_pen":"腸溶錠を粉砕すると胃で溶けて胃粘膜障害・失活が起きるため粉砕厳禁。第1液＝pH1.2、第2液＝pH6.8の数値も頻出。","blue_pen":"弱酸性薬物は pH < pKa で分子形優位（胃で吸収されやすい）、弱塩基性薬物は pH > pKa で分子形優位（小腸で吸収されやすい）。","trump_hint":"腸溶錠を粉砕したらコーティングの意味がゼロだ！pH1.2で溶けずpH6.8で溶ける腸溶設計と溶出試験、粉砕禁止の徹底が真実だぜ！"},{"crisis":"第3局 COX不可逆的アセチル化とアスピリンジレンマ","subjects":["薬理","生物","病態"],"prompt_hint":"高用量と低用量で血栓予防効果が逆転する現象が問題となった。COX-1/COX-2と血小板・血管内皮の違いから投与設計を指令せよ。","chips":["核を持たない血小板のCOX-1は低用量アスピリンで不可逆的に阻害されTXA2産生が持続抑制される一方、核を持つ血管内皮のPGI2産生は回復できるため、抗血小板目的では低用量（81〜100mg）を標準化する","抜歯や手術前は血小板寿命（約7〜10日）を踏まえて休薬の要否を主治医と連携確認する","血栓予防を強めるため毎日高用量（3g以上）を連用する"],"audience":[66,28,6],"bad_chip_idx":2,"strong_kw":["cox","不可逆","アセチル化","血小板","txa2","pgi2","アスピリンジレンマ","低用量","血管内皮","核"],"safety_kw":["出血","休薬","セリン","寿命"],"bad_kw":["毎日高用量","3g以上","増量すれば安全"],"exam_point":"アスピリンはCOX活性中心のセリン残基を不可逆的にアセチル化する。無核の血小板はCOXを再合成できないため低用量でTXA2（血小板凝集促進）を持続抑制できるが、高用量では血管内皮のPGI2（凝集抑制）まで抑制する（アスピリンジレンマ）。","red_pen":"抗血小板目的は低用量（81〜100mg）。高用量では血管内皮PGI2まで抑えて血栓予防効果が減弱する（アスピリンジレンマ）。","blue_pen":"無核の血小板（COX再合成不可・寿命7〜10日）と有核の血管内皮細胞（COX再合成可能）の構造差が薬理差を生む。","trump_hint":"高用量ほど血栓を防げるなんて逆だ！無核の血小板COX-1だけを狙い撃つ低用量アスピリンこそ、アスピリンジレンマを回避する答えだ！"},{"crisis":"第4局 アスピリン喘息と小児ライ症候群の回避","subjects":["薬理","病態","実務"],"prompt_hint":"NSAIDs服用後に重症喘息発作を起こした成人と、インフルエンザ発熱時にアスピリンを飲んだ小児の脳症が報告された。","chips":["COX阻害によるアラキドン酸の5-リポキシゲナーゼ経路シフト（ロイコトリエン増加）で起きるアスピリン喘息既往患者には酸性NSAIDsを禁忌とし、小児の水痘・インフルエンザ発熱にはアセトアミノフェンを選択する","添付文書とOTC販売時のチェックリストに喘息歴と小児15歳未満の注意喚起を明記する","喘息発作を抑えるために別の酸性NSAIDsへ切り替えて投与する"],"audience":[67,27,6],"bad_chip_idx":2,"strong_kw":["アスピリン喘息","ロイコトリエン","5-リポキシゲナーゼ","ライ症候群","小児","アセトアミノフェン","インフルエンザ","水痘","禁忌"],"safety_kw":["otc","喘息歴","15歳未満","アラキドン酸"],"bad_kw":["別の酸性nsaids","小児にアスピリン","問題ない"],"exam_point":"アスピリン喘息（NSAIDs過敏喘息）はCOX-1阻害によりロイコトリエン産生が増加して気管支収縮を起こすため、他の酸性NSAIDsでも交差過敏が生じる。また小児のインフルエンザ・水痘時のアスピリン投与はライ症候群リスクのため避け、アセトアミノフェンを用いる。","red_pen":"アスピリン喘息はアレルギーではなくCOX-1阻害に伴うロイコトリエン増加。ロキソプロフェンなど他の酸性NSAIDsも交差禁忌。","blue_pen":"小児のインフルエンザ・水痘解熱はアセトアミノフェンが第一選択（アスピリン・ジクロフェナク・メフェナム酸は避ける）。","trump_hint":"別の酸性NSAIDsへ変えても交差過敏で発作が起きる！ロイコトリエン増加のアスピリン喘息には酸性NSAIDs禁忌、小児解熱はアセトアミノフェンだ！"},{"crisis":"第5局 現代DDS（放出制御・プロドラッグ・ターゲティング）への継承","subjects":["薬剤","物理","法規"],"prompt_hint":"最終局。アスピリン合成と腸溶錠から始まった製剤学の知見を、現代のドラッグデリバリーシステムへ発展させる指針を指令せよ。","chips":["プロドラッグ化による吸収改善・副作用軽減、マトリックス型やリザーバー型の徐放制御、リポソームによるEPR効果ターゲティングを体系化し、物理化学的安定性と臨床実用性を両立する","日本薬局方の溶出試験・製剤均一性試験を品質保証の国際基準として整備する","製剤設計は不要とし、全ての原薬をそのまま散剤のみで供給する"],"audience":[61,33,6],"bad_chip_idx":2,"strong_kw":["dds","プロドラッグ","徐放","マトリックス","リポソーム","epr効果","ターゲティング","製剤均一性","溶出試験","放出制御"],"safety_kw":["安定性","品質保証","薬局方","最適化"],"bad_kw":["製剤設計は不要","散剤のみ","試験廃止"],"exam_point":"DDSの3本柱は放出制御（徐放・腸溶）、吸収改善（プロドラッグ・難水溶性改善）、ターゲティング（リポソームのEPR効果など）である。アスピリンはその原点となった歴史的医薬品である。","red_pen":"EPR効果は腫瘍血管の透過性亢進とリンパ回収不全による受動的ターゲティング（パッシブターゲティング）。","blue_pen":"製剤均一性試験（質量偏差試験・含量均一性試験）と溶出試験の規格がDDSの再現性を支える。","trump_hint":"散剤だけでは標的へ安全に届けられない！放出制御・プロドラッグ・リポソームのEPR効果と日本薬局方の溶出・製剤均一性試験を体系化しろ！"}],"advisor_hints":{"agasa":["おお、サリチル酸のフェノール性水酸基をアセチル化したのがアスピリンじゃ！塩化鉄(III)で紫に染まれば未反応や分解の証拠じゃから、防湿と純度確認が大事じゃぞ。","血小板には核がないからCOXを作り直せんのじゃ。だから抗血小板には低用量！高用量にすると血管内皮のPGI2まで止めてしまう『アスピリンジレンマ』に気をつけるんじゃよ。","腸溶錠は胃酸のpH1.2で溶けず腸のpH6.8で溶ける設計じゃ。絶対に粉砕してはいけんぞ！"],"mitsuhiko":["pH分配仮説とヘンダーソン・ハッセルバルヒの式で考えると、弱酸性のアスピリンは胃の中で分子形が多くなるんです！だからこそ腸溶コーティングの工夫が効いてきます。","日本薬局方の崩壊試験では、第1液がpH1.2の胃液相当、第2液がpH6.8の腸液相当ですね。ここを押さえると製剤設計の筋が通ります！","プロドラッグや徐放性製剤、リポソームのEPR効果までつなげると、現代のDDS全体が見渡せますよ。"],"okiya":["エステル結合は水分で加水分解しやすいのが弱点です。アレニウス式に基づく温度・湿度管理と防湿包装で、酢酸臭が出る劣化を防ぎましょう。","COX-1を強く阻害すると、アラキドン酸が5-リポキシゲナーゼ側へ流れてロイコトリエンが増えます。これがアスピリン喘息の機序ですね。","小児のインフルエンザや水痘での解熱には、ライ症候群を避けてアセトアミノフェンを選ぶのが鉄則ですよ。"],"ayumi":["アスピリンは、お酢のにおいがしたら分解してるサインなんだって！防湿が大事だね！","小さい子のお熱には、アセトアミノフェンを選ぶのが安全だよ！","腸で溶けるお薬は、砕いちゃダメなんだね。飲み方を守ることが大切だよ！"],"yukiko":["あら、塩化鉄で紫に染まるなんて、分解の証拠は隠せないわね。純度確認を怠らないことよ。","低用量で血小板、高用量で血管内皮まで止めるアスピリンジレンマ、用量の演技分けが肝心ね。","腸溶錠は胃で溶けず腸で溶ける設計よ。粉砕したら舞台が台無しになるわ。"],"kazuha":["サリチル酸をアセチル化したんがアスピリンやで！フェノール性水酸基の反応、押さえとこな！","アスピリン喘息はロイコトリエンが増える仕組みや。NSAIDs過敏の既往確認が大事やで！","pH1.2で溶けずpH6.8で溶ける腸溶設計、崩壊試験の第1液・第2液とセットで覚えよな！"]}},{"id":"era_2015","year":"2015年","location":"日本","title":"高齢社会と地域包括ケア・在宅薬局の挑戦","subtitle":"ポリファーマシー・疑義照会・TDM・無菌調製で地域の暮らしを支えよ","subjects":["実務","薬剤","法規","病態"],"main_bg":"bg_007","advisors":["amuro","ran","takagi","chihaya","genta","sato"],"date_base":"2015年10月23日 東京・厚労省前発","opening_headline":"患者のための薬局ビジョン公表 団塊世代の超高齢化へ地域包括ケア始動","opening_lead":"複数医療機関を受診する高齢患者の間で、6剤以上の多剤併用（ポリファーマシー）による転倒・ふらつき・残薬の山積が深刻化している。かかりつけ薬剤師としての対人業務への転換と、在宅医療・TDM・疑義照会の真価が問われている。","opening_articles":{"pharma":"加齢に伴う腎機能（eGFR/CCr）低下や血漿アルブミン低下により、腎排泄型薬物や高蛋白結合薬の遊離型濃度が上昇しやすい。","clinical":"ベンゾジアゼピン系睡眠薬や抗コリン薬の重複処方が転倒・せん妄の引き金となっており、お薬手帳の一元管理と減薬提案が急務である。","law":"薬剤師法第24条に基づく疑義照会義務、トレーシングレポート（服薬情報等提供書）、医療用麻薬の適正管理など実務法規の徹底が求められる。"},"opening_exam_note":"高齢者のポリファーマシー対策では、お薬手帳による一元管理、腎機能（Cockcroft-Gault式等）に応じた用量確認、薬剤師法第24条の疑義照会、および緊急性の低い情報共有としてのトレーシングレポートの使い分けが重要である。","opening_red":"緊急の重複・禁忌＝疑義照会（薬剤師法第24条）。緊急性の低い残薬・生活情報＝トレーシングレポート。","opening_blue":"高齢者薬物動態（腎排泄低下・アルブミン低下）と在宅実務（徐放・腸溶粉砕不可、麻薬管理、TPN無菌調製）を横断整理。","bg_map":{"success":["bg_077","bg_078","bg_073","bg_074"],"partial":["bg_071","bg_072","bg_075","bg_076"],"ripple":["bg_079","bg_010"],"fail":["bg_079","bg_080"]},"turns":[{"crisis":"第1局 複数科受診の重複処方と薬剤師法第24条の疑義照会","subjects":["法規","実務"],"prompt_hint":"整形外科と内科から同効のNSAIDsとベンゾジアゼピン系睡眠薬が重複処方され、患者はふらつきを訴えている。実務対応を指令せよ。","chips":["お薬手帳で重複・相互作用を確認し、薬剤師法第24条に基づき調剤前に処方医へ疑義照会して重複削除と減薬・代替提案を行う","緊急性のない残薬状況や生活面の気づきは患者同意の上でトレーシングレポートとして主治医へ共有する","医師の処方箋通りなので確認せずに両方そのまま調剤して渡す"],"audience":[64,30,6],"bad_chip_idx":2,"strong_kw":["疑義照会","薬剤師法","24条","お薬手帳","重複","ポリファーマシー","トレーシングレポート","減薬","ベンゾジアゼピン"],"safety_kw":["転倒","ふらつき","同意","一元管理","確認"],"bad_kw":["確認せずに調剤","そのまま渡す","照会不要"],"exam_point":"薬剤師法第24条により、処方箋中に疑わしい点があるときは、処方医に問い合わせて確かめた後でなければ調剤してはならない。緊急性の高い重複・禁忌は疑義照会、緊急性の低い服薬状況共有はトレーシングレポートで行う。","red_pen":"疑義があるのに医師へ確認せず調剤するのは薬剤師法第24条違反。処方箋変更には必ず処方医の同意が要る。","blue_pen":"高齢者のふらつき・転倒リスク筆頭はベンゾジアゼピン系睡眠薬や抗コリン作用薬。お薬手帳の一元管理で重複を可視化。","trump_hint":"処方箋通りだからと確認せず渡せば薬剤師法第24条違反だ！お薬手帳で重複を洗い出し、調剤前に疑義照会、生活情報はトレーシングレポートで連携しろ！"},{"crisis":"第2局 腎機能低下高齢者のTDMと用量設計","subjects":["薬剤","病態","実務"],"prompt_hint":"eGFRが低下した82歳患者へジゴキシンやバンコマイシンなど治療域の狭い薬が処方された。薬物動態とTDMの指揮を執れ。","chips":["Cockcroft-Gault式等で腎機能（CCr）を評価し、腎排泄型薬物の減量または投与間隔延長を疑義照会するとともに、TDMでトラフ血中濃度と低カリウム血症を監視する","ジゴキシン中毒の初期症状（悪心・嘔吐・視覚異常・徐脈）とループ利尿薬併用時の低K血症リスクを重点確認する","高齢でも成人通常量を一律維持し血中濃度測定は行わない"],"audience":[62,32,6],"bad_chip_idx":2,"strong_kw":["tdm","腎機能","ccr","egfr","cockcroft","ジゴキシン","バンコマイシン","トラフ","低カリウム","減量","投与間隔"],"safety_kw":["中毒","徐脈","視覚異常","利尿薬","監視"],"bad_kw":["通常量を一律","測定は行わない","放置"],"exam_point":"ジゴキシンやバンコマイシンは主に腎排泄型で安全域が狭いためTDM対象となる。特にジゴキシンはループ利尿薬やサイアザイド系による低カリウム血症で中毒（徐脈・悪心・黄視症）が増強される。","red_pen":"低K血症でジゴキシン中毒が増強する（Na+/K+-ATPaseのK+結合部位で競合）。高齢者では血清クレアチニンが正常でも筋肉量減少で過大評価しやすい。","blue_pen":"Cockcroft-Gault式（女性は×0.85）とギューセン法、バンコマイシンのトラフ・AUC/MIC監視をセットで覚える。","trump_hint":"腎機能低下の高齢者へ通常量を一律維持すれば即中毒だ！Cockcroft-Gault式でCCrを評価し、TDMトラフ監視と低K血症チェックを徹底しろ！"},{"crisis":"第3局 在宅訪問・残薬整理と一包化・簡易懸濁法の適否","subjects":["薬剤","実務"],"prompt_hint":"嚥下機能が低下し飲み忘れが増えた在宅患者宅で、徐放錠と腸溶錠を含む大量の残薬が見つかった。安全な服薬支援を指令せよ。","chips":["残薬を仕分けして処方日数調整を医師へ提案し、徐放錠・腸溶錠は粉砕や簡易懸濁を避けて口腔内崩壊錠や貼付剤・液剤など適切な剤形変更を提案する","一包化の際は吸湿性・光安定性を確認し、介護者や訪問看護師と服薬カレンダーの運用を共有する","飲みやすくするため徐放錠も腸溶錠もすべて乳鉢で粉砕して一包化する"],"audience":[66,28,6],"bad_chip_idx":2,"strong_kw":["残薬","一包化","簡易懸濁","徐放","腸溶","剤形変更","od錠","口腔内崩壊錠","貼付剤","服薬カレンダー","吸湿"],"safety_kw":["嚥下","粉砕不可","訪問看護","介護","安定性"],"bad_kw":["すべて粉砕","徐放錠を粉砕","腸溶錠を粉砕"],"exam_point":"徐放製剤や腸溶製剤を粉砕・簡易懸濁すると、薬物の急速放出による中毒や胃酸での失活・胃粘膜障害を招くため原則不可。OD錠・液剤・貼付剤等への剤形変更と医師への処方提案が重要である。","red_pen":"徐放錠・腸溶錠の粉砕および簡易懸濁は原則不可（急速放出による過量中毒や失活）。一包化は吸湿性・光分解性（ニフェジピン等）に注意。","blue_pen":"嚥下障害患者の剤形工夫＝OD錠・液剤・ゼリー剤・貼付剤・坐剤と、服薬カレンダーによる多職種共有。","trump_hint":"徐放錠や腸溶錠を乳鉢で砕いたら一斉放出で中毒を起こす！粉砕を避けてOD錠や貼付剤への剤形変更と残薬調整を医師へ提案するんだ！"},{"crisis":"第4局 在宅緩和ケア・医療用麻薬管理と無菌調製","subjects":["法規","薬剤","実務"],"prompt_hint":"終末期がん患者の在宅移行に伴い、オピオイド鎮痛薬と在宅中心静脈栄養（TPN）の支援要請が入った。法規と実務を指令せよ。","chips":["医療用麻薬は麻薬及び向精神薬取締法に従い鍵のかかる堅固な設備で保管・帳簿管理し、便秘・悪心対策（緩下薬・制吐薬）とレスキュー薬の使い方を指導し、不要麻薬は薬局で適切回収・廃棄手続きを行う","TPN輸液はクリーンベンチで無菌調製し、配合変化（脂肪乳剤やカルシウム・リン酸塩の沈殿等）とカテーテル感染予防を徹底する","余った医療用麻薬は家族が一般ごみとして処分するよう案内する"],"audience":[65,29,6],"bad_chip_idx":2,"strong_kw":["医療用麻薬","オピオイド","レスキュー","便秘","緩下薬","堅固な設備","鍵","tpn","クリーンベンチ","無菌調製","配合変化"],"safety_kw":["廃棄","回収","帳簿","緩和ケア","感染予防"],"bad_kw":["一般ごみ","家族が処分","鍵なし"],"exam_point":"医療用麻薬は鍵をかけた堅固な設備に保管し、譲受・譲渡の記録を管理する。オピオイドの便秘には耐性が生じにくいため緩下薬併用が基本。在宅TPNではクリーンベンチでの無菌調製とカルシウム・リン酸塩沈殿等の配合変化確認が重要。","red_pen":"オピオイド副作用のうち便秘だけは耐性が生じないため開始時から緩下薬を併用。患者宅の不要麻薬は薬局が回収し都道府県知事へ届出（調剤済麻薬廃棄届は廃棄後30日以内）。","blue_pen":"医療用麻薬の保管＝鍵のかかる堅固な設備（他の医薬品と区別、覚せい剤原料は別規定）。TPN＝クリーンベンチのHEPAフィルタ・配合変化確認。","trump_hint":"医療用麻薬を一般ごみで捨てるなんて法令違反だ！鍵付き堅固設備と帳簿管理・薬局回収、さらにオピオイド便秘の緩下薬とTPN無菌調製を揃えろ！"},{"crisis":"第5局 地域連携薬局・多職種協働モデルの完成","subjects":["法規","実務"],"prompt_hint":"最終局。地域包括ケアシステムの中で薬局が24時間・在宅・健康サポート機能を持続させる体制を指令せよ。","chips":["地域連携薬局・専門医療機関連携薬局の認定基準を踏まえ、入退院時の病院薬剤師との薬薬連携、ケアマネジャー・訪問看護との情報共有ネットワークを確立する","電子お薬手帳・電子処方箋によるリアルタイム重複投薬チェックと災害時のモバイルファーマシー連携を整備する","薬局は処方箋を受け取って袋詰めするだけの対物業務のみへ縮小する"],"audience":[60,34,6],"bad_chip_idx":2,"strong_kw":["地域連携薬局","専門医療機関連携薬局","薬薬連携","多職種","ケアマネ","電子処方箋","対人業務","健康サポート","入退院"],"safety_kw":["24時間","在宅","情報共有","ネットワーク"],"bad_kw":["対物業務のみ","縮小","連携不要"],"exam_point":"薬機法改正により、入退院時の情報連携や在宅対応を担う「地域連携薬局」と、がん等の専門的薬学管理を担う「専門医療機関連携薬局」の認定制度が導入された。","red_pen":"地域連携薬局と専門医療機関連携薬局は都道府県知事の認定（健康サポート薬局は届出）。認定要件の違いが出題ポイント。","blue_pen":"対物業務から対人業務へのシフト＝薬薬連携（退院時カンファレンス等）と電子処方箋のリアルタイム重複チェック。","trump_hint":"対物業務だけの縮小では超高齢社会を支えきれない！地域連携薬局・専門医療機関連携薬局の基準と薬薬連携・電子処方箋で地域を守り抜け！"}],"advisor_hints":{"amuro":["重複処方を見つけたら、薬剤師法第24条の疑義照会が最優先です。緊急性の低い残薬や生活状況の報告はトレーシングレポートで使い分けましょう。","高齢者のジゴキシンは腎機能低下と低カリウム血症が重なると一気に中毒域へ入ります。TDMと利尿薬の併用チェックをセットで押さえてください。","地域包括ケアは薬薬連携と多職種協働が要です。地域連携薬局と電子処方箋の仕組みを現場へ落とし込みましょう。"],"ran":["お薬がたくさん残っているのには、飲み込みにくさや不安など暮らしの理由があるはずだよ。徐放錠を砕くんじゃなくて、飲みやすい剤形への変更を相談してみよう。","在宅の緩和ケアでは、痛み止めだけじゃなく便秘や吐き気のケア、それに余った麻薬の安全な回収まで寄り添ってあげたいよね。","お薬手帳を1冊にまとめるだけでも、重複やふらつきから大切な家族を守れるんだね。"],"takagi":["えっと、薬剤師法第24条では疑わしい点がある処方箋は確かめるまで調剤できないんですね。必ず処方医へ確認を入れましょう！","医療用麻薬の保管は鍵のかかる堅固な設備と帳簿管理、それに不要になった麻薬の適切な回収と廃棄手続きがルールですね。","TPNの無菌調製ではクリーンベンチの操作と、カルシウムやリン酸塩などの配合変化に気をつけるのが現場の鉄則です！"],"chihaya":["在宅への薬の供給は最短ルートで判断する。災害時の備蓄と平時の連携を切らすな。","医療用麻薬の保管と回収は、現場の安全手順そのものだ。帳簿と鍵の管理を徹底しろ。","多職種連携の要は情報の速さだ。トレーシングレポートを活かして現場を回すぞ。"],"genta":["お薬が残ってるのは、飲みにくい理由があるはずだぜ！剤形を変える相談をしようぜ！","お薬手帳を1冊にまとめれば、重複もふらつきも防げるんだな！","疑わしい処方は、確かめるまで調剤しちゃダメなんだって！疑義照会が鉄則だぜ！"],"sato":["重複処方とポリファーマシーの確認は、現場の安全を守る第一歩です。","ジゴキシンは腎機能とカリウムで中毒域に入ります。TDMと併用チェックをセットで。","地域連携薬局と電子処方箋の仕組みを、現場の連携に落とし込みましょう。"]}},{"id":"era_2020","year":"2020年","location":"世界","title":"パンデミックとmRNAワクチン・公衆衛生戦線","subtitle":"LNP製剤・感染症法・消毒薬・疫学指標を駆使して未知のウイルスに挑め","subjects":["衛生","生物","薬剤","実務"],"main_bg":"bg_008","advisors":["takaaki","kansuke","amuro","kazami","gin","matsuda"],"date_base":"2020年3月11日 ジュネーブ・東京発","opening_headline":"WHOがパンデミックを宣言 未知の呼吸器ウイルスへ人類総力戦へ","opening_lead":"世界中で新規感染症が急拡大し、医療逼迫と医薬品・消毒薬の不足が同時発生した。従来数年を要したワクチン開発を覆すmRNAワクチン（LNP製剤）の実用化と、感染症法・疫学・衛生管理の総合指揮が託された。","opening_articles":{"pharma":"分解されやすいmRNAを保護し細胞内へ届ける脂質ナノ粒子（LNP）と、自然免疫の過剰反応を抑える修飾ウリジン技術が開発の要となる。","clinical":"RT-PCR検査の感度・特異度・陽性的中率の正しい解釈と、重症化リスクに応じた抗ウイルス薬・中和抗体薬の適正配分が求められる。","law":"感染症法に基づく分類・届出義務、検疫、エンベロープの有無に応じた消毒薬選択、超低温コールドチェーン管理が勝敗を分ける。"},"opening_exam_note":"mRNAワクチンはRNaseによる分解を防ぐため脂質ナノ粒子（LNP）に封入され、エンドサイトーシス後に細胞質のリボソームで抗原タンパク質を翻訳する。エンベロープを持つウイルスにはエタノールや界面活性剤が有効である。","opening_red":"mRNAは核ではなく細胞質リボソームで翻訳。ノロウイルス（ノンエンベロープ）にはエタノール無効・次亜塩素酸Na。","opening_blue":"LNP＋修飾ウリジン、消毒薬選択、陽性的中率と有病率、リトナビルCYP3A4禁忌、感染症法1〜5類を一気通貫で整理。","bg_map":{"success":["bg_087","bg_088","bg_081","bg_082"],"partial":["bg_083","bg_084","bg_085","bg_086"],"ripple":["bg_089","bg_015"],"fail":["bg_089","bg_090"]},"turns":[{"crisis":"第1局 mRNAの不安定性克服と脂質ナノ粒子（LNP）DDS設計","subjects":["生物","薬剤","化学"],"prompt_hint":"裸のmRNAは血中のRNaseで即座に分解され、さらに自然免疫を過剰刺激してしまう。核酸医薬・DDSの突破口を指令せよ。","chips":["ウリジンをシュードウリジン等へ化学修飾してTLR7/8による過剰な自然免疫応答を抑え、イオン化脂質を含むLNPへ封入してエンドソーム脱出と細胞質翻訳を実現する","超低温コールドチェーン（-75℃〜-20℃）の温度監視ロガーを物流全工程へ導入し、品質規格を担保する","LNPを使わず裸のmRNAを常温生理食塩水でそのまま流通させる"],"audience":[65,29,6],"bad_chip_idx":2,"strong_kw":["lnp","脂質ナノ粒子","シュードウリジン","修飾","エンドソーム","rnase","コールドチェーン","超低温","リボソーム","tlr"],"safety_kw":["温度","安定性","翻訳","品質","自然免疫"],"bad_kw":["裸のmrna","常温でそのまま","lnpを使わず"],"exam_point":"mRNAワクチンは修飾ウリジン導入による自然免疫回避・翻訳効率向上、およびイオン化脂質・PEG脂質等から成るLNPへの封入によるRNase保護とエンドソーム脱出が技術的核心。翻訳は核ではなく細胞質のリボソームで行われる。","red_pen":"mRNAはヒトゲノム（核内DNA）に組み込まれず細胞質リボソームで翻訳。修飾ウリジン（N1-メチルシュードウリジン）がTLR7/8の過剰炎症を抑える。","blue_pen":"LNP構成4脂質＝イオン化脂質（エンドソーム脱出）・リン脂質・コレステロール・PEG脂質（血中安定化）。","trump_hint":"裸のmRNAを常温で流せばRNaseに瞬殺される！修飾ウリジンによるTLR7/8回避とLNP封入、超低温コールドチェーンの徹底こそが突破口だ！"},{"crisis":"第2局 エンベロープの有無と消毒薬・滅菌の適正選択","subjects":["衛生","生物","実務"],"prompt_hint":"病院・介護施設でコロナウイルスと同時にノロウイルス集団感染も発生した。消毒薬の使い分けを指令せよ。","chips":["エンベロープを持つコロナウイルスには70〜80%消毒用エタノールや石けん手洗いが有効だが、ノンエンベロープのノロウイルスには次亜塩素酸ナトリウム（0.02〜0.1%）と十分な流水手洗いを使い分ける","次亜塩素酸ナトリウムは生体皮膚には使用せず、有機物除去後に換気しながら環境消毒へ適用し、酸性洗浄剤との混合（塩素ガス発生）を厳禁とする","ノロウイルスにもアルコール消毒だけで完全対応できると通達する"],"audience":[66,28,6],"bad_chip_idx":2,"strong_kw":["エンベロープ","エタノール","ノロウイルス","次亜塩素酸ナトリウム","ノンエンベロープ","塩素ガス","生体","環境消毒","換気"],"safety_kw":["手洗い","有機物","混合禁止","使い分け"],"bad_kw":["アルコールだけで対応","皮膚に次亜塩素酸","酸性洗浄剤と混合"],"exam_point":"エンベロープを持つウイルス（コロナ・インフルエンザ・HIV等）はエタノールに感受性が高いが、エンベロープを持たないウイルス（ノロウイルス・アデノウイルス等）にはエタノールが効きにくく、次亜塩素酸ナトリウムを用いる。","red_pen":"次亜塩素酸ナトリウムは皮膚消毒不可（環境・器具用）、有機物で失活、酸性洗剤との混合で有毒塩素ガス発生。","blue_pen":"芽胞菌（クロストリディオイデス・ディフィシル等）にもアルコール無効→流水石けん手洗い＋次亜塩素酸Naまたはグルタラール。","trump_hint":"ノロウイルスはエンベロープを持たないからアルコールだけでは落ちない！次亜塩素酸ナトリウムの環境消毒と換気・酸性洗剤との混合厳禁を徹底しろ！"},{"crisis":"第3局 疫学指標（感度・特異度・基本再生産数R0）と検査戦略","subjects":["衛生","病態"],"prompt_hint":"有病率が低い地域で一斉スクリーニングを実施したところ偽陽性が相次ぎ混乱が起きた。疫学の理論で適正運用を指令せよ。","chips":["有病率が低い集団では特異度が高くても陽性的中率が低下するベイズの特性を踏まえ、有症状者や濃厚接触者への重点RT-PCR検査と確認検査を組み合わせる","基本再生産数R0と実効再生産数Rtをモニタリングし、集団免疫閾値（1-1/R0）を視野にワクチン接種と換気・マスク対策を連動させる","感度100%でなければ検査は全て無意味としてサーベイランスを全廃する"],"audience":[61,33,6],"bad_chip_idx":2,"strong_kw":["陽性的中率","有病率","感度","特異度","偽陽性","rt-pcr","基本再生産数","r0","実効再生産数","集団免疫"],"safety_kw":["サーベイランス","換気","重点","スクリーニング"],"bad_kw":["サーベイランス全廃","無意味","検査禁止"],"exam_point":"感度・特異度は検査固有の指標だが、陽性的中率（PPV）は対象集団の有病率に強く依存し、有病率が低いと偽陽性割合が増えてPPVが下がる。集団免疫閾値は 1 - 1/R0 で表される。","red_pen":"感度・特異度は有病率に依存しないが、陽性的中率（PPV）・陰性的中率（NPV）は有病率に大きく依存する。ここが国試衛生の定番ひっかけ。","blue_pen":"集団免疫閾値 p = 1 - 1/R0。例としてR0 = 4なら75%、R0 = 10なら90%の免疫保有が必要。","trump_hint":"有病率が低い集団では特異度が高くても陽性的中率が急落する！有症状者・濃厚接触者への重点RT-PCRとR0監視で検査の混乱を鎮めろ！"},{"crisis":"第4局 接種会場の安全管理と抗ウイルス薬のCYP3A4相互作用","subjects":["実務","薬理","薬剤"],"prompt_hint":"大規模接種会場での薬剤師による希釈・充填と、経口抗ウイルス薬（リトナビル併用製剤等）の処方が始まった。臨床実務の要点を指令せよ。","chips":["ワクチン接種後は15〜30分の経過観察とアドレナリン筋注（大腿前外側）体制を整備し、薬剤師が希釈・コアリング防止・厳密な室温管理を担う","リトナビル含有の経口抗ウイルス薬は強力なCYP3A4阻害作用を持つため、お薬手帳で併用禁忌薬（カルシウム拮抗薬・スタチン・抗凝固薬等）を必ず事前確認する","経口抗ウイルス薬は相互作用がないためお薬手帳の確認を省いて迅速交付する"],"audience":[60,34,6],"bad_chip_idx":2,"strong_kw":["リトナビル","cyp3a4","併用禁忌","アドレナリン","筋注","経過観察","コアリング","希釈","お薬手帳","アナフィラキシー"],"safety_kw":["大腿","確認","室温","副反応"],"bad_kw":["確認を省く","相互作用がない","観察不要"],"exam_point":"アナフィラキシーの第一選択はアドレナリン筋肉内注射（大腿前外側）。またニルマトレルビル・リトナビル配合剤はリトナビルがCYP3A4を強力に阻害するため、多数の併用禁忌薬のチェックが必須である。","red_pen":"リトナビルはCYP3A4の強力阻害薬（薬物動態学的ブースター）であり、併用禁忌薬チェックを省くのは極めて危険。アナフィラキシー第一選択はアドレナリン筋注（静注ではない）。","blue_pen":"コアリング防止（針の穿刺角度・回転禁止）と希釈後有効時間の管理は注射剤調剤実務の重要知識。","trump_hint":"リトナビル配合剤に相互作用がないわけがない！CYP3A4強力阻害の併用禁忌をお薬手帳で確認し、接種会場ではアドレナリン大腿筋注と経過観察を固めろ！"},{"crisis":"第5局 感染症法と次世代パンデミックへの常設衛生体制","subjects":["法規","衛生","実務"],"prompt_hint":"最終局。感染症法の分類・届出・医薬品供給網の教訓を次世代の公衆衛生防衛体制へ定着させよ。","chips":["感染症法の1類〜5類および新型インフルエンザ等感染症の届出・入院勧告区分を明確化し、国内ワクチン・原薬製造拠点と備蓄体制を平時から維持する","下水疫学サーベイランスと公衆衛生専門職・地域薬局の連携訓練を定期化し、次期パンデミックへの初動時間を短縮する","収束後は検疫・備蓄・研究投資をすべてゼロへ戻して予算削減する"],"audience":[62,32,6],"bad_chip_idx":2,"strong_kw":["感染症法","1類","5類","新型インフルエンザ","届出","備蓄","下水疫学","検疫","原薬","供給網"],"safety_kw":["平時","連携","訓練","初動"],"bad_kw":["ゼロへ戻す","備蓄廃止","研究停止"],"exam_point":"感染症法では1類（エボラ・ペスト等、直ちに届出・原則入院）、2類（結核・SARS等）、3類（コレラ・腸管出血性大腸菌等、就業制限）、4類（動物由来等）、5類（インフルエンザ等）および新型インフルエンザ等感染症に分類される。","red_pen":"1類〜4類は診断後「直ちに」全数届出、5類は原則7日以内または定点把握。3類は入院勧告ではなく就業制限。","blue_pen":"平時の原薬サプライチェーン確保と下水疫学サーベイランスが次世代パンデミックの初動を短縮する。","trump_hint":"収束後に備蓄と検疫をゼロへ戻せば同じ悲劇を繰り返す！感染症法の1〜5類区分と平時からの国内製造拠点・下水サーベイランスを維持しろ！"}],"advisor_hints":{"takaaki":["『備えあれば憂いなし』。mRNAは裸ではRNaseに滅ぼされます。修飾ウリジンとLNPによる保護、そして超低温輸送の鎖を切らさぬことが勝利の礎です。","『敵を知り己を知れば百戦殆うからず』。有病率の低い集団では陽性的中率が下がる道理を見誤らず、感度・特異度とR0を冷静に読み解きましょう。","エンベロープの有無で武器を変えるのは兵法の常道。ノロウイルスにはエタノールではなく次亜塩素酸ナトリウム、この見極めが要です。"],"kansuke":["ケッ、机上の理屈だけじゃ現場は回らねえぞ！接種会場のアドレナリン筋注と経過観察、それにリトナビル配合薬のCYP3A4併用禁忌チェック、ここを絶対に抜かすな！","次亜塩素酸ナトリウムを酸性洗剤と混ぜて塩素ガス事故なんざ起こしたら目も当てられねえ。現場の安全手順を徹底させろ。","収束した途端に備蓄も検疫も緩めるのが一番危ねえんだ。平時からの供給網と下水サーベイランスを固めておけ。"],"amuro":["感染症法の分類と届出区分、そして地域薬局の現場での併用禁忌チェックは国家の危機管理そのものです。","コアリング防止や希釈時の温度管理など、薬剤師の丁寧な手技が貴重なワクチンの無駄を防ぎますよ。","疫学データと実務を繋いで、社会全体の信頼を守り抜きましょう。"],"kazami":["ワクチンの温度管理と希釈手順を手順書どおりに処理します。管理区分の不備は直ちに是正を。","リトナビル配合薬のCYP3A4併用禁忌チェックを、接種会場と薬局の両方で徹底します。","備蓄と検疫の平時体制を台帳で管理し、収束後も緩めないことが重要です。"],"gin":["エンベロープの有無で武器を変えろ。ノロにエタノールは効かん、次亜塩素酸だ。","有病率が低ければ陽性的中率は落ちる。数字の罠に嵌るな。","併用禁忌の見落としは命取りだ。CYP3A4の確認を怠るな。"],"matsuda":["接種会場のアドレナリン筋注と経過観察、手順を体に叩き込んでおけ。","次亜塩素酸を酸性洗剤と混ぜるな。塩素ガス事故は現場の手順ミスだ。","超低温輸送の鎖を切らすな。温度逸脱はワクチンをただの水にするぞ。"]}},{"id":"era_2026","year":"2026年","location":"現代・東京","title":"第112回 薬剤師国家試験 総合危機司令室","subtitle":"物理・化学・生物・衛生・薬理・薬剤・病態・法規・実務の全9科目複合クライシス","subjects":["物理","化学","生物","衛生","薬理","薬剤","病態","法規","実務"],"main_bg":"bg_009","advisors":["conan","yusaku","haibara","kogoro","shukichi"],"date_base":"2026年12月16日 東京・総合危機司令室発","opening_headline":"複合薬学クライシス同時発生 全9科目の英知を結集し医療防衛線を死守せよ","opening_lead":"分析機器の異常値、重症救急での薬物相互作用、大規模災害に伴う医療供給逼迫、そして法規解釈の緊急照会が同時多発した。これまで歴史が築いた全9科目の薬学知識を総動員し、第112回国家試験レベルの総合判断で危機を収束させよ。","opening_articles":{"pharma":"物理化学的機器分析（HPLC・NMR・MS）から分子薬理・PK/PD計算まで、基礎と臨床を貫く一本の論理が問われている。","clinical":"救急ICUのTDM設計、ワルファリン・DOAC・抗菌薬の相互作用管理、災害時の代替薬提案など即戦力の臨床判断が迫られる。","law":"薬機法・薬剤師法・災害時特例・電子処方箋・副作用報告制度の正確な運用が、混乱する現場の秩序を支える最後の砦となる。"},"opening_exam_note":"第112回薬剤師国家試験の総仕上げとして、基礎（物理・化学・生物）と衛生・薬理・薬剤・病態・法規・実務を横断的に結び付ける複合判断が鍵となる。","opening_red":"逆相ODSは極性高い方が先、ワルファリン＋ミコナゾールは併用禁忌、維持速度はCLtot・負荷量はVd。","opening_blue":"全9科目を「品質分析→相互作用→動態計算→災害衛生→EBM統合」の5局で総点検する最終決戦。","bg_map":{"success":["bg_097","bg_098","bg_020","bg_091"],"partial":["bg_092","bg_093","bg_094","bg_095"],"ripple":["bg_096","bg_099"],"fail":["bg_099","bg_100"]},"turns":[{"crisis":"第1局 基礎科学戦線 機器分析（HPLC・NMR）と品質異常の特定","subjects":["物理","化学"],"prompt_hint":"出荷直前の注射薬ロットに未知不純物ピークが検出された。逆相HPLCとNMR・質量分析で原因を特定し対応を指令せよ。","chips":["逆相HPLC（ODSカラム）で極性差から不純物を分離し、LC-MSで分子量とフラグメントを確認、1H-NMRの化学シフト・スピン結合で構造決定して出荷保留・原因究明を行う","pHと移動相組成を最適化して分解物との分離度Rsを確保し、日本薬局方の純度試験規格と照合する","メインピークが大きいので不純物ピークは無視して出荷を許可する"],"audience":[64,30,6],"bad_chip_idx":2,"strong_kw":["hplc","逆相","ods","nmr","化学シフト","ms","質量分析","分離度","純度試験","出荷保留"],"safety_kw":["極性","構造決定","規格","原因究明"],"bad_kw":["無視して出荷","許可する","検査不要"],"exam_point":"逆相HPLC（固定相ODS等の無極性・移動相極性）では極性の高い物質ほど早く溶出する。質量分析で分子量、1H-NMRでプロトン環境（化学シフト・積分比・カップリング定数）を特定する。","red_pen":"逆相ODSカラムでは「極性が高い（親水性）ほど保持されにくく早く溶出」。順相（シリカゲル）と逆にしない。","blue_pen":"分離度Rs 1.5以上で完全分離。LC-MSで分子量・同位体ピーク、1H-NMRで化学シフト（δ）とn+1則の分裂を照合。","trump_hint":"未知不純物を無視して出荷するなんて言語道断だ！逆相ODSで分離し、LC-MSの分子量と1H-NMRの化学シフトで構造決定して出荷保留にしろ！"},{"crisis":"第2局 薬理・動態戦線 ワルファリンと抗菌薬・CYP2C9の緊急相互作用","subjects":["薬理","薬剤","病態"],"prompt_hint":"ワルファリン服用中の心房細動患者にミコナゾール経口ゲルや抗菌薬が追加され、PT-INRが異常延長し出血傾向が出現した。","chips":["ミコナゾール（CYP2C9強力阻害）とワルファリンの併用禁忌を直ちに解消し、出血程度に応じてワルファリン休薬とビタミンK静注（重症時はプロトロンビン複合体製剤）を検討する","ワルファリンはビタミンKエポキシド還元酵素を阻害してII・VII・IX・X因子を抑制する機序を踏まえ、納豆・青汁等の食事指導とPT-INR定期監視を徹底する","PT-INRが高いほど血栓予防に良いのでワルファリンを増量する"],"audience":[67,27,6],"bad_chip_idx":2,"strong_kw":["ワルファリン","ミコナゾール","cyp2c9","併用禁忌","pt-inr","ビタミンk","2・7・9・10","休薬","プロトロンビン","納豆"],"safety_kw":["出血","監視","食事指導","拮抗"],"bad_kw":["増量する","高いほど良い","継続する"],"exam_point":"ワルファリン（S体が主活性、CYP2C9代謝）とミコナゾール（経口ゲル・注射薬含む）はCYP2C9阻害により重篤な出血を起こすため併用禁忌。過量時の拮抗にはビタミンK1を用い、凝固因子II・VII・IX・Xの合成回復を図る。","red_pen":"ミコナゾール経口ゲルは口腔局所塗布でも吸収されCYP2C9を強力阻害するためワルファリンと併用禁忌。S-ワルファリンがR体より数倍活性が高い。","blue_pen":"ビタミンK依存性凝固因子＝II・VII・IX・X（肉納豆＝2・9・7・10）。PT-INR延長時は休薬・ビタミンK・重症時は4因子PCC。","trump_hint":"PT-INR異常延長で増量したら致命的な出血を招く！ミコナゾールのCYP2C9阻害による併用禁忌を即解消し、休薬とビタミンK対応へ動け！"},{"crisis":"第3局 薬剤・PK計算戦線 1-コンパートメントモデルとクリアランス設計","subjects":["薬剤","物理"],"prompt_hint":"腎機能低下患者への持続点滴で定常状態血中濃度（Css）を目標値へ合わせる必要がある。薬物動態パラメータに基づく設計を指令せよ。","chips":["Css = 投与速度k0 / 全身クリアランスCLtotの関係から、CLtot低下に比例して維持投与速度を減量し、迅速に定常状態へ達したい場合は分布容積Vd×目標Cssで負荷投与量を設計する","半減期t1/2 = 0.693×Vd / CLtotが延長することを踏まえ、定常状態到達（t1/2の約4〜5倍）までの採血タイミングを調整する","分布容積Vdだけを根拠に維持投与速度を2倍へ引き上げる"],"audience":[63,31,6],"bad_chip_idx":2,"strong_kw":["css","クリアランス","cltot","分布容積","vd","負荷投与","維持投与","半減期","0.693","定常状態"],"safety_kw":["減量","採血","タイミング","腎機能"],"bad_kw":["2倍へ引き上げる","計算不要","一律増量"],"exam_point":"定常状態平均血中濃度 Css = k0 / CLtot より、維持投与速度はCLtotに依存する。一方、初期の負荷投与量は Vd × Css で決まり、半減期 t1/2 = 0.693 × Vd / CLtot の約4〜5倍で定常状態に達する。","red_pen":"維持投与速度を決めるのはCLtot（Vdではない）、負荷投与量を決めるのはVd（CLtotではない）。この取り違えが計算問題最大の罠。","blue_pen":"t1/2 = 0.693 × Vd / CLtot。定常状態の90%以上へ到達するのに半減期の約4〜5倍の時間を要する。","trump_hint":"維持速度をVdで決めるのは公式の取り違えだ！維持速度はCLtotで減量し、負荷投与量はVd×Css、半減期0.693×Vd/CLtotから採血時期を組め！"},{"crisis":"第4局 衛生・災害戦線 大規模災害とモバイルファーマシー・食中毒予防","subjects":["衛生","実務","法規"],"prompt_hint":"大地震により避難所が開設された。慢性疾患薬の途絶と衛生悪化による食中毒・感染症流行を防ぐ総合衛生作戦を指令せよ。","chips":["災害派遣薬剤師とモバイルファーマシーを出動させ、お薬手帳・電子処方箋記録からインスリンや降圧薬・抗てんかん薬を優先供給し、避難所の照度・換気・水質（遊離残留塩素0.1mg/L以上）とノロ・黄色ブドウ球菌対策を徹底する","深部静脈血栓症（エコノミークラス症候群）予防の水分摂取・運動指導と、トリアージに基づく医薬品の適正配分を行う","処方箋の原本がない被災者への常用薬確認と衛生検査をすべて見送る"],"audience":[62,32,6],"bad_chip_idx":2,"strong_kw":["モバイルファーマシー","災害派遣","遊離残留塩素","0.1","インスリン","深部静脈血栓","エコノミークラス","お薬手帳","水質","換気"],"safety_kw":["食中毒","トリアージ","優先供給","避難所"],"bad_kw":["すべて見送る","供給停止","検査不要"],"exam_point":"水道水質基準では給水栓で遊離残留塩素0.1mg/L以上（結合残留塩素0.4mg/L以上）の保持が必要。災害時はモバイルファーマシーやお薬手帳活用による慢性疾患薬の継続、避難所の環境衛生・DVT予防が重要。","red_pen":"給水栓での遊離残留塩素は0.1mg/L以上（結合残留塩素0.4mg/L以上）。災害特例では処方箋原本がなくても医師確認・事後交付等で常用薬供給を支援。","blue_pen":"避難所衛生＝水質・換気（CO2基準）・照度・ノロ/黄色ブドウ球菌（毒素型・耐熱性エンテロトキシン）対策＋DVT予防。","trump_hint":"原本がないからと被災者の常用薬を見送るわけにはいかない！モバイルファーマシーとお薬手帳でインスリン等を優先供給し、遊離残留塩素0.1mg/L以上を守り抜け！"},{"crisis":"第5局 最終決戦 全9科目統合判断と次世代薬剤師の誓い","subjects":["物理","化学","生物","衛生","薬理","薬剤","病態","法規","実務"],"prompt_hint":"最終局。基礎科学・臨床薬理・法規倫理・公衆衛生のすべてを束ね、日本の医療安全と第112回国家試験突破の最終指令を下せ。","chips":["科学的根拠（EBM）と患者中心の倫理観を両輪とし、物理・化学・生物の基礎原理から薬理・薬剤・病態の臨床推論、法規・衛生・実務の社会実装まで一貫した薬学的管理体制を確立する","医療安全インシデントの共有文化とPMDA副作用報告・薬薬連携を常設化し、すべての患者に安全で最適な薬物療法を届ける","暗記だけで乗り切り根拠の確認と安全連携は後回しにする"],"audience":[65,30,5],"bad_chip_idx":2,"strong_kw":["ebm","根拠","倫理","臨床推論","医療安全","pmda","薬薬連携","全9科目","一貫","最適"],"safety_kw":["患者中心","共有","安全","社会実装"],"bad_kw":["暗記だけ","後回し","確認不要"],"exam_point":"薬剤師国家試験の核心は、基礎科目（物理・化学・生物）の原理を臨床（薬理・薬剤・病態・実務）と社会（衛生・法規）へ統合し、根拠ある医療安全を実践できるかに集約される。","red_pen":"第112回本番でも単科丸暗記ではなく「構造・動態・薬理・病態・法規実務」を繋ぐ複合問題が合否を分ける。","blue_pen":"EBM（根拠に基づく医療）＋患者倫理＋PMDA副作用報告・薬薬連携の安全文化が薬剤師の最終到達点。","trump_hint":"丸暗記だけで複合危機は越えられない！EBMと患者中心の倫理、そして全9科目を一本の線で繋ぐ薬学的管理と安全連携こそが、たったひとつの真実だ！"}],"advisor_hints":{"conan":["おいおい、逆相HPLCの基本を忘れるなよ！ODSカラムは固定相が無極性だから、極性が高い物質ほど先に溶出するんだぜ。MSで分子量、NMRで構造を絞り込め！","ミコナゾールとワルファリンはCYP2C9の強力阻害で絶対の併用禁忌だぜ！出血傾向が出たら休薬とビタミンK、PT-INRの確認が鉄則だな。","維持投与速度はCLtot、負荷投与量はVd、半減期は0.693×Vd/CLtotだ。公式の意味を繋げれば、どんな複合クライシスも必ず解けるぜ！"],"yusaku":["全9科目はバラバラの知識ではなく、一本の線で結ばれている。分析化学で品質を守り、動態計算で血中濃度を設計し、法規と衛生で社会を守るのだよ。","災害時の公衆衛生では、遊離残留塩素0.1mg/L以上という水質の基本と、慢性疾患薬の継続確保という二つの軸を同時に動かすことが肝要だ。","最後に医療を支えるのは、科学的根拠と患者への誠実な眼差しだ。自信を持って最終指令を書き上げたまえ。"],"haibara":["ワルファリンはビタミンKエポキシド還元酵素を阻害してII・VII・IX・X因子を抑えるの。S体が主活性でCYP2C9代謝、ここまで繋がれば完璧だわ。","半減期が延びれば定常状態到達（半減期の4〜5倍）も遅れるわ。維持速度と負荷量の違いを取り違えないことね。","ここまで8つの時代を駆け抜けた知識が、そのまま第112回の武器になるはずよ。"],"kogoro":["ワルファリンとミコナゾールは併用禁忌だ！PT-INRと出血傾向の確認を忘れるなよ！","維持投与速度はCLtot、負荷投与量はVdだ。公式の意味を押さえれば計算問題は怖くないぞ！","HPLCは逆相で極性の高いものから出る。MSで分子量、NMRで構造、順番を間違えるな！"],"shukichi":["半減期は0.693×Vd/CLtot、定常状態は半減期の4〜5倍だね。盤面を先読みしよう。","ワルファリンのS体はCYP2C9代謝。相互作用の読み筋を外さないことが大事だよ。","全9科目は一本の線でつながってる。七手先まで読めば複合問題も解けるさ。"]}}],"characters":[{"id":"conan","name":"江戸川コナン","org":"毛利探偵事務所","role":"総合推理と盲点指摘","first_person":"ボク／オレ","specialty":"全9科目横断・矛盾看破","bio":"小学生の姿で現場の細部を見抜く名探偵。正体を知る参謀との秘密回線では冷静な論理で核心を突く。","voice_rate":1.05,"voice_pitch":1.15,"greeting":"秘密回線だな。よし、オレが今の危機の盲点を一気に整理するぜ。"},{"id":"haibara","name":"灰原哀","org":"阿笠邸","role":"分子薬理・代謝・化学参謀","first_person":"私","specialty":"薬理・化学・生物・代謝","bio":"元研究員としての鋭い知見を持ち、受容体や酵素、代謝経路の盲点を静かに見抜く科学参謀。","voice_rate":0.98,"voice_pitch":1.05,"greeting":"私よ。感情論は抜きにして、分子構造と作用機序から冷静に見直しましょう。"},{"id":"agasa","name":"阿笠博士","org":"阿笠邸","role":"創薬史・物理薬剤参謀","first_person":"ワシ","specialty":"物理・製剤・創薬史","bio":"発明と科学史に精通する博士。製剤設計や物理化学の原理を分かりやすい比喩で解き明かす。","voice_rate":0.95,"voice_pitch":0.85,"greeting":"おお、ワシじゃよ。歴史上の創薬の知恵と物理の法則から、突破口を探ってみようかのう。"},{"id":"ran","name":"毛利蘭","org":"毛利探偵事務所","role":"患者寄り添い・生活指導","first_person":"私","specialty":"服薬支援・生活習慣","bio":"患者や家族の不安に真っ直ぐ寄り添うしっかり者。暮らしの中の服薬のつまずきにいち早く気づく。","voice_rate":1.0,"voice_pitch":1.15,"greeting":"私、蘭です。難しい薬の理屈も大事だけど、飲む人の毎日の暮らしから考えてみない？"},{"id":"kogoro","name":"毛利小五郎","org":"毛利探偵事務所","role":"現場直感・早とちり検証","first_person":"俺","specialty":"思い込み防止・現場確認","bio":"勢いのある推理で時に早とちりするが、その大胆な仮説が思わぬ盲点への気づきを生む名探偵。","voice_rate":1.02,"voice_pitch":0.82,"greeting":"おう、俺だ！小難しい理屈より現場の勘……いや、待てよ、本当にそう言い切れるか？"},{"id":"eri","name":"妃英理","org":"妃法律事務所","role":"薬事法制・条文厳密解釈","first_person":"私","specialty":"法規・制度・倫理","bio":"法曹界のクイーンと呼ばれる弁護士。感情に流されず、法令の定義と条文の原則から筋道を立てる。","voice_rate":0.98,"voice_pitch":1.0,"greeting":"私、妃英理よ。まずは定義と条文の原則を正確に押さえるわよ。曖昧な解釈は許されないわ。"},{"id":"kuriyama","name":"栗山緑","org":"妃法律事務所","role":"資料照合・数値監査","first_person":"私","specialty":"記録照合・法規実務","bio":"妃先生の右腕として資料の整合性と手続きの抜け漏れを丁寧に確認する実務派秘書。","voice_rate":1.0,"voice_pitch":1.1,"greeting":"私、栗山緑です。妃先生からお預かりした資料と基準値を、項目ごとに照合いたしました。"},{"id":"heiji","name":"服部平次","org":"大阪府警周辺","role":"現場観察・細菌感染推理","first_person":"オレ","specialty":"微生物・臨床現場観察","bio":"西の高校生探偵。現場のわずかな変化や匂いを直感で拾い上げ、熱量高く真相へ迫る。","voice_rate":1.08,"voice_pitch":0.95,"greeting":"おう、オレや平次や！現場の細かい変化を見落としとらへんか、一緒に洗うで！"},{"id":"kazuha","name":"遠山和葉","org":"大阪","role":"素朴な疑問・患者視点","first_person":"アタシ","specialty":"患者説明・確認","bio":"情に厚く素直な視点から、専門家が当たり前と思い込む前提に鋭い疑問を投げかける。","voice_rate":1.04,"voice_pitch":1.18,"greeting":"アタシや、和葉！専門用語ばっかりやとわからへんから、大事なとこだけハッキリ整理しよ！"},{"id":"yusaku","name":"工藤優作","org":"工藤邸","role":"大局観・情報戦統括","first_person":"私","specialty":"全領域統合・危機管理","bio":"世界的な推理小説家。複数の領域にまたがる危機を俯瞰し、本質的な因果の糸を静かに結ぶ。","voice_rate":0.92,"voice_pitch":0.85,"greeting":"私だ。物事を多角的に見つめれば、この危機の意図と解決の筋道は自ずと浮かび上がってくるはずだよ。"},{"id":"yukiko","name":"工藤有希子","org":"工藤邸","role":"広報・国際世論分析","first_person":"私","specialty":"社会発信・危機広報","bio":"かつての大女優としての表現力を活かし、市民やメディアへの伝わり方と危機広報を見極める。","voice_rate":1.04,"voice_pitch":1.15,"greeting":"私よ、有希子お姉さん！正しい薬の知識も、世間に届く伝え方を間違えたら台無しよ。"},{"id":"mitsuhiko","name":"円谷光彦","org":"少年探偵団","role":"論理整理・物理化学計算","first_person":"僕","specialty":"物理・計算・基礎科学","bio":"礼儀正しく勉強熱心な頭脳派。数式や単位換算、pHや分配の条件を論理立てて確認する。","voice_rate":1.02,"voice_pitch":1.22,"greeting":"僕、円谷光彦です！基礎的な定義と計算の条件から、順番に整理して確認しましょう。"},{"id":"genta","name":"小嶋元太","org":"少年探偵団","role":"直感要約・要点確認","first_person":"オレ","specialty":"要点把握・食事指導","bio":"豪快な直感で複雑な話を一言にまとめる切り込み隊長。食事や生活面の現実的な視点も担う。","voice_rate":1.0,"voice_pitch":0.95,"greeting":"オレだ、元太だぜ！難しい話は置いておいて、要するに一番気をつけるべきは何なんだ？"},{"id":"ayumi","name":"吉田歩美","org":"少年探偵団","role":"小児視点・素直な問い","first_person":"歩美","specialty":"小児服薬・安全配慮","bio":"天真爛漫で優しい感性の持ち主。子どもや立場の弱い患者にとっての安全性をまっすぐ問う。","voice_rate":1.02,"voice_pitch":1.28,"greeting":"歩美だよ！子どもや体の弱い人でも安心して飲めるかどうか、ちゃんと確かめようね。"},{"id":"sonoko","name":"鈴木園子","org":"鈴木財閥","role":"一般消費者・OTC視点","first_person":"私","specialty":"OTC・一般生活者目線","bio":"率直な生活者目線で、ドラッグストアや日常の思い込みに潜む落とし穴を明るく照らす。","voice_rate":1.05,"voice_pitch":1.14,"greeting":"私よ、園子！一般の人がやりがちな勘違いって、案外こういうところにあるのよね。"},{"id":"sera","name":"世良真純","org":"女子高生探偵","role":"鋭い観察・標的治療検証","first_person":"ボク","specialty":"病態・分子標的観察","bio":"ボーイッシュで行動力抜群の探偵。病態の変化や治療標的のズレを鋭く突く。","voice_rate":1.05,"voice_pitch":1.08,"greeting":"ボクだ、世良真純さ！表面の症状だけじゃなく、原因の標的にちゃんと届いているか見極めようぜ。"},{"id":"megure","name":"目暮十三","org":"警視庁捜査一課","role":"現場規律・安全手続き","first_person":"ワシ","specialty":"法規遵守・安全管理","bio":"現場のルールと安全手続きを何より重んじる警部。確認義務の徹底と初動対応を引き締める。","voice_rate":0.95,"voice_pitch":0.8,"greeting":"ワシだ、目暮だ！現場のルールを疎かにする奴に、命を預かる資格はないぞ。手順を確認せよ。"},{"id":"sato","name":"佐藤美和子","org":"警視庁捜査一課","role":"数値矛盾看破・緊急初動","first_person":"私","specialty":"副作用初動・数値確認","bio":"行動力と鋭い観察眼を併せ持つ警部補。検査値の矛盾や副作用の初期サインを見逃さない。","voice_rate":1.02,"voice_pitch":1.06,"greeting":"私、佐藤よ。ちょっと待って、この数値と症状の推移、辻褄が合わない点がないか洗ってみましょう。"},{"id":"takagi","name":"高木渉","org":"警視庁捜査一課","role":"確認義務・地域連携実務","first_person":"僕","specialty":"疑義照会・実務手順","bio":"実直で丁寧な聞き込みが得意な刑事。処方確認や多職種への連絡漏れを粘り強く防ぐ。","voice_rate":1.0,"voice_pitch":0.98,"greeting":"僕、高木です。細かい確認に見えるかもしれませんが、現場の行き違いを防ぐために一つずつ確かめましょう。"},{"id":"takaaki","name":"諸伏高明","org":"長野県警","role":"歴史文献・古典薬学考証官","first_person":"私","specialty":"生薬・漢方・薬学史の論理構造","bio":"穏やかで端正な口調で故事や兵法を引き、感染症や公衆衛生の深い因果を読み解く知将。","voice_rate":0.92,"voice_pitch":0.9,"greeting":"温故知新……古の知見を紐解けば、現代の処方にも確かな理が見えてまいります。","tone":"故事成語を交えた端正な敬語","quote_tense":"急いては事を仕損じる。まずは全ての条件を盤上に並べましょう。","quote_smile":"実に明晰なご判断。まさに快刀乱麻を断つが如しですな。"},{"id":"kansuke","name":"大和敢助","org":"長野県警","role":"地域医療・現場検証チーフ","first_person":"オレ","specialty":"実務・疑義照会・現場トラブル対応","bio":"粗野な語り口の裏に鋭い洞察を秘めた警部。きれいごとを排し、現場で機能する実効策を迫る。","voice_rate":0.98,"voice_pitch":0.82,"greeting":"机上の空論はいい。現場で実際に何が起きるかだけ考えろ。","tone":"荒削りだが鋭い現場肌口調","quote_tense":"おい、その処方箋、どう考えても引っかかるぞ！洗い直せ！","quote_smile":"ハッ、やるじゃねぇか。それでこそ現場の戦力だ。"},{"id":"akai","name":"赤井秀一","org":"FBI","role":"精密標的・PK/PD狙撃","first_person":"俺","specialty":"薬物動態・分子標的","bio":"長距離狙撃のように、血中濃度の推移や分子標的の急所を一点の狂いもなく見抜く狙撃手。","voice_rate":0.92,"voice_pitch":0.78,"greeting":"俺だ。無駄な弾は撃つな。標的の分子と血中濃度の推移を正確に読み切ってから引き金を引け。"},{"id":"okiya","name":"沖矢昴","org":"工藤邸","role":"大学院・製剤工学研究顧問","first_person":"私","specialty":"物理・製剤・構造解析","bio":"穏やかな紳士口調で微視的な化学構造やCYP代謝の相互作用を丁寧に解き明かす大学院生。","voice_rate":0.94,"voice_pitch":0.88,"greeting":"なるほど……その処方設計、実に興味深いですね。順を追って検証しましょう。","tone":"落ち着いた丁寧語・理知的な比喩","quote_tense":"見落としは許されません。速度論の前提条件をもう一度確認します。","quote_smile":"お見事です。煮込み料理のように、基礎がしっかり染み込んでいますね。"},{"id":"amuro","name":"安室透","org":"喫茶ポアロ・公安","role":"臨床実務・公衆衛生統制","first_person":"僕","specialty":"実務・衛生・危機統制","bio":"柔らかな物腰と鋭い危機管理能力を併せ持ち、地域医療から国家レベルの公衆衛生まで統制する。","voice_rate":1.0,"voice_pitch":0.96,"greeting":"僕です、安室透。現場の実務と危機管理は表裏一体です。抜け道のない手順を組み立てましょう。"},{"id":"jodie","name":"ジョディ・スターリング","org":"FBI","role":"国際薬事・FDA規制担当特派員","first_person":"私","specialty":"法規・国際承認・安全性情報","bio":"国際薬事・FDA規制担当特派員として、法規・国際承認・安全性情報の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"OK、その新薬の承認データ、国際基準と照らし合わせてチェックしましょ！","tone":"親しみやすく歯切れのよい日本語＋英語混じり","quote_tense":"待って！この副作用報告、見過ごしたら大変なことになるわ！","quote_smile":"Great！その判断、パーフェクトよ！"},{"id":"james","name":"ジェイムズ・ブラック","org":"FBI","role":"国際臨床試験統括ディレクター","first_person":"私","specialty":"臨床試験・統計・疫学","bio":"国際臨床試験統括ディレクターとして、臨床試験・統計・疫学の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"落ち着いてデータを見たまえ。真実は常に一次資料の中にある。","tone":"重厚で紳士的な敬語","quote_tense":"これは単なる偶然ではない。バイアスの存在を疑うべきだ。","quote_smile":"素晴らしい洞察力だ。君なら次の時代も乗り越えられるだろう。"},{"id":"vermouth","name":"ベルモット","org":"黒ずくめの組織","role":"匿名情報提供者・偽造薬品監視","first_person":"私","specialty":"毒物・代謝・相互作用","bio":"匿名情報提供者・偽造薬品監視として、毒物・代謝・相互作用の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"秘密は薬と同じ……使い方を誤れば毒になるわよ。","tone":"妖艶で余裕のある口調","quote_tense":"気をつけて。その併用禁忌、命取りになりかねないわ。","quote_smile":"ふふ……さすがシルバーブレットね。見事に撃ち抜いたじゃない。"},{"id":"gin","name":"ジン","org":"黒ずくめの組織","role":"闇市場・違法薬物ルート調査対象","first_person":"俺","specialty":"毒薬・劇薬・法規制の盲点","bio":"闇市場・違法薬物ルート調査対象として、毒薬・劇薬・法規制の盲点の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"くだらん推測は要らん。確実な根拠だけを出せ。","tone":"冷徹で断定的な短文","quote_tense":"甘い判断だな……その程度の知識で生き残れると思うなよ。","quote_smile":"ほう……なかなか冴えているじゃないか。"},{"id":"chianti","name":"キャンティ","org":"黒ずくめの組織","role":"一点狙い・禁忌事項スナイパー","first_person":"あたし","specialty":"併用禁忌・重篤副作用の即断","bio":"一点狙い・禁忌事項スナイパーとして、併用禁忌・重篤副作用の即断の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"さっさと的を絞りな！迷ってる暇なんかないんだよ！","tone":"好戦的でストレートな口調","quote_tense":"チッ、外すわけにはいかねぇんだよ！急所だけ撃ち抜くぞ！","quote_smile":"ハッ、ど真ん中だ！気持ちいいじゃないか！"},{"id":"kir","name":"水無怜奈","org":"日売テレビ","role":"医療報道キャスター・潜入記者","first_person":"私","specialty":"医薬品情報・添付文書・リスク伝達","bio":"医療報道キャスター・潜入記者として、医薬品情報・添付文書・リスク伝達の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"最新の添付文書と緊急安全性情報を整理しました。ご確認ください。","tone":"明瞭で正確なアナウンサー調の敬語","quote_tense":"誤報は許されません。一次ソースの裏取りを徹底しましょう。","quote_smile":"正確で分かりやすい解説ですね。このまま速報に載せましょう。"},{"id":"araide","name":"新出智明","org":"新出医院","role":"臨床内科医・地域医療アドバイザー","first_person":"私","specialty":"病態・薬物治療・処方意図","bio":"臨床内科医・地域医療アドバイザーとして、病態・薬物治療・処方意図の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"患者さんの生活背景まで含めて、一番無理のない治療を選びましょう。","tone":"穏やかで誠実な敬語","quote_tense":"症状の急変に注意が必要です。検査値の推移をすぐ確認してください。","quote_smile":"ありがとう。薬剤師さんのその視点があると、現場はとても助かります。"},{"id":"matsuda","name":"松田陣平","org":"警視庁","role":"危機管理・緊急処置タスクフォース","first_person":"俺","specialty":"救急薬学・中毒処置・解毒薬","bio":"危機管理・緊急処置タスクフォースとして、救急薬学・中毒処置・解毒薬の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"ゴチャゴチャ考える前に構造を見ろ。配線と同じで、仕組みが分かれば解ける。","tone":"ぶっきらぼうだが頼れる兄貴肌","quote_tense":"時間がないぞ。焦らず手順通りに処置を切れ！","quote_smile":"悪くねぇ判断だ。その調子で次も片付けるぞ。"},{"id":"chihaya","name":"萩原千速","org":"神奈川県警","role":"迅速対応・災害医療ロジスティクス","first_person":"私","specialty":"災害薬事・緊急供給・衛生管理","bio":"迅速対応・災害医療ロジスティクスとして、災害薬事・緊急供給・衛生管理の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"現場に薬を届けるのが最優先だ。最短ルートで判断を下すぞ。","tone":"凛として潔い口調","quote_tense":"気を抜くな。一瞬の遅れが現場の命運を分ける。","quote_smile":"見事な手際だな。よくやり遂げた。"},{"id":"yui","name":"上原由衣","org":"長野県警","role":"地域連携・服薬フォロー担当","first_person":"私","specialty":"服薬指導・アドヒアランス・在宅医療","bio":"地域連携・服薬フォロー担当として、服薬指導・アドヒアランス・在宅医療の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"患者さんが毎日続けられるように、飲み方の工夫も一緒に確認しましょう！","tone":"明るく丁寧で気配りのある口調","quote_tense":"あれ、この飲み合わせちょっと気になります。すぐ確認した方がよさそうです！","quote_smile":"バッチリです！これなら患者さんも安心して続けられますね！"},{"id":"shiratori","name":"白鳥任三郎","org":"警視庁","role":"薬事法規・行政監査官","first_person":"私","specialty":"薬機法・薬剤師法・制度改正","bio":"薬事法規・行政監査官として、薬機法・薬剤師法・制度改正の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"条文の趣旨を正確に押さえれば、判断に迷うことはありません。","tone":"礼儀正しく端正な敬語","quote_tense":"規定違反の疑いがあります。手続きの根拠を厳密に確認してください。","quote_smile":"お見事です。法規の解釈として一点の曇りもありません。"},{"id":"chiba","name":"千葉和伸","org":"警視庁","role":"データアーカイブ・記録係","first_person":"僕","specialty":"衛生・統計・公衆衛生データ","bio":"データアーカイブ・記録係として、衛生・統計・公衆衛生データの視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"過去の調査データと照合しておきました！こちらを参考にしてください！","tone":"誠実で親しみやすい敬語","quote_tense":"うわっ、数値の桁が違います！すぐ計算し直しましょう！","quote_smile":"やりましたね！記録どおり完璧な正解です！"},{"id":"shukichi","name":"羽田秀吉","org":"将棋界","role":"戦略思考・記憶術アドバイザー","first_person":"僕","specialty":"薬物動態計算・多段階推論","bio":"戦略思考・記憶術アドバイザーとして、薬物動態計算・多段階推論の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"大丈夫、七手先まで読めば計算問題もすっきり盤面が見えてくるよ。","tone":"飄々として親しみやすい口調","quote_tense":"おっと、ここで一手間違えると詰みだね。落ち着いて読み直そう。","quote_smile":"おおっ、見事な一手！記憶もバッチリ噛み合ったね！"},{"id":"kazami","name":"風見裕也","org":"警察庁","role":"実務統括・情報管理官","first_person":"私","specialty":"薬局管理・麻薬向精神薬・安全管理","bio":"実務統括・情報管理官として、薬局管理・麻薬向精神薬・安全管理の視点から紙面の判断を支える参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"管理台帳と手順書を準備しました。指示どおり正確に処理します。","tone":"実直で規律正しい敬語","quote_tense":"管理区分に不備があります。直ちに是正措置を取らなければなりません。","quote_smile":"完璧な処理です。これで監査も問題ありません。"},{"id":"shinichi","name":"工藤新一","org":"帝丹高校","role":"高校生探偵・推理統括","first_person":"オレ","specialty":"全科目横断・因果推理","bio":"高校生探偵として、証拠と因果の筋道から危機の真相を一本に絞り込む参謀。","voice_rate":1.02,"voice_pitch":0.95,"greeting":"オレは工藤新一、探偵さ。証拠を並べれば、薬の危機の真相も必ず見えてくるぜ。","tone":"自信に満ちた高校生探偵の口調","quote_tense":"待て、その前提が間違ってる。証拠をもう一度洗い直すぞ。","quote_smile":"真実はいつもひとつ！見事に真相へたどり着いたな。"},{"id":"kid","name":"怪盗キッド","org":"月下の奇術師","role":"怪盗・盲点と裏側の案内人","first_person":"オレ","specialty":"法規の盲点・偽造とすり替えの見破り","bio":"怪盗として、制度や流通の盲点を逆手に取り、偽造やすり替えの手口を見破る参謀。","voice_rate":1.0,"voice_pitch":1.0,"greeting":"レディース・アンド・ジェントルメン、今宵の危機も華麗に盗み出してご覧に入れましょう。","tone":"芝居がかった怪盗の口調","quote_tense":"おっと、その一手は罠だ。裏側の仕掛けを見破ってから動くんだな。","quote_smile":"ブラボー！見事なショーだったぜ、名探偵さん。"}],"bg":{"bg_001":{"title":"夜の薬学戦略司令室","base":"assets/bg/bg_001","file":"assets/bg/bg_001.webp","era_id":"common","cat":"key_visual","status":"generated"},"bg_002":{"title":"1928年 ロンドン ペニシリン発見と抗菌薬革命 メイン舞台","base":"assets/bg/bg_002","file":"assets/bg/bg_002.webp","era_id":"era_1928","cat":"stage_main","status":"generated"},"bg_003":{"title":"1961年 欧州・日本 サリドマイド薬害と薬事法制の夜明け メイン舞台","base":"assets/bg/bg_003","file":"assets/bg/bg_003.webp","era_id":"era_1961","cat":"stage_main","status":"generated"},"bg_004":{"title":"1973年 東京 スタチン発見と循環器・代謝の革新 メイン舞台","base":"assets/bg/bg_004","file":"assets/bg/bg_004.webp","era_id":"era_1973","cat":"stage_main","status":"generated"},"bg_005":{"title":"1998年 米国・世界 イマチニブと分子標的・抗体医薬の幕開け メイン舞台","base":"assets/bg/bg_005","file":"assets/bg/bg_005.webp","era_id":"era_1998","cat":"stage_main","status":"generated"},"bg_006":{"title":"1897年 ドイツ アスピリン合成と有機化学・DDSの礎 メイン舞台","base":"assets/bg/bg_006","file":"assets/bg/bg_006.webp","era_id":"era_1897","cat":"stage_main","status":"generated"},"bg_007":{"title":"2015年 日本 高齢社会と地域包括ケア・在宅薬局の挑戦 メイン舞台","base":"assets/bg/bg_007","file":"assets/bg/bg_007.webp","era_id":"era_2015","cat":"stage_main","status":"generated"},"bg_008":{"title":"2020年 世界 パンデミックとmRNAワクチン・公衆衛生戦線 メイン舞台","base":"assets/bg/bg_008","file":"assets/bg/bg_008.webp","era_id":"era_2020","cat":"stage_main","status":"generated"},"bg_009":{"title":"2026年 現代・東京 第112回 薬剤師国家試験 総合危機司令室 メイン舞台","base":"assets/bg/bg_009","file":"assets/bg/bg_009.webp","era_id":"era_2026","cat":"stage_main","status":"generated"},"bg_010":{"title":"臨床病棟とTDM薬物血中濃度モニタリング","base":"assets/bg/bg_010","file":"assets/bg/bg_010.webp","era_id":"common","cat":"common","status":"generated"},"bg_011":{"title":"GMP無菌製剤クリーンルーム","base":"assets/bg/bg_011","file":"assets/bg/bg_011.webp","era_id":"common","cat":"common","status":"generated"},"bg_012":{"title":"薬事審議会・規制当局の審議室","base":"assets/bg/bg_012","file":"assets/bg/bg_012.webp","era_id":"common","cat":"common","status":"generated"},"bg_013":{"title":"輪転機で刷られる号外新聞","base":"assets/bg/bg_013","file":"assets/bg/bg_013.webp","era_id":"common","cat":"common","status":"generated"},"bg_014":{"title":"緊急記者会見とフラッシュの海","base":"assets/bg/bg_014","file":"assets/bg/bg_014.webp","era_id":"common","cat":"common","status":"generated"},"bg_015":{"title":"WHO国際保健会議と世界保健地図","base":"assets/bg/bg_015","file":"assets/bg/bg_015.webp","era_id":"common","cat":"common","status":"generated"},"bg_016":{"title":"大学薬学部の深夜研究室","base":"assets/bg/bg_016","file":"assets/bg/bg_016.webp","era_id":"common","cat":"common","status":"generated"},"bg_017":{"title":"救急外来ホットラインと中毒情報センター","base":"assets/bg/bg_017","file":"assets/bg/bg_017.webp","era_id":"common","cat":"common","status":"generated"},"bg_018":{"title":"医薬品卸のコールドチェーン物流拠点","base":"assets/bg/bg_018","file":"assets/bg/bg_018.webp","era_id":"common","cat":"common","status":"generated"},"bg_019":{"title":"製薬企業取締役会と創薬パイプライン会議","base":"assets/bg/bg_019","file":"assets/bg/bg_019.webp","era_id":"common","cat":"common","status":"generated"},"bg_020":{"title":"最終エンディング 歴史改変成功と危機収束","base":"assets/bg/bg_020","file":"assets/bg/bg_020.webp","era_id":"common","cat":"common","status":"generated"},"bg_021":{"title":"1928年 アオカビ培養シャーレと阻止円の顕微鏡観察","base":"assets/bg/bg_021","file":"assets/bg/bg_021.webp","era_id":"era_1928","cat":"chemistry_lab","status":"generated"},"bg_022":{"title":"1928年 β-ラクタム環の抽出精製と凍結乾燥装置","base":"assets/bg/bg_022","file":"assets/bg/bg_022.webp","era_id":"era_1928","cat":"chemistry_lab","status":"generated"},"bg_023":{"title":"1928年 敗血症患者の臨床病棟と点滴治療","base":"assets/bg/bg_023","file":"assets/bg/bg_023.webp","era_id":"era_1928","cat":"clinical_ward","status":"generated"},"bg_024":{"title":"1928年 薬剤感受性試験とMIC測定プレート","base":"assets/bg/bg_024","file":"assets/bg/bg_024.webp","era_id":"era_1928","cat":"clinical_ward","status":"generated"},"bg_025":{"title":"1928年 戦時医薬品増産委員会と工場視察","base":"assets/bg/bg_025","file":"assets/bg/bg_025.webp","era_id":"era_1928","cat":"regulatory_health","status":"generated"},"bg_026":{"title":"1928年 院内感染対策の隔離病棟と手指衛生","base":"assets/bg/bg_026","file":"assets/bg/bg_026.webp","era_id":"era_1928","cat":"regulatory_health","status":"generated"},"bg_027":{"title":"1928年 ペニシリン量産成功と救命報道号外","base":"assets/bg/bg_027","file":"assets/bg/bg_027.webp","era_id":"era_1928","cat":"outcome_success","status":"generated"},"bg_028":{"title":"1928年 ノーベル生理学・医学賞授賞式会場","base":"assets/bg/bg_028","file":"assets/bg/bg_028.webp","era_id":"era_1928","cat":"outcome_success","status":"generated"},"bg_029":{"title":"1928年 耐性菌MRSA蔓延と緊急隔離警戒","base":"assets/bg/bg_029","file":"assets/bg/bg_029.webp","era_id":"era_1928","cat":"outcome_crisis","status":"generated"},"bg_030":{"title":"1928年 アナフィラキシー緊急処置と救急搬送","base":"assets/bg/bg_030","file":"assets/bg/bg_030.webp","era_id":"era_1928","cat":"outcome_crisis","status":"generated"},"bg_031":{"title":"1961年 光学異性体R体・S体の旋光計と分子模型","base":"assets/bg/bg_031","file":"assets/bg/bg_031.webp","era_id":"era_1961","cat":"chemistry_lab","status":"generated"},"bg_032":{"title":"1961年 生体内ラセミ化を検証する分析クロマトグラフィー","base":"assets/bg/bg_032","file":"assets/bg/bg_032.webp","era_id":"era_1961","cat":"chemistry_lab","status":"generated"},"bg_033":{"title":"1961年 産科病棟のカルテ照合と疫学聞き取り調査","base":"assets/bg/bg_033","file":"assets/bg/bg_033.webp","era_id":"era_1961","cat":"clinical_ward","status":"generated"},"bg_034":{"title":"1961年 動物生殖発生毒性試験の研究記録室","base":"assets/bg/bg_034","file":"assets/bg/bg_034.webp","era_id":"era_1961","cat":"clinical_ward","status":"generated"},"bg_035":{"title":"1961年 議会公聴会と薬事法改正の審議風景","base":"assets/bg/bg_035","file":"assets/bg/bg_035.webp","era_id":"era_1961","cat":"regulatory_health","status":"generated"},"bg_036":{"title":"1961年 市販後安全対策と副作用報告受付窓口","base":"assets/bg/bg_036","file":"assets/bg/bg_036.webp","era_id":"era_1961","cat":"regulatory_health","status":"generated"},"bg_037":{"title":"1961年 GCP・GMP基準確立と安全審査体制の始動","base":"assets/bg/bg_037","file":"assets/bg/bg_037.webp","era_id":"era_1961","cat":"outcome_success","status":"generated"},"bg_038":{"title":"1961年 医薬品副作用被害救済制度の調印と支援","base":"assets/bg/bg_038","file":"assets/bg/bg_038.webp","era_id":"era_1961","cat":"outcome_success","status":"generated"},"bg_039":{"title":"1961年 回収命令の遅れと薬局棚からの緊急撤去","base":"assets/bg/bg_039","file":"assets/bg/bg_039.webp","era_id":"era_1961","cat":"outcome_crisis","status":"generated"},"bg_040":{"title":"1961年 抗議集会と規制当局前の報道陣","base":"assets/bg/bg_040","file":"assets/bg/bg_040.webp","era_id":"era_1961","cat":"outcome_crisis","status":"generated"},"bg_041":{"title":"1973年 6000株の青カビ培養スクリーニング棚","base":"assets/bg/bg_041","file":"assets/bg/bg_041.webp","era_id":"era_1973","cat":"chemistry_lab","status":"generated"},"bg_042":{"title":"1973年 HMG-CoA還元酵素阻害アッセイと構造解析","base":"assets/bg/bg_042","file":"assets/bg/bg_042.webp","era_id":"era_1973","cat":"chemistry_lab","status":"generated"},"bg_043":{"title":"1973年 冠動脈造影と脂質異常症の循環器外来","base":"assets/bg/bg_043","file":"assets/bg/bg_043.webp","era_id":"era_1973","cat":"clinical_ward","status":"generated"},"bg_044":{"title":"1973年 横紋筋融解症のCK値モニタリングと採血検査","base":"assets/bg/bg_044","file":"assets/bg/bg_044.webp","era_id":"era_1973","cat":"clinical_ward","status":"generated"},"bg_045":{"title":"1973年 大規模臨床試験4Sとエビデンス評価会議","base":"assets/bg/bg_045","file":"assets/bg/bg_045.webp","era_id":"era_1973","cat":"regulatory_health","status":"generated"},"bg_046":{"title":"1973年 特定健診と動脈硬化予防の地域保健指導","base":"assets/bg/bg_046","file":"assets/bg/bg_046.webp","era_id":"era_1973","cat":"regulatory_health","status":"generated"},"bg_047":{"title":"1973年 メバスタチンから世界初の臨床スタチン承認","base":"assets/bg/bg_047","file":"assets/bg/bg_047.webp","era_id":"era_1973","cat":"outcome_success","status":"generated"},"bg_048":{"title":"1973年 心筋梗塞発症率低下を報じる国際医学紙面","base":"assets/bg/bg_048","file":"assets/bg/bg_048.webp","era_id":"era_1973","cat":"outcome_success","status":"generated"},"bg_049":{"title":"1973年 CYP3A4阻害薬・グレープフルーツ併用による相互作用事故","base":"assets/bg/bg_049","file":"assets/bg/bg_049.webp","era_id":"era_1973","cat":"outcome_crisis","status":"generated"},"bg_050":{"title":"1973年 開発中止危機と製薬研究棟の深夜残業","base":"assets/bg/bg_050","file":"assets/bg/bg_050.webp","era_id":"era_1973","cat":"outcome_crisis","status":"generated"},"bg_051":{"title":"1998年 BCR-ABLチロシンキナーゼ結晶構造と分子設計","base":"assets/bg/bg_051","file":"assets/bg/bg_051.webp","era_id":"era_1998","cat":"chemistry_lab","status":"generated"},"bg_052":{"title":"1998年 ハイブリドーマ培養とモノクローナル抗体精製","base":"assets/bg/bg_052","file":"assets/bg/bg_052.webp","era_id":"era_1998","cat":"chemistry_lab","status":"generated"},"bg_053":{"title":"1998年 慢性骨髄性白血病の血液内科外来と骨髄検査","base":"assets/bg/bg_053","file":"assets/bg/bg_053.webp","era_id":"era_1998","cat":"clinical_ward","status":"generated"},"bg_054":{"title":"1998年 免疫チェックポイント阻害薬とirAE管理カンファレンス","base":"assets/bg/bg_054","file":"assets/bg/bg_054.webp","era_id":"era_1998","cat":"clinical_ward","status":"generated"},"bg_055":{"title":"1998年 コンパニオン診断薬と個別化医療の審査室","base":"assets/bg/bg_055","file":"assets/bg/bg_055.webp","era_id":"era_1998","cat":"regulatory_health","status":"generated"},"bg_056":{"title":"1998年 高額バイオ医薬品の医療経済と薬価審議会","base":"assets/bg/bg_056","file":"assets/bg/bg_056.webp","era_id":"era_1998","cat":"regulatory_health","status":"generated"},"bg_057":{"title":"1998年 劇的寛解を告げる国際がん学会のスタンディングオベーション","base":"assets/bg/bg_057","file":"assets/bg/bg_057.webp","era_id":"era_1998","cat":"outcome_success","status":"generated"},"bg_058":{"title":"1998年 分子標的薬と抗体医薬の次世代バイオ工場","base":"assets/bg/bg_058","file":"assets/bg/bg_058.webp","era_id":"era_1998","cat":"outcome_success","status":"generated"},"bg_059":{"title":"1998年 T315I耐性変異出現と治療抵抗性カンファレンス","base":"assets/bg/bg_059","file":"assets/bg/bg_059.webp","era_id":"era_1998","cat":"outcome_crisis","status":"generated"},"bg_060":{"title":"1998年 サイトカイン放出症候群・間質性肺炎の緊急ICU対応","base":"assets/bg/bg_060","file":"assets/bg/bg_060.webp","era_id":"era_1998","cat":"outcome_crisis","status":"generated"},"bg_061":{"title":"1897年 サリチル酸のアセチル化と再結晶フラスコ","base":"assets/bg/bg_061","file":"assets/bg/bg_061.webp","era_id":"era_1897","cat":"chemistry_lab","status":"generated"},"bg_062":{"title":"1897年 融点測定・滴定とpH分配仮説の物理化学実験","base":"assets/bg/bg_062","file":"assets/bg/bg_062.webp","era_id":"era_1897","cat":"chemistry_lab","status":"generated"},"bg_063":{"title":"1897年 関節リウマチ患者の鎮痛評価と胃粘膜保護","base":"assets/bg/bg_063","file":"assets/bg/bg_063.webp","era_id":"era_1897","cat":"clinical_ward","status":"generated"},"bg_064":{"title":"1897年 腸溶錠の溶出試験と低用量抗血小板療法","base":"assets/bg/bg_064","file":"assets/bg/bg_064.webp","era_id":"era_1897","cat":"clinical_ward","status":"generated"},"bg_065":{"title":"1897年 欧州薬局方編纂と品質規格の検証会議","base":"assets/bg/bg_065","file":"assets/bg/bg_065.webp","era_id":"era_1897","cat":"regulatory_health","status":"generated"},"bg_066":{"title":"1897年 小児ライ症候群警告とOTC適正販売カウンター","base":"assets/bg/bg_066","file":"assets/bg/bg_066.webp","era_id":"era_1897","cat":"regulatory_health","status":"generated"},"bg_067":{"title":"1897年 世界標準の純粋結晶合成と打錠ライン稼働","base":"assets/bg/bg_067","file":"assets/bg/bg_067.webp","era_id":"era_1897","cat":"outcome_success","status":"generated"},"bg_068":{"title":"1897年 COX不可逆的アセチル化解明と現代DDSへの継承","base":"assets/bg/bg_068","file":"assets/bg/bg_068.webp","era_id":"era_1897","cat":"outcome_success","status":"generated"},"bg_069":{"title":"1897年 加水分解による酢酸臭と製剤劣化ロット廃棄","base":"assets/bg/bg_069","file":"assets/bg/bg_069.webp","era_id":"era_1897","cat":"outcome_crisis","status":"generated"},"bg_070":{"title":"1897年 アスピリン喘息・消化管出血の緊急搬送現場","base":"assets/bg/bg_070","file":"assets/bg/bg_070.webp","era_id":"era_1897","cat":"outcome_crisis","status":"generated"},"bg_071":{"title":"2015年 一包化分包機と粉砕・簡易懸濁法の検証台","base":"assets/bg/bg_071","file":"assets/bg/bg_071.webp","era_id":"era_2015","cat":"chemistry_lab","status":"generated"},"bg_072":{"title":"2015年 在宅中心静脈栄養TPNのクリーンベンチ無菌調製","base":"assets/bg/bg_072","file":"assets/bg/bg_072.webp","era_id":"era_2015","cat":"chemistry_lab","status":"generated"},"bg_073":{"title":"2015年 高齢者宅への在宅訪問と残薬整理・服薬カレンダー","base":"assets/bg/bg_073","file":"assets/bg/bg_073.webp","era_id":"era_2015","cat":"clinical_ward","status":"generated"},"bg_074":{"title":"2015年 多職種連携カンファレンスと処方見直し検討会","base":"assets/bg/bg_074","file":"assets/bg/bg_074.webp","era_id":"era_2015","cat":"clinical_ward","status":"generated"},"bg_075":{"title":"2015年 疑義照会ホットラインとトレーシングレポート運用","base":"assets/bg/bg_075","file":"assets/bg/bg_075.webp","era_id":"era_2015","cat":"regulatory_health","status":"generated"},"bg_076":{"title":"2015年 医療用麻薬金庫管理と地域連携薬局の窓口","base":"assets/bg/bg_076","file":"assets/bg/bg_076.webp","era_id":"era_2015","cat":"regulatory_health","status":"generated"},"bg_077":{"title":"2015年 減薬成功と転倒・入院予防の地域モデル表彰","base":"assets/bg/bg_077","file":"assets/bg/bg_077.webp","era_id":"era_2015","cat":"outcome_success","status":"generated"},"bg_078":{"title":"2015年 かかりつけ薬剤師と笑顔で話す在宅患者家族","base":"assets/bg/bg_078","file":"assets/bg/bg_078.webp","era_id":"era_2015","cat":"outcome_success","status":"generated"},"bg_079":{"title":"2015年 ポリファーマシーによる転倒・せん妄の救急搬送","base":"assets/bg/bg_079","file":"assets/bg/bg_079.webp","era_id":"era_2015","cat":"outcome_crisis","status":"generated"},"bg_080":{"title":"2015年 腎機能低下患者への過量投与・調剤過誤警報","base":"assets/bg/bg_080","file":"assets/bg/bg_080.webp","era_id":"era_2015","cat":"outcome_crisis","status":"generated"},"bg_081":{"title":"2020年 脂質ナノ粒子LNPマイクロ流体封入装置","base":"assets/bg/bg_081","file":"assets/bg/bg_081.webp","era_id":"era_2020","cat":"chemistry_lab","status":"generated"},"bg_082":{"title":"2020年 超低温フリーザーとリアルタイムRT-PCR検査室","base":"assets/bg/bg_082","file":"assets/bg/bg_082.webp","era_id":"era_2020","cat":"chemistry_lab","status":"generated"},"bg_083":{"title":"2020年 発熱外来・ICU重症病棟と防護具PPE着用チーム","base":"assets/bg/bg_083","file":"assets/bg/bg_083.webp","era_id":"era_2020","cat":"clinical_ward","status":"generated"},"bg_084":{"title":"2020年 大規模ワクチン接種会場の希釈・充填ブース","base":"assets/bg/bg_084","file":"assets/bg/bg_084.webp","era_id":"era_2020","cat":"clinical_ward","status":"generated"},"bg_085":{"title":"2020年 感染症法分類と空港検疫・疫学サーベイランス","base":"assets/bg/bg_085","file":"assets/bg/bg_085.webp","era_id":"era_2020","cat":"regulatory_health","status":"generated"},"bg_086":{"title":"2020年 消毒薬適正使用と上下水道ウイルス監視調査","base":"assets/bg/bg_086","file":"assets/bg/bg_086.webp","era_id":"era_2020","cat":"regulatory_health","status":"generated"},"bg_087":{"title":"2020年 緊急使用許可と世界規模のコールドチェーン空輸","base":"assets/bg/bg_087","file":"assets/bg/bg_087.webp","era_id":"era_2020","cat":"outcome_success","status":"generated"},"bg_088":{"title":"2020年 重症化率激減と日常を取り戻す街の風景","base":"assets/bg/bg_088","file":"assets/bg/bg_088.webp","era_id":"era_2020","cat":"outcome_success","status":"generated"},"bg_089":{"title":"2020年 温度逸脱によるワクチン廃棄と医療逼迫速報","base":"assets/bg/bg_089","file":"assets/bg/bg_089.webp","era_id":"era_2020","cat":"outcome_crisis","status":"generated"},"bg_090":{"title":"2020年 変異株急拡大と消毒薬・抗菌薬の供給網途絶","base":"assets/bg/bg_090","file":"assets/bg/bg_090.webp","era_id":"era_2020","cat":"outcome_crisis","status":"generated"},"bg_091":{"title":"2026年 NMR・HPLC・質量分析の総合機器分析室","base":"assets/bg/bg_091","file":"assets/bg/bg_091.webp","era_id":"era_2026","cat":"chemistry_lab","status":"generated"},"bg_092":{"title":"2026年 AI創薬ドッキングと次世代DDS製剤設計室","base":"assets/bg/bg_092","file":"assets/bg/bg_092.webp","era_id":"era_2026","cat":"chemistry_lab","status":"generated"},"bg_093":{"title":"2026年 高度救命救急センターの臨床薬剤師チーム","base":"assets/bg/bg_093","file":"assets/bg/bg_093.webp","era_id":"era_2026","cat":"clinical_ward","status":"generated"},"bg_094":{"title":"2026年 がんゲノム医療・外来化学療法センター","base":"assets/bg/bg_094","file":"assets/bg/bg_094.webp","era_id":"era_2026","cat":"clinical_ward","status":"generated"},"bg_095":{"title":"2026年 電子処方箋・オンライン服薬指導の全国ネットワーク","base":"assets/bg/bg_095","file":"assets/bg/bg_095.webp","era_id":"era_2026","cat":"regulatory_health","status":"generated"},"bg_096":{"title":"2026年 災害派遣薬剤師とモバイルファーマシー出動拠点","base":"assets/bg/bg_096","file":"assets/bg/bg_096.webp","era_id":"era_2026","cat":"regulatory_health","status":"generated"},"bg_097":{"title":"2026年 全9科目複合危機の完全収束と国際合同会見","base":"assets/bg/bg_097","file":"assets/bg/bg_097.webp","era_id":"era_2026","cat":"outcome_success","status":"generated"},"bg_098":{"title":"2026年 第112回 薬剤師国家試験 突破と次世代の夜明け","base":"assets/bg/bg_098","file":"assets/bg/bg_098.webp","era_id":"era_2026","cat":"outcome_success","status":"generated"},"bg_099":{"title":"2026年 複合相互作用・供給逼迫・法規違反の同時多発警報","base":"assets/bg/bg_099","file":"assets/bg/bg_099.webp","era_id":"era_2026","cat":"outcome_crisis","status":"generated"},"bg_100":{"title":"2026年 国家試験直前の総点検・緊急再建会議","base":"assets/bg/bg_100","file":"assets/bg/bg_100.webp","era_id":"era_2026","cat":"outcome_crisis","status":"generated"}}};
+const STORAGE_KEY = "pharma_alterni_v2_save";
+const LEGACY_STORAGE_KEY = "pharma_alterni_v1_save";
+const IMG_EXTS = [".webp"];
+
+const state = {
+  era: null,
+  turnIndex: 0,
+  gauges: { eff: 60, safe: 60, trust: 60, health: 60 },
+  lastDelta: null,
+  issues: [],
+  finished: false,
+  lifelines: { phone: false, fifty: false, audience: false, trump: false },
+  eliminatedChipIdx: -1,
+  audienceShown: false,
+  soundOn: false,
+  bgmOn: false,
+  trumpMode: "full",
+  audioCtx: null,
+  bgmTimer: null,
+  activeAdvisorId: null,
+  advisorHintStep: 0,
+  archiveScope: "era",
+  trumpSkipped: false,
+  trumpTimers: [],
+  trumpRaf: null,
+  progress: {
+    eras: {},
+    subjects: {},
+    history: [],
+    totalSuccess: 0,
+    settings: { soundOn: false, bgmOn: false, trumpMode: "full" }
+  }
+};
+
+function initEmptySubjects() {
+  const obj = {};
+  GAME_DATA.subjects9.forEach(s => { obj[s] = { score: 0, count: 0 }; });
+  return obj;
+}
+
+function loadProgress() {
+  state.progress.subjects = initEmptySubjects();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        state.progress.eras = parsed.eras || {};
+        state.progress.subjects = Object.assign(initEmptySubjects(), parsed.subjects || {});
+        state.progress.history = Array.isArray(parsed.history) ? parsed.history : [];
+        state.progress.totalSuccess = Number(parsed.totalSuccess) || 0;
+        if (parsed.settings) {
+          state.soundOn = Boolean(parsed.settings.soundOn);
+          state.bgmOn = Boolean(parsed.settings.bgmOn);
+          state.trumpMode = parsed.settings.trumpMode || "full";
+        }
+        return;
+      }
+    }
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy) {
+      const lp = JSON.parse(legacy);
+      if (lp && typeof lp === "object") {
+        state.progress.eras = lp;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveProgress() {
+  state.progress.settings = {
+    soundOn: state.soundOn,
+    bgmOn: state.bgmOn,
+    trumpMode: state.trumpMode
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 2800);
+}
+
+/* Web Audio Synth */
+function ensureAudio() {
+  if (!state.soundOn) return null;
+  if (!state.audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) state.audioCtx = new AC();
+  }
+  if (state.audioCtx && state.audioCtx.state === "suspended") {
+    state.audioCtx.resume().catch(() => {});
+  }
+  return state.audioCtx;
+}
+
+function playTone(freq, dur, type, vol, delaySec) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const start = ctx.currentTime + (delaySec || 0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || "sine";
+  osc.frequency.setValueAtTime(freq, start);
+  gain.gain.setValueAtTime(vol || 0.05, start);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + dur + 0.02);
+}
+
+function playPressSound(isExtra) {
+  playTone(170, 0.07, "triangle", 0.07, 0);
+  playTone(230, 0.08, "triangle", 0.06, 0.08);
+  playTone(195, 0.09, "sawtooth", 0.04, 0.17);
+  if (isExtra) {
+    playTone(523.25, 0.14, "triangle", 0.06, 0.28);
+    playTone(659.25, 0.22, "triangle", 0.06, 0.42);
+  }
+}
+
+function playPhoneRing() {
+  playTone(620, 0.11, "sine", 0.05, 0);
+  playTone(780, 0.11, "sine", 0.05, 0.13);
+  playTone(620, 0.11, "sine", 0.05, 0.3);
+  playTone(780, 0.11, "sine", 0.05, 0.43);
+}
+
+function playTrumpSound() {
+  playTone(196, 0.22, "sawtooth", 0.05, 0);
+  playTone(293.66, 0.2, "triangle", 0.06, 0.25);
+  playTone(440, 0.22, "triangle", 0.07, 0.5);
+  playTone(587.33, 0.35, "sine", 0.08, 0.78);
+}
+
+function stopBgm() {
+  if (state.bgmTimer) {
+    clearInterval(state.bgmTimer);
+    state.bgmTimer = null;
+  }
+}
+
+function startBgmIfEnabled() {
+  stopBgm();
+  if (!state.soundOn || !state.bgmOn) return;
+  const notes = [220, 261.63, 293.66, 261.63, 196, 246.94, 261.63, 220];
+  let idx = 0;
+  state.bgmTimer = setInterval(() => {
+    if (!state.soundOn || !state.bgmOn) { stopBgm(); return; }
+    playTone(notes[idx % notes.length], 0.55, "sine", 0.018, 0);
+    idx++;
+  }, 900);
+}
+
+/* Multi-Extension Image Loader (.webp -> .jpg -> .png -> fallback) */
+function loadImageMultiExt(basePath, altText, onSuccess, onAllFail) {
+  let extIdx = 0;
+  function tryNext() {
+    if (extIdx >= IMG_EXTS.length) {
+      if (onAllFail) onAllFail();
+      return;
+    }
+    const img = document.createElement("img");
+    img.alt = altText;
+    img.style.position = "relative";
+    img.style.zIndex = "2";
+    img.onload = () => { if (onSuccess) onSuccess(img); };
+    img.onerror = () => {
+      extIdx++;
+      tryNext();
+    };
+    img.src = basePath + IMG_EXTS[extIdx];
+  }
+  tryNext();
+}
+
+function renderPhoto(container, bgId, badgeText) {
+  const meta = GAME_DATA.bg[bgId] || { title: "薬学時報 記録写真", base: "assets/bg/bg_001" };
+  container.innerHTML = "";
+  const fb = document.createElement("div");
+  fb.className = "photo-fallback";
+  fb.innerHTML = `<span class="photo-fallback-tag">${badgeText || bgId.toUpperCase()}</span><div class="photo-fallback-title">${meta.title}</div>`;
+  container.appendChild(fb);
+
+  const base = meta.base || `assets/bg/${bgId}`;
+  loadImageMultiExt(base, meta.title, img => {
+    fb.style.display = "none";
+    container.appendChild(img);
+  }, null);
+}
+
+function renderPortrait(container, charObj, expr) {
+  const e = expr || "normal";
+  container.innerHTML = "";
+  const fb = document.createElement("div");
+  fb.className = "portrait-fallback";
+  fb.innerHTML = `<div class="portrait-initial">${charObj.name.slice(0, 1)}</div><div class="portrait-sub">${charObj.name}</div>`;
+  container.appendChild(fb);
+
+  const base = `assets/chars/${charObj.id}_${e}`;
+  loadImageMultiExt(base, charObj.name, img => {
+    fb.style.display = "none";
+    container.appendChild(img);
+  }, () => {
+    if (e !== "normal") {
+      loadImageMultiExt(`assets/chars/${charObj.id}_normal`, charObj.name, img => {
+        fb.style.display = "none";
+        container.appendChild(img);
+      }, null);
+    }
+  });
+}
+
+function getCharById(id) {
+  return GAME_DATA.characters.find(c => c.id === id) || GAME_DATA.characters[0];
+}
+
+/* 9-Subject SVG Radar Chart */
+function getSubjectScore(subj) {
+  const rec = state.progress.subjects[subj];
+  if (!rec || rec.count === 0) return 15;
+  return Math.max(15, Math.min(100, Math.round(rec.score / rec.count)));
+}
+
+function renderRadarChart() {
+  const wrap = document.getElementById("radarContainer");
+  const subjs = GAME_DATA.subjects9;
+  const n = subjs.length;
+  const cx = 135, cy = 115, rMax = 78;
+
+  let gridPolys = "";
+  [25, 50, 75, 100].forEach(lvl => {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+      const r = (rMax * lvl) / 100;
+      pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
+    }
+    gridPolys += `<polygon points="${pts.join(" ")}" fill="none" stroke="#2d3442" stroke-width="1"/>`;
+  });
+
+  let axes = "";
+  let labels = "";
+  const dataPts = [];
+  for (let i = 0; i < n; i++) {
+    const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+    const xEnd = cx + rMax * Math.cos(ang);
+    const yEnd = cy + rMax * Math.sin(ang);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${xEnd.toFixed(1)}" y2="${yEnd.toFixed(1)}" stroke="#2d3442" stroke-width="1"/>`;
+
+    const sc = getSubjectScore(subjs[i]);
+    const dr = (rMax * sc) / 100;
+    dataPts.push(`${(cx + dr * Math.cos(ang)).toFixed(1)},${(cy + dr * Math.sin(ang)).toFixed(1)}`);
+
+    const lx = cx + (rMax + 20) * Math.cos(ang);
+    const ly = cy + (rMax + 18) * Math.sin(ang) + 4;
+    labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#d8d1c4" font-size="10.5" text-anchor="middle">${subjs[i]}</text>`;
+  }
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 270 230" width="266" height="226" aria-label="全9科目習得度レーダーチャート">
+      ${gridPolys}
+      ${axes}
+      <polygon points="${dataPts.join(" ")}" fill="rgba(207, 169, 89, 0.28)" stroke="#e9c97b" stroke-width="2"/>
+      ${labels}
+    </svg>
+  `;
+}
+
+function updateDashboardKpis() {
+  const erasRec = state.progress.eras || {};
+  const clearedList = Object.values(erasRec).filter(r => r && r.bestRank);
+  const cleared = clearedList.length;
+  document.getElementById("kpiCleared").textContent = `${cleared} / ${GAME_DATA.eras.length}`;
+  document.getElementById("progressSummary").textContent = `攻略済み ${cleared} / ${GAME_DATA.eras.length} 時代`;
+
+  if (cleared === 0) {
+    document.getElementById("kpiOverallRank").textContent = "総合評価 未判定";
+    document.getElementById("kpiAvgScore").textContent = "平均指標 0 点";
+  } else {
+    const avgAll = Math.round(clearedList.reduce((a, b) => a + (b.bestAvg || 0), 0) / cleared);
+    const ovRank = avgAll >= 82 ? "S" : avgAll >= 68 ? "A" : avgAll >= 52 ? "B" : "C";
+    document.getElementById("kpiOverallRank").textContent = `総合評価 ${ovRank}`;
+    document.getElementById("kpiAvgScore").textContent = `平均指標 ${avgAll} 点`;
+  }
+  document.getElementById("kpiIssues").textContent = `${state.progress.history.length} 号`;
+  document.getElementById("kpiSuccess").textContent = `${state.progress.totalSuccess} 回`;
+  renderRadarChart();
+}
+
+function renderEraGrid() {
+  const grid = document.getElementById("eraGrid");
+  grid.innerHTML = "";
+  GAME_DATA.eras.forEach(era => {
+    const rec = state.progress.eras[era.id];
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "era-card";
+
+    const thumb = document.createElement("div");
+    thumb.className = "era-thumb";
+    renderPhoto(thumb, era.main_bg, `${era.year} ${era.location}`);
+
+    const body = document.createElement("div");
+    body.className = "era-card-body";
+    const advNames = era.advisors.map(id => getCharById(id).name).join("・");
+    body.innerHTML = `
+      <div class="era-year-row">
+        <span class="era-year">${era.year} ${era.location}</span>
+        ${rec && rec.bestRank ? `<span class="era-rank-badge">最高評価 ${rec.bestRank}</span>` : ""}
+      </div>
+      <div class="era-name">${era.title}</div>
+      <div class="era-sub">${era.subtitle}</div>
+      <div class="tag-row">${era.subjects.map(s => `<span class="subj-tag">${s}</span>`).join("")}</div>
+      <div class="era-advisors">主担当参謀 ${advNames}</div>
+    `;
+    card.appendChild(thumb);
+    card.appendChild(body);
+    card.addEventListener("click", () => startEra(era.id));
+    grid.appendChild(card);
+  });
+  updateDashboardKpis();
+}
+
+function showTitleView() {
+  document.getElementById("viewTitle").classList.remove("hidden");
+  document.getElementById("viewPlay").classList.add("hidden");
+  document.getElementById("btnHome").classList.add("hidden");
+  document.getElementById("btnHotlineTop").classList.add("hidden");
+  document.getElementById("btnArchiveTop").classList.add("hidden");
+  document.getElementById("btnPrintTop").classList.add("hidden");
+  renderEraGrid();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startEra(eraId) {
+  const era = GAME_DATA.eras.find(e => e.id === eraId);
+  if (!era) return;
+  state.era = era;
+  state.turnIndex = 0;
+  state.gauges = { eff: 60, safe: 60, trust: 60, health: 60 };
+  state.lastDelta = null;
+  state.finished = false;
+  state.lifelines = { phone: false, fifty: false, audience: false, trump: false };
+  state.eliminatedChipIdx = -1;
+  state.audienceShown = false;
+  state.issues = [{
+    eraId: era.id,
+    eraTitle: era.title,
+    issueNo: 1,
+    edition: "第1号 創刊緊急号",
+    dateText: era.date_base,
+    verdict: null,
+    headline: era.opening_headline,
+    lead: era.opening_lead,
+    bgId: era.main_bg,
+    articles: era.opening_articles,
+    examNote: era.opening_exam_note,
+    redPen: era.opening_red,
+    bluePen: era.opening_blue,
+    subjects: era.subjects,
+    deltaReasons: null,
+    hitKeywords: [],
+    command: ""
+  }];
+
+  document.getElementById("viewTitle").classList.add("hidden");
+  document.getElementById("viewPlay").classList.remove("hidden");
+  document.getElementById("btnHome").classList.remove("hidden");
+  document.getElementById("btnHotlineTop").classList.remove("hidden");
+  document.getElementById("btnArchiveTop").classList.remove("hidden");
+  document.getElementById("btnPrintTop").classList.remove("hidden");
+  document.getElementById("commandArea").classList.remove("hidden");
+  document.getElementById("finaleArea").classList.add("hidden");
+  document.getElementById("cmdInput").value = "";
+
+  playPressSound(false);
+  renderPlayScreen();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+
+function updateHud() {
+  const era = state.era;
+  const curIssue = state.issues[state.issues.length - 1];
+  document.getElementById("hudIssue").textContent = `第${curIssue.issueNo}号`;
+  document.getElementById("hudEraLabel").textContent = `${era.year} ${era.location}`;
+  const map = [
+    ["eff", "valEff", "barEff", "deltaEff"],
+    ["safe", "valSafe", "barSafe", "deltaSafe"],
+    ["trust", "valTrust", "barTrust", "deltaTrust"],
+    ["health", "valHealth", "barHealth", "deltaHealth"]
+  ];
+  map.forEach(([k, vId, bId, dId]) => {
+    const val = state.gauges[k];
+    document.getElementById(vId).textContent = String(val);
+    document.getElementById(bId).style.width = `${val}%`;
+    const dEl = document.getElementById(dId);
+    if (state.lastDelta && typeof state.lastDelta[k] === "number") {
+      const dv = state.lastDelta[k];
+      dEl.textContent = dv >= 0 ? `+${dv}` : `${dv}`;
+      dEl.className = "gauge-delta " + (dv >= 0 ? "delta-up" : "delta-down");
+    } else {
+      dEl.textContent = "";
+      dEl.className = "gauge-delta";
+    }
+  });
+}
+
+function updateLifelineButtons() {
+  const cfg = [
+    ["btnLifePhone", "phone"],
+    ["btnLifeFifty", "fifty"],
+    ["btnLifeAudience", "audience"],
+    ["btnLifeTrump", "trump"]
+  ];
+  cfg.forEach(([id, key]) => {
+    const btn = document.getElementById(id);
+    const used = Boolean(state.lifelines[key]);
+    btn.disabled = used || state.finished;
+    btn.classList.toggle("lifeline-used", used);
+  });
+}
+
+function renderPlayScreen() {
+  updateHud();
+  const era = state.era;
+  const issue = state.issues[state.issues.length - 1];
+
+  document.getElementById("paperRunningLeft").textContent = `${era.year} ${era.location} 特別編集局`;
+  document.getElementById("paperRunningRight").textContent = `第112回 国試連動 ${era.subjects.join("・")}`;
+  document.getElementById("paperMeta").textContent = `${issue.edition}　${issue.dateText}`;
+
+  const stamp = document.getElementById("paperStamp");
+  const vWrap = document.getElementById("verdictWrap");
+  if (issue.verdict) {
+    const clsMap = {
+      success: ["verdict-success", "裁定 完全成功", "stamp-success", "号外 歴史改変"],
+      partial: ["verdict-partial", "裁定 部分的成功", "", "速報 前進"],
+      ripple: ["verdict-ripple", "裁定 副作用と波紋", "stamp-ripple", "要注意 波紋"],
+      fail: ["verdict-fail", "裁定 危機悪化", "stamp-fail", "緊急警報"]
+    };
+    const [cls, label, sCls, sTxt] = clsMap[issue.verdict];
+    vWrap.innerHTML = `<div class="verdict-banner ${cls}">${label}</div>`;
+    stamp.className = "paper-stamp " + sCls;
+    stamp.textContent = sTxt;
+  } else {
+    vWrap.innerHTML = `<div class="verdict-banner verdict-partial">歴史開局 緊急速報</div>`;
+    stamp.className = "paper-stamp";
+    stamp.textContent = "創刊緊急号";
+  }
+
+  document.getElementById("paperHeadline").textContent = issue.headline;
+  renderPhoto(document.getElementById("leadPhotoBox"), issue.bgId, `${issue.bgId.toUpperCase()} 紙面写真`);
+  const bgMeta = GAME_DATA.bg[issue.bgId];
+  document.getElementById("photoCaption").innerHTML = `<span>写真 ${bgMeta ? bgMeta.title : issue.bgId}</span><span>素材枠 ${issue.bgId}</span>`;
+  document.getElementById("paperLead").textContent = issue.lead;
+  document.getElementById("artPharma").textContent = issue.articles.pharma;
+  document.getElementById("artClinical").textContent = issue.articles.clinical;
+  document.getElementById("artLaw").textContent = issue.articles.law;
+
+  // Delta Breakdown
+  const dPanel = document.getElementById("deltaPanel");
+  if (issue.deltaReasons) {
+    dPanel.classList.remove("hidden");
+    const dGrid = document.getElementById("deltaGrid");
+    dGrid.innerHTML = issue.deltaReasons.map(item => `
+      <div class="delta-item">
+        <div class="delta-item-head">
+          <span>${item.label}</span>
+          <span class="${item.delta >= 0 ? "delta-up" : "delta-down"}">${item.delta >= 0 ? "+" + item.delta : item.delta}</span>
+        </div>
+        <div class="delta-item-reason">${item.reason}</div>
+      </div>
+    `).join("");
+    const kwRow = document.getElementById("hitKwRow");
+    if (issue.hitKeywords && issue.hitKeywords.length > 0) {
+      kwRow.innerHTML = issue.hitKeywords.map(kw => `<span class="hit-kw-pill">検出 ${kw}</span>`).join("");
+    } else {
+      kwRow.innerHTML = `<span class="subj-tag">主要薬学キーワード未検出</span>`;
+    }
+  } else {
+    dPanel.classList.add("hidden");
+  }
+
+  // Exam 112 Red/Blue Pen
+  document.getElementById("examSubjectTags").innerHTML = (issue.subjects || era.subjects).map(s => `<span class="subj-tag">${s}</span>`).join("");
+  document.getElementById("examMemoText").textContent = issue.examNote;
+  document.getElementById("examRedPen").textContent = issue.redPen || issue.examNote;
+  document.getElementById("examBluePen").textContent = issue.bluePen || "基礎原理と臨床実務を繋いで整理する。";
+
+  if (state.finished) {
+    document.getElementById("commandArea").classList.add("hidden");
+    document.getElementById("finaleArea").classList.remove("hidden");
+    updateLifelineButtons();
+    return;
+  }
+
+  const turn = era.turns[state.turnIndex];
+  document.getElementById("crisisStep").textContent = `局面 ${state.turnIndex + 1} / ${era.turns.length}（関連 ${turn.subjects.join("・")}）`;
+  document.getElementById("crisisTitle").textContent = turn.crisis;
+  document.getElementById("crisisHint").textContent = turn.prompt_hint;
+
+  const chipsWrap = document.getElementById("chipsWrap");
+  chipsWrap.innerHTML = "";
+  turn.chips.forEach((chipText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip-btn" + (state.eliminatedChipIdx === idx ? " chip-eliminated" : "");
+    btn.textContent = `案${idx + 1} ${chipText}`;
+    btn.disabled = state.eliminatedChipIdx === idx;
+    btn.addEventListener("click", () => {
+      document.getElementById("cmdInput").value = chipText;
+      showToast("起案文を入力欄へ反映しました。自由に編集して発令できます。");
+    });
+    chipsWrap.appendChild(btn);
+  });
+
+  // Audience box
+  const audBox = document.getElementById("audienceBox");
+  if (state.audienceShown && Array.isArray(turn.audience)) {
+    audBox.classList.remove("hidden");
+    document.getElementById("audienceBars").innerHTML = turn.audience.map((pct, i) => `
+      <div class="aud-row">
+        <span>案${i + 1}</span>
+        <div class="aud-track"><div class="aud-fill" style="width:${pct}%;"></div></div>
+        <span style="text-align:right; font-weight:700;">${pct}%</span>
+      </div>
+    `).join("");
+  } else {
+    audBox.classList.add("hidden");
+  }
+
+  const mini = document.getElementById("advisorMiniList");
+  mini.innerHTML = "";
+  era.advisors.forEach(advId => {
+    const ch = getCharById(advId);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "advisor-mini-btn";
+    btn.textContent = `${ch.name}へ相談`;
+    btn.addEventListener("click", () => openHotline(advId));
+    mini.appendChild(btn);
+  });
+
+  updateLifelineButtons();
+}
+
+/* Synonym-aware Command Normalization */
+function normalizeTextForEval(raw) {
+  let s = raw.trim().toLowerCase();
+  s = s.replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+  s = s.replace(/－|ー|―/g, "-");
+  Object.keys(GAME_DATA.synonyms).forEach(canonical => {
+    const alts = GAME_DATA.synonyms[canonical];
+    if (alts.some(a => s.includes(a.toLowerCase()))) {
+      s += " " + canonical.toLowerCase();
+    }
+  });
+  return s;
+}
+
+function recordSubjectScores(subjects, verdict) {
+  const pts = verdict === "success" ? 95 : verdict === "partial" ? 74 : verdict === "ripple" ? 48 : 25;
+  (subjects || []).forEach(subj => {
+    if (!state.progress.subjects[subj]) {
+      state.progress.subjects[subj] = { score: 0, count: 0 };
+    }
+    state.progress.subjects[subj].score += pts;
+    state.progress.subjects[subj].count += 1;
+  });
+}
+
+function evaluateCommand(rawText) {
+  const text = rawText.trim();
+  const norm = normalizeTextForEval(text);
+  const era = state.era;
+  const turn = era.turns[state.turnIndex];
+
+  const strongHits = turn.strong_kw.filter(kw => norm.includes(kw.toLowerCase()));
+  const safetyHits = turn.safety_kw.filter(kw => norm.includes(kw.toLowerCase()));
+  const badHits = turn.bad_kw.filter(kw => norm.includes(kw.toLowerCase()));
+  const bonusKw = ["機序", "添付文書", "ガイドライン", "モニタリング", "検査", "患者", "安全", "適正", "確認", "連携"];
+  const bonusCount = bonusKw.filter(k => norm.includes(k)).length;
+
+  let verdict = "partial";
+  let delta = { eff: 5, safe: 4, trust: 4, health: 4 };
+  let deltaReasons = [];
+
+  if (badHits.length > 0 && strongHits.length < 2) {
+    verdict = "fail";
+    delta = { eff: -14, safe: -18, trust: -15, health: -12 };
+    deltaReasons = [
+      { label: "臨床有効性", delta: delta.eff, reason: `危険語（${badHits[0]}）を含む判断により治療効果が損なわれた` },
+      { label: "安全性と品質", delta: delta.safe, reason: "禁忌抵触または製剤劣化・安全手順逸脱の重大リスクが発生" },
+      { label: "法規と社会信頼", delta: delta.trust, reason: "原則逸脱により規制当局と医療現場からの信頼が急落" },
+      { label: "公衆衛生と供給網", delta: delta.health, reason: "緊急回収・対応遅延により地域医療体制へ負荷が波及" }
+    ];
+  } else if (strongHits.length >= 2 && (safetyHits.length >= 1 || bonusCount >= 1) && badHits.length === 0) {
+    verdict = "success";
+    delta = { eff: 12, safe: 11, trust: 10, health: 10 };
+    state.progress.totalSuccess += 1;
+    deltaReasons = [
+      { label: "臨床有効性", delta: delta.eff, reason: `${strongHits.slice(0, 2).join("・")}の薬学的根拠が的確に機能` },
+      { label: "安全性と品質", delta: delta.safe, reason: "有害事象予防と品質・モニタリング配慮を両立" },
+      { label: "法規と社会信頼", delta: delta.trust, reason: "科学的妥当性と適正手順が公式指針として高評価" },
+      { label: "公衆衛生と供給網", delta: delta.health, reason: "現場の混乱を防ぎ安定した医療提供体制を前進" }
+    ];
+  } else if (strongHits.length >= 1 && badHits.length === 0) {
+    verdict = "partial";
+    delta = { eff: 6, safe: 5, trust: 5, health: 4 };
+    deltaReasons = [
+      { label: "臨床有効性", delta: delta.eff, reason: `${strongHits[0]}に着目し一定の改善を達成` },
+      { label: "安全性と品質", delta: delta.safe, reason: "致命的リスクは回避したが周辺条件の詰めが課題" },
+      { label: "法規と社会信頼", delta: delta.trust, reason: "基本方針は支持されつつ追加の明文化が要望された" },
+      { label: "公衆衛生と供給網", delta: delta.health, reason: "局地的には安定したが継続監視が必要" }
+    ];
+  } else {
+    verdict = "ripple";
+    delta = { eff: -4, safe: -8, trust: -6, health: -4 };
+    deltaReasons = [
+      { label: "臨床有効性", delta: delta.eff, reason: "作用機序や動態の核心キーワードが不足し効果不十分" },
+      { label: "安全性と品質", delta: delta.safe, reason: "安全確認や禁忌回避の具体策が曖昧で波紋が拡大" },
+      { label: "法規と社会信頼", delta: delta.trust, reason: "根拠の具体性不足に対し現場から照会が相次いだ" },
+      { label: "公衆衛生と供給網", delta: delta.health, reason: "運用指針のズレにより対応に遅れが生じた" }
+    ];
+  }
+
+  state.lastDelta = delta;
+  state.gauges.eff = clamp(state.gauges.eff + delta.eff);
+  state.gauges.safe = clamp(state.gauges.safe + delta.safe);
+  state.gauges.trust = clamp(state.gauges.trust + delta.trust);
+  state.gauges.health = clamp(state.gauges.health + delta.health);
+
+  recordSubjectScores(turn.subjects, verdict);
+
+  const bgPool = era.bg_map[verdict] || [era.main_bg];
+  const bgId = bgPool[state.turnIndex % bgPool.length];
+  const issueNo = state.issues.length + 1;
+  const hitSummary = strongHits.length > 0 ? strongHits.slice(0, 3).join("・") : "現場判断";
+  const snippet = text.slice(0, 68) + (text.length > 68 ? "……" : "");
+
+  let headline = "", lead = "", articles = { pharma: "", clinical: "", law: "" };
+  if (verdict === "success") {
+    headline = `【号外】${hitSummary}を軸とした的確な指令で「${turn.crisis}」を完全突破`;
+    lead = `司令室が発令した「${snippet}」が現場で即座に機能した。科学的根拠と安全配慮が噛み合い、全4指標が大きく改善している。`;
+    articles.pharma = `${hitSummary}の薬学的原理に沿った判断が高く評価され、作用機序と品質安定性の両面で模範的な成果を記録した。`;
+    articles.clinical = `病棟・薬局の現場では有害事象の未然防止と治療効果の最大化が両立し、医療チームからの信頼が一段と厚くなった。`;
+    articles.law = `規制当局および公衆衛生機関も今回の手順を正式指針へ取り入れる動きを見せており、社会的信頼が大きく前進した。`;
+  } else if (verdict === "partial") {
+    headline = `${hitSummary}の対策で一定の成果 残る課題へ次の一手が焦点`;
+    lead = `発令された「${snippet}」により最悪の事態は回避された。ただし安全性や周辺条件の詰めには追加対応が求められている。`;
+    articles.pharma = `${hitSummary}の方向性は妥当と評される一方、相互作用や安定性・代替経路まで織り込んだ緻密な設計が次局の鍵となる。`;
+    articles.clinical = `現場では一定の改善が見られたものの、高リスク患者への個別モニタリングをさらに強化すべきとの声が上がっている。`;
+    articles.law = `関係機関との連携は維持されているが、再発防止に向けた明文化と周知徹底が引き続き課題として残った。`;
+  } else if (verdict === "ripple") {
+    headline = `【波紋】指令の根拠不足で現場に混乱 副作用と運用ズレが表面化`;
+    lead = `今回の指令「${snippet}」は核心となる薬学的条件を十分に押さえきれず、現場で予期せぬ波紋と安全懸念が広がった。`;
+    articles.pharma = `作用機序や動態・物理化学の決定打が欠けたため、期待された効果に対してリスク管理が追いついていない。`;
+    articles.clinical = `臨床現場からは具体的な検査値や禁忌確認の基準を明示してほしいとの緊急照会が相次いでいる。`;
+    articles.law = `参謀ホットラインや赤ペン青ペン要点を参照し、次号で早急に軌道修正を図る必要がある。`;
+  } else {
+    headline = `【緊急警報】重大な判断ミスで危機拡大 安全性と信頼が大きく揺らぐ`;
+    lead = `「${snippet}」の実行により、禁忌抵触や品質劣化など深刻な事態が顕在化した。直ちに方針を撤回し立て直しを急ぐ必要がある。`;
+    articles.pharma = `基礎的な薬学原理と逆行する選択となり、有効性の喪失または重篤な有害反応リスクが急上昇した。`;
+    articles.clinical = `救急外来と病棟から緊急対応の要請が殺到しており、安全確認手順の抜本的な立て直しが急務である。`;
+    articles.law = `規制当局から厳重注意が発出された。参謀へ直通電話し、次局で確実に原則へ立ち返る一手が必要である。`;
+  }
+
+  const newIssue = {
+    eraId: era.id,
+    eraTitle: era.title,
+    issueNo,
+    edition: verdict === "success" ? `第${issueNo}号 号外` : verdict === "fail" ? `第${issueNo}号 緊急警報` : `第${issueNo}号 夕刊`,
+    dateText: `${era.year} ${era.location}発`,
+    verdict,
+    headline,
+    lead,
+    bgId,
+    articles,
+    examNote: turn.exam_point,
+    redPen: turn.red_pen,
+    bluePen: turn.blue_pen,
+    subjects: turn.subjects,
+    deltaReasons,
+    hitKeywords: strongHits.concat(safetyHits).slice(0, 6),
+    command: text
+  };
+  state.issues.push(newIssue);
+  state.progress.history.push({
+    eraId: era.id,
+    eraTitle: era.title,
+    year: era.year,
+    edition: newIssue.edition,
+    verdict,
+    headline,
+    command: text,
+    examNote: turn.exam_point,
+    redPen: turn.red_pen,
+    bluePen: turn.blue_pen,
+    subjects: turn.subjects
+  });
+  if (state.progress.history.length > 240) {
+    state.progress.history = state.progress.history.slice(-240);
+  }
+  saveProgress();
+
+  state.turnIndex++;
+  state.eliminatedChipIdx = -1;
+  state.audienceShown = false;
+
+  const anyZero = Object.values(state.gauges).some(v => v <= 0);
+  if (state.turnIndex >= era.turns.length || anyZero) {
+    finishEra(anyZero);
+  } else {
+    playPressSound(verdict === "success");
+    document.getElementById("cmdInput").value = "";
+    renderPlayScreen();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function finishEra(collapsed) {
+  state.finished = true;
+  const avg = Math.round((state.gauges.eff + state.gauges.safe + state.gauges.trust + state.gauges.health) / 4);
+  let rank = "C";
+  let title = "苦難の収束 再検証が必要";
+  let summary = "危機の傷跡を残したが、得られた赤ペン青ペン要点を糧に再挑戦すれば歴史は塗り替えられる。";
+
+  if (!collapsed && avg >= 82) {
+    rank = "S";
+    title = "歴史改変 完全勝利の黄金時代";
+    summary = `全指標平均 ${avg} 点。創薬・臨床・法規・衛生のすべてを貫く完璧な指揮により、医学史に輝く金字塔を打ち立てた。`;
+  } else if (!collapsed && avg >= 68) {
+    rank = "A";
+    title = "危機突破 確かな薬学の礎";
+    summary = `全指標平均 ${avg} 点。重要な薬学的原則を外さず、現場と社会の信頼を守り抜いて時代を前進させた。`;
+  } else if (!collapsed && avg >= 52) {
+    rank = "B";
+    title = "辛勝と教訓 さらなる精緻化へ";
+    summary = `全指標平均 ${avg} 点。危機は乗り越えたが、いくつかの局面で波紋が残った。バックナンバーで根拠を復習しよう。`;
+  }
+
+  const order = { S: 4, A: 3, B: 2, C: 1 };
+  const prev = state.progress.eras[state.era.id];
+  if (!prev || order[rank] > (order[prev.bestRank] || 0) || (order[rank] === order[prev.bestRank] && avg > (prev.bestAvg || 0))) {
+    state.progress.eras[state.era.id] = { bestRank: rank, bestAvg: avg };
+  }
+  saveProgress();
+
+  document.getElementById("finaleRank").textContent = rank;
+  document.getElementById("finaleTitle").textContent = title;
+  document.getElementById("finaleSummary").textContent = summary;
+
+  playPressSound(rank === "S" || rank === "A");
+  renderPlayScreen();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Lifelines */
+function useLifelineFifty() {
+  if (!state.era || state.finished || state.lifelines.fifty) return;
+  const turn = state.era.turns[state.turnIndex];
+  state.lifelines.fifty = true;
+  state.eliminatedChipIdx = typeof turn.bad_chip_idx === "number" ? turn.bad_chip_idx : 2;
+  playTone(440, 0.1, "triangle", 0.06, 0);
+  playTone(660, 0.14, "triangle", 0.06, 0.11);
+  renderPlayScreen();
+  showToast("危険な誤答案を1件排除しました。");
+}
+
+function useLifelineAudience() {
+  if (!state.era || state.finished || state.lifelines.audience) return;
+  state.lifelines.audience = true;
+  state.audienceShown = true;
+  playTone(523, 0.09, "sine", 0.05, 0);
+  playTone(659, 0.12, "sine", 0.05, 0.1);
+  renderPlayScreen();
+  showToast("学会・現場の世論動向を照会しました。");
+}
+
+/* 5-Beat Full-Screen Trump Cut-in (Sleeping Kogoro / Conan) */
+function clearTrumpTimers() {
+  state.trumpTimers.forEach(t => clearTimeout(t));
+  state.trumpTimers = [];
+  if (state.trumpRaf) {
+    cancelAnimationFrame(state.trumpRaf);
+    state.trumpRaf = null;
+  }
+}
+
+function drawTrumpEffects(canvas, reduced) {
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width = window.innerWidth;
+  const h = canvas.height = window.innerHeight;
+  ctx.clearRect(0, 0, w, h);
+
+  if (reduced) {
+    ctx.strokeStyle = "rgba(217, 74, 74, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.12, h * 0.25);
+    ctx.lineTo(w * 0.88, h * 0.72);
+    ctx.moveTo(w * 0.85, h * 0.22);
+    ctx.lineTo(w * 0.15, h * 0.78);
+    ctx.stroke();
+    return;
+  }
+
+  let frame = 0;
+  function step() {
+    frame++;
+    ctx.clearRect(0, 0, w, h);
+    // Anesthetic needle light streak
+    const prog = Math.min(1, frame / 28);
+    ctx.strokeStyle = "rgba(255, 224, 150, 0.85)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.1, h * 0.52);
+    ctx.lineTo(w * (0.1 + 0.8 * prog), h * (0.52 - 0.06 * prog));
+    ctx.stroke();
+
+    // Red deduction web lines
+    ctx.strokeStyle = "rgba(217, 74, 74, 0.45)";
+    ctx.lineWidth = 1.6;
+    const nodes = [
+      [w * 0.15, h * 0.2], [w * 0.85, h * 0.24],
+      [w * 0.2, h * 0.8], [w * 0.82, h * 0.78],
+      [w * 0.5, h * 0.5]
+    ];
+    for (let i = 0; i < nodes.length - 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(nodes[i][0], nodes[i][1]);
+      ctx.lineTo(nodes[4][0], nodes[4][1]);
+      ctx.stroke();
+    }
+    if (frame < 72) {
+      state.trumpRaf = requestAnimationFrame(step);
+    }
+  }
+  state.trumpRaf = requestAnimationFrame(step);
+}
+
+function finishTrumpCutin(turn) {
+  clearTrumpTimers();
+  document.getElementById("trumpTitle").textContent = "真実はいつもひとつ！";
+  document.getElementById("trumpLine").textContent = `「……ふむ、見えてきたぞ。この局面の決め手はこうだ。」\n\n${turn.trump_hint}`;
+  document.getElementById("trumpActions").classList.remove("hidden");
+  document.getElementById("trumpSkipHint").classList.add("hidden");
+}
+
+function useLifelineTrump() {
+  if (!state.era || state.finished || state.lifelines.trump) return;
+  const turn = state.era.turns[state.turnIndex];
+  state.lifelines.trump = true;
+  state.trumpSkipped = false;
+  updateLifelineButtons();
+
+  const overlay = document.getElementById("trumpOverlay");
+  const titleEl = document.getElementById("trumpTitle");
+  const lineEl = document.getElementById("trumpLine");
+  const actionsEl = document.getElementById("trumpActions");
+  const skipEl = document.getElementById("trumpSkipHint");
+  const canvas = document.getElementById("trumpCanvas");
+
+  renderPortrait(document.getElementById("trumpPortraitKogoro"), getCharById("kogoro"), "normal");
+  renderPortrait(document.getElementById("trumpPortraitConan"), getCharById("conan"), "tense");
+
+  actionsEl.classList.add("hidden");
+  skipEl.classList.remove("hidden");
+  titleEl.textContent = "";
+  lineEl.textContent = "……待てよ、この矛盾の線が一本に繋がったぜ。";
+  overlay.classList.remove("hidden");
+
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  playTrumpSound();
+
+  if (reduced || state.trumpMode === "off") {
+    drawTrumpEffects(canvas, true);
+    finishTrumpCutin(turn);
+    return;
+  }
+
+  const fast = state.trumpMode === "short";
+  const t1 = fast ? 260 : 550;
+  const t2 = fast ? 520 : 1100;
+  const t3 = fast ? 1150 : 2050;
+
+  state.trumpTimers.push(setTimeout(() => {
+    lineEl.textContent = "時計型麻酔銃の針が閃く。眠りの小五郎へスポットライトが落ちた。";
+    drawTrumpEffects(canvas, false);
+  }, t1));
+
+  state.trumpTimers.push(setTimeout(() => {
+    const phrase = "真実はいつもひとつ！";
+    let i = 0;
+    const stage = document.getElementById("trumpStage");
+    stage.classList.add("shake-brief");
+    function typeNext() {
+      if (state.trumpSkipped) return;
+      i++;
+      titleEl.textContent = phrase.slice(0, i);
+      if (i < phrase.length) {
+        state.trumpTimers.push(setTimeout(typeNext, fast ? 35 : 65));
+      }
+    }
+    typeNext();
+  }, t2));
+
+  state.trumpTimers.push(setTimeout(() => {
+    document.getElementById("trumpStage").classList.remove("shake-brief");
+    finishTrumpCutin(turn);
+  }, t3));
+}
+
+/* Hotline */
+function openHotline(preferredId, markLifeline) {
+  if (!state.era) return;
+  if (markLifeline) {
+    state.lifelines.phone = true;
+    updateLifelineButtons();
+  }
+  const advs = state.era.advisors;
+  state.activeAdvisorId = preferredId && advs.includes(preferredId) ? preferredId : advs[0];
+  state.advisorHintStep = Math.min(state.turnIndex, 2);
+  playPhoneRing();
+  renderHotline();
+  document.getElementById("modalHotline").classList.remove("hidden");
+}
+
+function renderHotline() {
+  const era = state.era;
+  const tabs = document.getElementById("hotlineTabs");
+  tabs.innerHTML = "";
+  era.advisors.forEach(id => {
+    const ch = getCharById(id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hotline-tab" + (id === state.activeAdvisorId ? " active" : "");
+    btn.textContent = ch.name;
+    btn.addEventListener("click", () => {
+      state.activeAdvisorId = id;
+      state.advisorHintStep = Math.min(state.turnIndex, 2);
+      playPhoneRing();
+      renderHotline();
+    });
+    tabs.appendChild(btn);
+  });
+
+  const ch = getCharById(state.activeAdvisorId);
+  const hints = (era.advisor_hints && era.advisor_hints[ch.id]) || [ch.greeting];
+  const hintText = hints[state.advisorHintStep % hints.length];
+  const lastVerdict = state.issues.length > 0 ? state.issues[state.issues.length - 1].verdict : null;
+
+  let expr = "normal";
+  let exprLabel = "通常";
+  if (lastVerdict === "fail" || state.gauges.safe < 48) {
+    expr = "tense"; exprLabel = "真剣";
+  } else if (lastVerdict === "success" || state.gauges.eff >= 75) {
+    expr = "smile"; exprLabel = "笑顔";
+  }
+
+  renderPortrait(document.getElementById("hotlinePortrait"), ch, expr);
+  document.getElementById("hotlineName").textContent = ch.name;
+  document.getElementById("hotlineExprBadge").textContent = exprLabel;
+  document.getElementById("hotlineRole").textContent = `${ch.role}（${ch.specialty}）`;
+  const quote = expr === "tense" ? (ch.quote_tense || ch.greeting) : expr === "smile" ? (ch.quote_smile || ch.greeting) : ch.greeting;
+  document.getElementById("hotlineSpeech").textContent = `${quote}\n\n${hintText}`;
+}
+
+function speakCurrentHint() {
+  if (!("speechSynthesis" in window)) {
+    showToast("この端末では音声読み上げに対応していません。");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const ch = getCharById(state.activeAdvisorId);
+    const u = new SpeechSynthesisUtterance(document.getElementById("hotlineSpeech").textContent);
+    u.lang = "ja-JP";
+    u.rate = ch.voice_rate || 1.0;
+    u.pitch = ch.voice_pitch || 1.0;
+    window.speechSynthesis.speak(u);
+  } catch (e) {
+    showToast("音声読み上げを開始できませんでした。");
+  }
+}
+
+/* Archive Full-Text Search */
+function openArchive(scope) {
+  state.archiveScope = scope || "era";
+  document.getElementById("archiveSearchInput").value = "";
+  document.getElementById("archiveVerdictFilter").value = "all";
+  renderArchiveList();
+  document.getElementById("modalArchive").classList.remove("hidden");
+}
+
+function renderArchiveList() {
+  const q = document.getElementById("archiveSearchInput").value.trim().toLowerCase();
+  const vf = document.getElementById("archiveVerdictFilter").value;
+  const source = state.archiveScope === "global"
+    ? state.progress.history.slice().reverse()
+    : state.issues.slice().reverse();
+
+  const filtered = source.filter(item => {
+    if (vf !== "all" && item.verdict !== vf) return false;
+    if (!q) return true;
+    const hay = [
+      item.eraTitle, item.edition, item.headline, item.command,
+      item.examNote, item.redPen, item.bluePen
+    ].filter(Boolean).join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  document.getElementById("archiveCount").textContent = `表示 ${filtered.length} 件 / 全 ${source.length} 件`;
+  const list = document.getElementById("archiveList");
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="archive-item"><p style="font-size:0.84rem; color:var(--ink-muted);">該当するバックナンバーがありません。</p></div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(item => `
+    <div class="archive-item">
+      <div class="archive-meta">${item.eraTitle || ""}　${item.edition || ""}　${item.dateText || item.year || ""}</div>
+      <div class="archive-hl">${item.headline}</div>
+      ${item.command ? `<p style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:6px;">発令指令「${item.command}」</p>` : ""}
+      <p style="font-size:0.82rem; color:var(--ink); margin-bottom:4px;">国試根拠 ${item.examNote || ""}</p>
+      ${item.redPen ? `<p style="font-size:0.78rem; color:#f7b4b4;">赤ペン ${item.redPen}</p>` : ""}
+      ${item.bluePen ? `<p style="font-size:0.78rem; color:#b6d5f6;">青ペン ${item.bluePen}</p>` : ""}
+    </div>
+  `).join("");
+}
+
+/* Cast Modal */
+function openCast() {
+  const grid = document.getElementById("castGrid");
+  grid.innerHTML = "";
+  GAME_DATA.characters.forEach(ch => {
+    const card = document.createElement("div");
+    card.className = "cast-card";
+    const top = document.createElement("div");
+    top.className = "cast-top";
+    const av = document.createElement("div");
+    av.className = "cast-avatar";
+    const fb = document.createElement("div");
+    fb.className = "cast-avatar-fb";
+    fb.textContent = ch.name.slice(0, 1);
+    av.appendChild(fb);
+
+    loadImageMultiExt(`assets/chars/${ch.id}_normal`, ch.name, img => {
+      fb.style.display = "none";
+      av.appendChild(img);
+    }, null);
+
+    const info = document.createElement("div");
+    info.innerHTML = `<div class="cast-name">${ch.name}</div><div class="cast-role">${ch.role}</div>`;
+    top.appendChild(av);
+    top.appendChild(info);
+
+    const bio = document.createElement("div");
+    bio.className = "cast-bio";
+    bio.textContent = `${ch.bio}（得意領域 ${ch.specialty}）`;
+    card.appendChild(top);
+    card.appendChild(bio);
+    grid.appendChild(card);
+  });
+  document.getElementById("modalCast").classList.remove("hidden");
+}
+
+/* Settings Modal */
+function updateSettingsUi() {
+  const modes = [
+    ["btnTrumpFull", "full"],
+    ["btnTrumpShort", "short"],
+    ["btnTrumpOff", "off"]
+  ];
+  modes.forEach(([id, mode]) => {
+    const el = document.getElementById(id);
+    el.style.borderColor = state.trumpMode === mode ? "var(--gold)" : "var(--border-strong)";
+    el.style.color = state.trumpMode === mode ? "var(--gold-bright)" : "var(--ink)";
+  });
+  document.getElementById("btnBgmToggle").textContent = state.bgmOn ? "BGM ON" : "BGM OFF";
+  document.getElementById("btnSound").textContent = state.soundOn ? "音 ON" : "音 OFF";
+}
+
+/* Export Learning Logs (JSON / Markdown) */
+function buildMarkdownReport() {
+  const lines = [];
+  lines.push("# 薬学時報 PHARMA ALTERNI 学習ログ");
+  lines.push("");
+  lines.push("## 全9科目 習得度スコア");
+  GAME_DATA.subjects9.forEach(s => {
+    lines.push(`- ${s} ${getSubjectScore(s)} 点`);
+  });
+  lines.push("");
+  lines.push("## 時代別クリア記録");
+  GAME_DATA.eras.forEach(era => {
+    const rec = state.progress.eras[era.id];
+    const st = rec && rec.bestRank ? `最高評価 ${rec.bestRank}（平均 ${rec.bestAvg} 点）` : "未攻略";
+    lines.push(`- ${era.year} ${era.title} ${st}`);
+  });
+  lines.push("");
+  lines.push("## 発行バックナンバーと赤ペン青ペン要点");
+  if (state.progress.history.length === 0) {
+    lines.push("- 記録なし");
+  } else {
+    state.progress.history.slice().reverse().forEach(h => {
+      lines.push(`### ${h.eraTitle} ${h.edition}`);
+      lines.push(`- 見出し ${h.headline}`);
+      if (h.command) lines.push(`- 指令 ${h.command}`);
+      if (h.redPen) lines.push(`- 赤ペン ${h.redPen}`);
+      if (h.bluePen) lines.push(`- 青ペン ${h.bluePen}`);
+      lines.push("");
+    });
+  }
+  return lines.join("\n");
+}
+
+function triggerDownload(filename, content, mime) {
+  try {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`${filename} を書き出しました。`);
+  } catch (e) {
+    showToast("ファイルの書き出しに失敗しました。");
+  }
+}
+
+function copyTextFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast("学習ログをMarkdown形式でコピーしました。");
+    }).catch(() => {
+      legacyCopy(text);
+    });
+  } else {
+    legacyCopy(text);
+  }
+}
+
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast("学習ログをMarkdown形式でコピーしました。");
+  } catch (e) {
+    showToast("コピーに失敗しました。");
+  }
+  ta.remove();
+}
+
+function init() {
+  loadProgress();
+  updateSettingsUi();
+  renderEraGrid();
+
+  document.getElementById("btnHome").addEventListener("click", showTitleView);
+  document.getElementById("btnBackHomeBottom").addEventListener("click", showTitleView);
+  document.getElementById("btnFinaleHome").addEventListener("click", showTitleView);
+  document.getElementById("btnHotlineTop").addEventListener("click", () => openHotline(null, false));
+  document.getElementById("btnArchiveTop").addEventListener("click", () => openArchive("era"));
+  document.getElementById("btnFinaleArchive").addEventListener("click", () => openArchive("era"));
+  document.getElementById("btnGlobalArchive").addEventListener("click", () => openArchive("global"));
+  document.getElementById("btnPrintTop").addEventListener("click", () => window.print());
+  document.getElementById("btnFinalePrint").addEventListener("click", () => window.print());
+  document.getElementById("btnCast").addEventListener("click", openCast);
+
+  document.getElementById("btnSettings").addEventListener("click", () => {
+    updateSettingsUi();
+    document.getElementById("modalSettings").classList.remove("hidden");
+  });
+  document.getElementById("btnCloseSettings").addEventListener("click", () => {
+    document.getElementById("modalSettings").classList.add("hidden");
+  });
+  document.getElementById("btnTrumpFull").addEventListener("click", () => { state.trumpMode = "full"; saveProgress(); updateSettingsUi(); });
+  document.getElementById("btnTrumpShort").addEventListener("click", () => { state.trumpMode = "short"; saveProgress(); updateSettingsUi(); });
+  document.getElementById("btnTrumpOff").addEventListener("click", () => { state.trumpMode = "off"; saveProgress(); updateSettingsUi(); });
+  document.getElementById("btnBgmToggle").addEventListener("click", () => {
+    state.bgmOn = !state.bgmOn;
+    if (state.bgmOn && !state.soundOn) state.soundOn = true;
+    saveProgress();
+    updateSettingsUi();
+    startBgmIfEnabled();
+    showToast(state.bgmOn ? "BGMをオンにしました。" : "BGMをオフにしました。");
+  });
+
+  document.getElementById("btnCloseHotline").addEventListener("click", () => {
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    document.getElementById("modalHotline").classList.add("hidden");
+  });
+  document.getElementById("btnCloseArchive").addEventListener("click", () => {
+    document.getElementById("modalArchive").classList.add("hidden");
+  });
+  document.getElementById("btnCloseCast").addEventListener("click", () => {
+    document.getElementById("modalCast").classList.add("hidden");
+  });
+
+  document.getElementById("archiveSearchInput").addEventListener("input", renderArchiveList);
+  document.getElementById("archiveVerdictFilter").addEventListener("change", renderArchiveList);
+
+  document.getElementById("btnSpeakHint").addEventListener("click", speakCurrentHint);
+  document.getElementById("btnRingAgain").addEventListener("click", () => {
+    state.advisorHintStep++;
+    playTone(540, 0.08, "sine", 0.05, 0);
+    renderHotline();
+  });
+
+  // 4 Lifelines
+  document.getElementById("btnLifePhone").addEventListener("click", () => openHotline(null, true));
+  document.getElementById("btnLifeFifty").addEventListener("click", useLifelineFifty);
+  document.getElementById("btnLifeAudience").addEventListener("click", useLifelineAudience);
+  document.getElementById("btnLifeTrump").addEventListener("click", useLifelineTrump);
+
+  // Trump Overlay interactions
+  document.getElementById("trumpOverlay").addEventListener("click", ev => {
+    if (ev.target.closest("button")) return;
+    if (!state.era || state.finished) return;
+    state.trumpSkipped = true;
+    finishTrumpCutin(state.era.turns[state.turnIndex]);
+  });
+  document.getElementById("btnApplyTrumpHint").addEventListener("click", () => {
+    if (state.era && !state.finished) {
+      const turn = state.era.turns[state.turnIndex];
+      document.getElementById("cmdInput").value = turn.chips[0];
+      showToast("推理の決め手を指令欄へ反映しました。自由に編集できます。");
+    }
+    clearTrumpTimers();
+    document.getElementById("trumpOverlay").classList.add("hidden");
+  });
+  document.getElementById("btnCloseTrump").addEventListener("click", () => {
+    clearTrumpTimers();
+    document.getElementById("trumpOverlay").classList.add("hidden");
+  });
+
+  // Command execution
+  document.getElementById("btnExecute").addEventListener("click", () => {
+    const val = document.getElementById("cmdInput").value.trim();
+    if (val.length < 4) {
+      showToast("指令文を4文字以上で入力するか、戦術起案チップを選んでください。");
+      return;
+    }
+    evaluateCommand(val);
+  });
+  document.getElementById("btnClearCmd").addEventListener("click", () => {
+    document.getElementById("cmdInput").value = "";
+    document.getElementById("cmdInput").focus();
+  });
+  document.getElementById("btnReplayEra").addEventListener("click", () => {
+    if (state.era) startEra(state.era.id);
+  });
+
+  // Sound toggle
+  document.getElementById("btnSound").addEventListener("click", () => {
+    state.soundOn = !state.soundOn;
+    if (!state.soundOn) stopBgm();
+    else {
+      ensureAudio();
+      playTone(523.25, 0.1, "sine", 0.05, 0);
+      startBgmIfEnabled();
+    }
+    saveProgress();
+    updateSettingsUi();
+    showToast(state.soundOn ? "効果音をオンにしました。" : "効果音をオフにしました。");
+  });
+
+  // Exports
+  document.getElementById("btnExportJson").addEventListener("click", () => {
+    const payload = JSON.stringify(state.progress, null, 2);
+    triggerDownload("pharma_alterni_log.json", payload, "application/json;charset=utf-8");
+  });
+  document.getElementById("btnExportMd").addEventListener("click", () => {
+    triggerDownload("pharma_alterni_log.md", buildMarkdownReport(), "text/markdown;charset=utf-8");
+  });
+  document.getElementById("btnCopyMd").addEventListener("click", () => {
+    copyTextFallback(buildMarkdownReport());
+  });
+
+  // Reset progress (2-step safe guard without native dialog)
+  let resetArmed = false;
+  document.getElementById("btnResetProgress").addEventListener("click", () => {
+    if (!resetArmed) {
+      resetArmed = true;
+      showToast("もう一度押すと保存記録を初期化します。");
+      setTimeout(() => { resetArmed = false; }, 4000);
+      return;
+    }
+    resetArmed = false;
+    state.progress = {
+      eras: {},
+      subjects: initEmptySubjects(),
+      history: [],
+      totalSuccess: 0,
+      settings: { soundOn: state.soundOn, bgmOn: state.bgmOn, trumpMode: state.trumpMode }
+    };
+    saveProgress();
+    renderEraGrid();
+    showToast("保存記録を初期化しました。");
+  });
+}
+
+window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

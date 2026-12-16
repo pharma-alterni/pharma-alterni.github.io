@@ -1,0 +1,1398 @@
+{
+  "project": "薬学時報 PHARMA ALTERNI",
+  "version": "2.1.0",
+  "architecture": "offline_single_html_with_assets_separation",
+  "image_loader_fallback_order": [
+    ".webp",
+    "darkroom_fallback"
+  ],
+  "total_bg_images": 100,
+  "generated_count": 100,
+  "character_cast_source_zip": "コナンキャラ画像_高画質3表情版（35名・105枚）＋追加5名（15枚）",
+  "total_characters": 40,
+  "total_character_sprites": 120,
+  "bg_images": [
+    {
+      "id": "bg_001",
+      "filename": "assets/bg/bg_001.webp",
+      "era_id": "common",
+      "category": "key_visual",
+      "title_ja": "夜の薬学戦略司令室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_002",
+      "filename": "assets/bg/bg_002.webp",
+      "era_id": "era_1928",
+      "category": "stage_main",
+      "title_ja": "1928年 ロンドン ペニシリン発見と抗菌薬革命 メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_003",
+      "filename": "assets/bg/bg_003.webp",
+      "era_id": "era_1961",
+      "category": "stage_main",
+      "title_ja": "1961年 欧州・日本 サリドマイド薬害と薬事法制の夜明け メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_004",
+      "filename": "assets/bg/bg_004.webp",
+      "era_id": "era_1973",
+      "category": "stage_main",
+      "title_ja": "1973年 東京 スタチン発見と循環器・代謝の革新 メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_005",
+      "filename": "assets/bg/bg_005.webp",
+      "era_id": "era_1998",
+      "category": "stage_main",
+      "title_ja": "1998年 米国・世界 イマチニブと分子標的・抗体医薬の幕開け メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_006",
+      "filename": "assets/bg/bg_006.webp",
+      "era_id": "era_1897",
+      "category": "stage_main",
+      "title_ja": "1897年 ドイツ アスピリン合成と有機化学・DDSの礎 メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_007",
+      "filename": "assets/bg/bg_007.webp",
+      "era_id": "era_2015",
+      "category": "stage_main",
+      "title_ja": "2015年 日本 高齢社会と地域包括ケア・在宅薬局の挑戦 メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_008",
+      "filename": "assets/bg/bg_008.webp",
+      "era_id": "era_2020",
+      "category": "stage_main",
+      "title_ja": "2020年 世界 パンデミックとmRNAワクチン・公衆衛生戦線 メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_009",
+      "filename": "assets/bg/bg_009.webp",
+      "era_id": "era_2026",
+      "category": "stage_main",
+      "title_ja": "2026年 現代・東京 第112回 薬剤師国家試験 総合危機司令室 メイン舞台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_010",
+      "filename": "assets/bg/bg_010.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "臨床病棟とTDM薬物血中濃度モニタリング",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_011",
+      "filename": "assets/bg/bg_011.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "GMP無菌製剤クリーンルーム",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_012",
+      "filename": "assets/bg/bg_012.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "薬事審議会・規制当局の審議室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_013",
+      "filename": "assets/bg/bg_013.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "輪転機で刷られる号外新聞",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_014",
+      "filename": "assets/bg/bg_014.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "緊急記者会見とフラッシュの海",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_015",
+      "filename": "assets/bg/bg_015.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "WHO国際保健会議と世界保健地図",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_016",
+      "filename": "assets/bg/bg_016.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "大学薬学部の深夜研究室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_017",
+      "filename": "assets/bg/bg_017.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "救急外来ホットラインと中毒情報センター",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_018",
+      "filename": "assets/bg/bg_018.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "医薬品卸のコールドチェーン物流拠点",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_019",
+      "filename": "assets/bg/bg_019.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "製薬企業取締役会と創薬パイプライン会議",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_020",
+      "filename": "assets/bg/bg_020.webp",
+      "era_id": "common",
+      "category": "common",
+      "title_ja": "最終エンディング 歴史改変成功と危機収束",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_021",
+      "filename": "assets/bg/bg_021.webp",
+      "era_id": "era_1928",
+      "category": "chemistry_lab",
+      "title_ja": "1928年 アオカビ培養シャーレと阻止円の顕微鏡観察",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_022",
+      "filename": "assets/bg/bg_022.webp",
+      "era_id": "era_1928",
+      "category": "chemistry_lab",
+      "title_ja": "1928年 β-ラクタム環の抽出精製と凍結乾燥装置",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_023",
+      "filename": "assets/bg/bg_023.webp",
+      "era_id": "era_1928",
+      "category": "clinical_ward",
+      "title_ja": "1928年 敗血症患者の臨床病棟と点滴治療",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_024",
+      "filename": "assets/bg/bg_024.webp",
+      "era_id": "era_1928",
+      "category": "clinical_ward",
+      "title_ja": "1928年 薬剤感受性試験とMIC測定プレート",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_025",
+      "filename": "assets/bg/bg_025.webp",
+      "era_id": "era_1928",
+      "category": "regulatory_health",
+      "title_ja": "1928年 戦時医薬品増産委員会と工場視察",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_026",
+      "filename": "assets/bg/bg_026.webp",
+      "era_id": "era_1928",
+      "category": "regulatory_health",
+      "title_ja": "1928年 院内感染対策の隔離病棟と手指衛生",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_027",
+      "filename": "assets/bg/bg_027.webp",
+      "era_id": "era_1928",
+      "category": "outcome_success",
+      "title_ja": "1928年 ペニシリン量産成功と救命報道号外",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_028",
+      "filename": "assets/bg/bg_028.webp",
+      "era_id": "era_1928",
+      "category": "outcome_success",
+      "title_ja": "1928年 ノーベル生理学・医学賞授賞式会場",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_029",
+      "filename": "assets/bg/bg_029.webp",
+      "era_id": "era_1928",
+      "category": "outcome_crisis",
+      "title_ja": "1928年 耐性菌MRSA蔓延と緊急隔離警戒",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_030",
+      "filename": "assets/bg/bg_030.webp",
+      "era_id": "era_1928",
+      "category": "outcome_crisis",
+      "title_ja": "1928年 アナフィラキシー緊急処置と救急搬送",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_031",
+      "filename": "assets/bg/bg_031.webp",
+      "era_id": "era_1961",
+      "category": "chemistry_lab",
+      "title_ja": "1961年 光学異性体R体・S体の旋光計と分子模型",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_032",
+      "filename": "assets/bg/bg_032.webp",
+      "era_id": "era_1961",
+      "category": "chemistry_lab",
+      "title_ja": "1961年 生体内ラセミ化を検証する分析クロマトグラフィー",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_033",
+      "filename": "assets/bg/bg_033.webp",
+      "era_id": "era_1961",
+      "category": "clinical_ward",
+      "title_ja": "1961年 産科病棟のカルテ照合と疫学聞き取り調査",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_034",
+      "filename": "assets/bg/bg_034.webp",
+      "era_id": "era_1961",
+      "category": "clinical_ward",
+      "title_ja": "1961年 動物生殖発生毒性試験の研究記録室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_035",
+      "filename": "assets/bg/bg_035.webp",
+      "era_id": "era_1961",
+      "category": "regulatory_health",
+      "title_ja": "1961年 議会公聴会と薬事法改正の審議風景",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_036",
+      "filename": "assets/bg/bg_036.webp",
+      "era_id": "era_1961",
+      "category": "regulatory_health",
+      "title_ja": "1961年 市販後安全対策と副作用報告受付窓口",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_037",
+      "filename": "assets/bg/bg_037.webp",
+      "era_id": "era_1961",
+      "category": "outcome_success",
+      "title_ja": "1961年 GCP・GMP基準確立と安全審査体制の始動",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_038",
+      "filename": "assets/bg/bg_038.webp",
+      "era_id": "era_1961",
+      "category": "outcome_success",
+      "title_ja": "1961年 医薬品副作用被害救済制度の調印と支援",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_039",
+      "filename": "assets/bg/bg_039.webp",
+      "era_id": "era_1961",
+      "category": "outcome_crisis",
+      "title_ja": "1961年 回収命令の遅れと薬局棚からの緊急撤去",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_040",
+      "filename": "assets/bg/bg_040.webp",
+      "era_id": "era_1961",
+      "category": "outcome_crisis",
+      "title_ja": "1961年 抗議集会と規制当局前の報道陣",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_041",
+      "filename": "assets/bg/bg_041.webp",
+      "era_id": "era_1973",
+      "category": "chemistry_lab",
+      "title_ja": "1973年 6000株の青カビ培養スクリーニング棚",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_042",
+      "filename": "assets/bg/bg_042.webp",
+      "era_id": "era_1973",
+      "category": "chemistry_lab",
+      "title_ja": "1973年 HMG-CoA還元酵素阻害アッセイと構造解析",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_043",
+      "filename": "assets/bg/bg_043.webp",
+      "era_id": "era_1973",
+      "category": "clinical_ward",
+      "title_ja": "1973年 冠動脈造影と脂質異常症の循環器外来",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_044",
+      "filename": "assets/bg/bg_044.webp",
+      "era_id": "era_1973",
+      "category": "clinical_ward",
+      "title_ja": "1973年 横紋筋融解症のCK値モニタリングと採血検査",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_045",
+      "filename": "assets/bg/bg_045.webp",
+      "era_id": "era_1973",
+      "category": "regulatory_health",
+      "title_ja": "1973年 大規模臨床試験4Sとエビデンス評価会議",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_046",
+      "filename": "assets/bg/bg_046.webp",
+      "era_id": "era_1973",
+      "category": "regulatory_health",
+      "title_ja": "1973年 特定健診と動脈硬化予防の地域保健指導",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_047",
+      "filename": "assets/bg/bg_047.webp",
+      "era_id": "era_1973",
+      "category": "outcome_success",
+      "title_ja": "1973年 メバスタチンから世界初の臨床スタチン承認",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_048",
+      "filename": "assets/bg/bg_048.webp",
+      "era_id": "era_1973",
+      "category": "outcome_success",
+      "title_ja": "1973年 心筋梗塞発症率低下を報じる国際医学紙面",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_049",
+      "filename": "assets/bg/bg_049.webp",
+      "era_id": "era_1973",
+      "category": "outcome_crisis",
+      "title_ja": "1973年 CYP3A4阻害薬・グレープフルーツ併用による相互作用事故",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_050",
+      "filename": "assets/bg/bg_050.webp",
+      "era_id": "era_1973",
+      "category": "outcome_crisis",
+      "title_ja": "1973年 開発中止危機と製薬研究棟の深夜残業",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_051",
+      "filename": "assets/bg/bg_051.webp",
+      "era_id": "era_1998",
+      "category": "chemistry_lab",
+      "title_ja": "1998年 BCR-ABLチロシンキナーゼ結晶構造と分子設計",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_052",
+      "filename": "assets/bg/bg_052.webp",
+      "era_id": "era_1998",
+      "category": "chemistry_lab",
+      "title_ja": "1998年 ハイブリドーマ培養とモノクローナル抗体精製",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_053",
+      "filename": "assets/bg/bg_053.webp",
+      "era_id": "era_1998",
+      "category": "clinical_ward",
+      "title_ja": "1998年 慢性骨髄性白血病の血液内科外来と骨髄検査",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_054",
+      "filename": "assets/bg/bg_054.webp",
+      "era_id": "era_1998",
+      "category": "clinical_ward",
+      "title_ja": "1998年 免疫チェックポイント阻害薬とirAE管理カンファレンス",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_055",
+      "filename": "assets/bg/bg_055.webp",
+      "era_id": "era_1998",
+      "category": "regulatory_health",
+      "title_ja": "1998年 コンパニオン診断薬と個別化医療の審査室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_056",
+      "filename": "assets/bg/bg_056.webp",
+      "era_id": "era_1998",
+      "category": "regulatory_health",
+      "title_ja": "1998年 高額バイオ医薬品の医療経済と薬価審議会",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_057",
+      "filename": "assets/bg/bg_057.webp",
+      "era_id": "era_1998",
+      "category": "outcome_success",
+      "title_ja": "1998年 劇的寛解を告げる国際がん学会のスタンディングオベーション",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_058",
+      "filename": "assets/bg/bg_058.webp",
+      "era_id": "era_1998",
+      "category": "outcome_success",
+      "title_ja": "1998年 分子標的薬と抗体医薬の次世代バイオ工場",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_059",
+      "filename": "assets/bg/bg_059.webp",
+      "era_id": "era_1998",
+      "category": "outcome_crisis",
+      "title_ja": "1998年 T315I耐性変異出現と治療抵抗性カンファレンス",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_060",
+      "filename": "assets/bg/bg_060.webp",
+      "era_id": "era_1998",
+      "category": "outcome_crisis",
+      "title_ja": "1998年 サイトカイン放出症候群・間質性肺炎の緊急ICU対応",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_061",
+      "filename": "assets/bg/bg_061.webp",
+      "era_id": "era_1897",
+      "category": "chemistry_lab",
+      "title_ja": "1897年 サリチル酸のアセチル化と再結晶フラスコ",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_062",
+      "filename": "assets/bg/bg_062.webp",
+      "era_id": "era_1897",
+      "category": "chemistry_lab",
+      "title_ja": "1897年 融点測定・滴定とpH分配仮説の物理化学実験",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_063",
+      "filename": "assets/bg/bg_063.webp",
+      "era_id": "era_1897",
+      "category": "clinical_ward",
+      "title_ja": "1897年 関節リウマチ患者の鎮痛評価と胃粘膜保護",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_064",
+      "filename": "assets/bg/bg_064.webp",
+      "era_id": "era_1897",
+      "category": "clinical_ward",
+      "title_ja": "1897年 腸溶錠の溶出試験と低用量抗血小板療法",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_065",
+      "filename": "assets/bg/bg_065.webp",
+      "era_id": "era_1897",
+      "category": "regulatory_health",
+      "title_ja": "1897年 欧州薬局方編纂と品質規格の検証会議",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_066",
+      "filename": "assets/bg/bg_066.webp",
+      "era_id": "era_1897",
+      "category": "regulatory_health",
+      "title_ja": "1897年 小児ライ症候群警告とOTC適正販売カウンター",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_067",
+      "filename": "assets/bg/bg_067.webp",
+      "era_id": "era_1897",
+      "category": "outcome_success",
+      "title_ja": "1897年 世界標準の純粋結晶合成と打錠ライン稼働",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_068",
+      "filename": "assets/bg/bg_068.webp",
+      "era_id": "era_1897",
+      "category": "outcome_success",
+      "title_ja": "1897年 COX不可逆的アセチル化解明と現代DDSへの継承",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_069",
+      "filename": "assets/bg/bg_069.webp",
+      "era_id": "era_1897",
+      "category": "outcome_crisis",
+      "title_ja": "1897年 加水分解による酢酸臭と製剤劣化ロット廃棄",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_070",
+      "filename": "assets/bg/bg_070.webp",
+      "era_id": "era_1897",
+      "category": "outcome_crisis",
+      "title_ja": "1897年 アスピリン喘息・消化管出血の緊急搬送現場",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_071",
+      "filename": "assets/bg/bg_071.webp",
+      "era_id": "era_2015",
+      "category": "chemistry_lab",
+      "title_ja": "2015年 一包化分包機と粉砕・簡易懸濁法の検証台",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_072",
+      "filename": "assets/bg/bg_072.webp",
+      "era_id": "era_2015",
+      "category": "chemistry_lab",
+      "title_ja": "2015年 在宅中心静脈栄養TPNのクリーンベンチ無菌調製",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_073",
+      "filename": "assets/bg/bg_073.webp",
+      "era_id": "era_2015",
+      "category": "clinical_ward",
+      "title_ja": "2015年 高齢者宅への在宅訪問と残薬整理・服薬カレンダー",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_074",
+      "filename": "assets/bg/bg_074.webp",
+      "era_id": "era_2015",
+      "category": "clinical_ward",
+      "title_ja": "2015年 多職種連携カンファレンスと処方見直し検討会",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_075",
+      "filename": "assets/bg/bg_075.webp",
+      "era_id": "era_2015",
+      "category": "regulatory_health",
+      "title_ja": "2015年 疑義照会ホットラインとトレーシングレポート運用",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_076",
+      "filename": "assets/bg/bg_076.webp",
+      "era_id": "era_2015",
+      "category": "regulatory_health",
+      "title_ja": "2015年 医療用麻薬金庫管理と地域連携薬局の窓口",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_077",
+      "filename": "assets/bg/bg_077.webp",
+      "era_id": "era_2015",
+      "category": "outcome_success",
+      "title_ja": "2015年 減薬成功と転倒・入院予防の地域モデル表彰",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_078",
+      "filename": "assets/bg/bg_078.webp",
+      "era_id": "era_2015",
+      "category": "outcome_success",
+      "title_ja": "2015年 かかりつけ薬剤師と笑顔で話す在宅患者家族",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_079",
+      "filename": "assets/bg/bg_079.webp",
+      "era_id": "era_2015",
+      "category": "outcome_crisis",
+      "title_ja": "2015年 ポリファーマシーによる転倒・せん妄の救急搬送",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_080",
+      "filename": "assets/bg/bg_080.webp",
+      "era_id": "era_2015",
+      "category": "outcome_crisis",
+      "title_ja": "2015年 腎機能低下患者への過量投与・調剤過誤警報",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_081",
+      "filename": "assets/bg/bg_081.webp",
+      "era_id": "era_2020",
+      "category": "chemistry_lab",
+      "title_ja": "2020年 脂質ナノ粒子LNPマイクロ流体封入装置",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_082",
+      "filename": "assets/bg/bg_082.webp",
+      "era_id": "era_2020",
+      "category": "chemistry_lab",
+      "title_ja": "2020年 超低温フリーザーとリアルタイムRT-PCR検査室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_083",
+      "filename": "assets/bg/bg_083.webp",
+      "era_id": "era_2020",
+      "category": "clinical_ward",
+      "title_ja": "2020年 発熱外来・ICU重症病棟と防護具PPE着用チーム",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_084",
+      "filename": "assets/bg/bg_084.webp",
+      "era_id": "era_2020",
+      "category": "clinical_ward",
+      "title_ja": "2020年 大規模ワクチン接種会場の希釈・充填ブース",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_085",
+      "filename": "assets/bg/bg_085.webp",
+      "era_id": "era_2020",
+      "category": "regulatory_health",
+      "title_ja": "2020年 感染症法分類と空港検疫・疫学サーベイランス",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_086",
+      "filename": "assets/bg/bg_086.webp",
+      "era_id": "era_2020",
+      "category": "regulatory_health",
+      "title_ja": "2020年 消毒薬適正使用と上下水道ウイルス監視調査",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_087",
+      "filename": "assets/bg/bg_087.webp",
+      "era_id": "era_2020",
+      "category": "outcome_success",
+      "title_ja": "2020年 緊急使用許可と世界規模のコールドチェーン空輸",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_088",
+      "filename": "assets/bg/bg_088.webp",
+      "era_id": "era_2020",
+      "category": "outcome_success",
+      "title_ja": "2020年 重症化率激減と日常を取り戻す街の風景",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_089",
+      "filename": "assets/bg/bg_089.webp",
+      "era_id": "era_2020",
+      "category": "outcome_crisis",
+      "title_ja": "2020年 温度逸脱によるワクチン廃棄と医療逼迫速報",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_090",
+      "filename": "assets/bg/bg_090.webp",
+      "era_id": "era_2020",
+      "category": "outcome_crisis",
+      "title_ja": "2020年 変異株急拡大と消毒薬・抗菌薬の供給網途絶",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_091",
+      "filename": "assets/bg/bg_091.webp",
+      "era_id": "era_2026",
+      "category": "chemistry_lab",
+      "title_ja": "2026年 NMR・HPLC・質量分析の総合機器分析室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_092",
+      "filename": "assets/bg/bg_092.webp",
+      "era_id": "era_2026",
+      "category": "chemistry_lab",
+      "title_ja": "2026年 AI創薬ドッキングと次世代DDS製剤設計室",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_093",
+      "filename": "assets/bg/bg_093.webp",
+      "era_id": "era_2026",
+      "category": "clinical_ward",
+      "title_ja": "2026年 高度救命救急センターの臨床薬剤師チーム",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_094",
+      "filename": "assets/bg/bg_094.webp",
+      "era_id": "era_2026",
+      "category": "clinical_ward",
+      "title_ja": "2026年 がんゲノム医療・外来化学療法センター",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_095",
+      "filename": "assets/bg/bg_095.webp",
+      "era_id": "era_2026",
+      "category": "regulatory_health",
+      "title_ja": "2026年 電子処方箋・オンライン服薬指導の全国ネットワーク",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_096",
+      "filename": "assets/bg/bg_096.webp",
+      "era_id": "era_2026",
+      "category": "regulatory_health",
+      "title_ja": "2026年 災害派遣薬剤師とモバイルファーマシー出動拠点",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_097",
+      "filename": "assets/bg/bg_097.webp",
+      "era_id": "era_2026",
+      "category": "outcome_success",
+      "title_ja": "2026年 全9科目複合危機の完全収束と国際合同会見",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_098",
+      "filename": "assets/bg/bg_098.webp",
+      "era_id": "era_2026",
+      "category": "outcome_success",
+      "title_ja": "2026年 第112回 薬剤師国家試験 突破と次世代の夜明け",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_099",
+      "filename": "assets/bg/bg_099.webp",
+      "era_id": "era_2026",
+      "category": "outcome_crisis",
+      "title_ja": "2026年 複合相互作用・供給逼迫・法規違反の同時多発警報",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "id": "bg_100",
+      "filename": "assets/bg/bg_100.webp",
+      "era_id": "era_2026",
+      "category": "outcome_crisis",
+      "title_ja": "2026年 国家試験直前の総点検・緊急再建会議",
+      "status": "generated",
+      "aspect_ratio": "16:9"
+    }
+  ],
+  "characters": [
+    {
+      "id": "conan",
+      "name": "江戸川コナン",
+      "role": "総合推理と盲点指摘",
+      "first_person": "ボク／オレ",
+      "specialty": "全9科目横断・矛盾看破",
+      "images": {
+        "normal": "assets/chars/conan_normal.webp",
+        "tense": "assets/chars/conan_tense.webp",
+        "smile": "assets/chars/conan_smile.webp"
+      }
+    },
+    {
+      "id": "haibara",
+      "name": "灰原哀",
+      "role": "分子薬理・代謝・化学参謀",
+      "first_person": "私",
+      "specialty": "薬理・化学・生物・代謝",
+      "images": {
+        "normal": "assets/chars/haibara_normal.webp",
+        "tense": "assets/chars/haibara_tense.webp",
+        "smile": "assets/chars/haibara_smile.webp"
+      }
+    },
+    {
+      "id": "agasa",
+      "name": "阿笠博士",
+      "role": "創薬史・物理薬剤参謀",
+      "first_person": "ワシ",
+      "specialty": "物理・製剤・創薬史",
+      "images": {
+        "normal": "assets/chars/agasa_normal.webp",
+        "tense": "assets/chars/agasa_tense.webp",
+        "smile": "assets/chars/agasa_smile.webp"
+      }
+    },
+    {
+      "id": "ran",
+      "name": "毛利蘭",
+      "role": "患者寄り添い・生活指導",
+      "first_person": "私",
+      "specialty": "服薬支援・生活習慣",
+      "images": {
+        "normal": "assets/chars/ran_normal.webp",
+        "tense": "assets/chars/ran_tense.webp",
+        "smile": "assets/chars/ran_smile.webp"
+      }
+    },
+    {
+      "id": "kogoro",
+      "name": "毛利小五郎",
+      "role": "現場直感・早とちり検証",
+      "first_person": "俺",
+      "specialty": "思い込み防止・現場確認",
+      "images": {
+        "normal": "assets/chars/kogoro_normal.webp",
+        "tense": "assets/chars/kogoro_tense.webp",
+        "smile": "assets/chars/kogoro_smile.webp"
+      }
+    },
+    {
+      "id": "eri",
+      "name": "妃英理",
+      "role": "薬事法制・条文厳密解釈",
+      "first_person": "私",
+      "specialty": "法規・制度・倫理",
+      "images": {
+        "normal": "assets/chars/eri_normal.webp",
+        "tense": "assets/chars/eri_tense.webp",
+        "smile": "assets/chars/eri_smile.webp"
+      }
+    },
+    {
+      "id": "kuriyama",
+      "name": "栗山緑",
+      "role": "資料照合・数値監査",
+      "first_person": "私",
+      "specialty": "記録照合・法規実務",
+      "images": {
+        "normal": "assets/chars/kuriyama_normal.webp",
+        "tense": "assets/chars/kuriyama_tense.webp",
+        "smile": "assets/chars/kuriyama_smile.webp"
+      }
+    },
+    {
+      "id": "heiji",
+      "name": "服部平次",
+      "role": "現場観察・細菌感染推理",
+      "first_person": "オレ",
+      "specialty": "微生物・臨床現場観察",
+      "images": {
+        "normal": "assets/chars/heiji_normal.webp",
+        "tense": "assets/chars/heiji_tense.webp",
+        "smile": "assets/chars/heiji_smile.webp"
+      }
+    },
+    {
+      "id": "kazuha",
+      "name": "遠山和葉",
+      "role": "素朴な疑問・患者視点",
+      "first_person": "アタシ",
+      "specialty": "患者説明・確認",
+      "images": {
+        "normal": "assets/chars/kazuha_normal.webp",
+        "tense": "assets/chars/kazuha_tense.webp",
+        "smile": "assets/chars/kazuha_smile.webp"
+      }
+    },
+    {
+      "id": "yusaku",
+      "name": "工藤優作",
+      "role": "大局観・情報戦統括",
+      "first_person": "私",
+      "specialty": "全領域統合・危機管理",
+      "images": {
+        "normal": "assets/chars/yusaku_normal.webp",
+        "tense": "assets/chars/yusaku_tense.webp",
+        "smile": "assets/chars/yusaku_smile.webp"
+      }
+    },
+    {
+      "id": "yukiko",
+      "name": "工藤有希子",
+      "role": "広報・国際世論分析",
+      "first_person": "私",
+      "specialty": "社会発信・危機広報",
+      "images": {
+        "normal": "assets/chars/yukiko_normal.webp",
+        "tense": "assets/chars/yukiko_tense.webp",
+        "smile": "assets/chars/yukiko_smile.webp"
+      }
+    },
+    {
+      "id": "mitsuhiko",
+      "name": "円谷光彦",
+      "role": "論理整理・物理化学計算",
+      "first_person": "僕",
+      "specialty": "物理・計算・基礎科学",
+      "images": {
+        "normal": "assets/chars/mitsuhiko_normal.webp",
+        "tense": "assets/chars/mitsuhiko_tense.webp",
+        "smile": "assets/chars/mitsuhiko_smile.webp"
+      }
+    },
+    {
+      "id": "genta",
+      "name": "小嶋元太",
+      "role": "直感要約・要点確認",
+      "first_person": "オレ",
+      "specialty": "要点把握・食事指導",
+      "images": {
+        "normal": "assets/chars/genta_normal.webp",
+        "tense": "assets/chars/genta_tense.webp",
+        "smile": "assets/chars/genta_smile.webp"
+      }
+    },
+    {
+      "id": "ayumi",
+      "name": "吉田歩美",
+      "role": "小児視点・素直な問い",
+      "first_person": "歩美",
+      "specialty": "小児服薬・安全配慮",
+      "images": {
+        "normal": "assets/chars/ayumi_normal.webp",
+        "tense": "assets/chars/ayumi_tense.webp",
+        "smile": "assets/chars/ayumi_smile.webp"
+      }
+    },
+    {
+      "id": "sonoko",
+      "name": "鈴木園子",
+      "role": "一般消費者・OTC視点",
+      "first_person": "私",
+      "specialty": "OTC・一般生活者目線",
+      "images": {
+        "normal": "assets/chars/sonoko_normal.webp",
+        "tense": "assets/chars/sonoko_tense.webp",
+        "smile": "assets/chars/sonoko_smile.webp"
+      }
+    },
+    {
+      "id": "sera",
+      "name": "世良真純",
+      "role": "鋭い観察・標的治療検証",
+      "first_person": "ボク",
+      "specialty": "病態・分子標的観察",
+      "images": {
+        "normal": "assets/chars/sera_normal.webp",
+        "tense": "assets/chars/sera_tense.webp",
+        "smile": "assets/chars/sera_smile.webp"
+      }
+    },
+    {
+      "id": "megure",
+      "name": "目暮十三",
+      "role": "現場規律・安全手続き",
+      "first_person": "ワシ",
+      "specialty": "法規遵守・安全管理",
+      "images": {
+        "normal": "assets/chars/megure_normal.webp",
+        "tense": "assets/chars/megure_tense.webp",
+        "smile": "assets/chars/megure_smile.webp"
+      }
+    },
+    {
+      "id": "sato",
+      "name": "佐藤美和子",
+      "role": "数値矛盾看破・緊急初動",
+      "first_person": "私",
+      "specialty": "副作用初動・数値確認",
+      "images": {
+        "normal": "assets/chars/sato_normal.webp",
+        "tense": "assets/chars/sato_tense.webp",
+        "smile": "assets/chars/sato_smile.webp"
+      }
+    },
+    {
+      "id": "takagi",
+      "name": "高木渉",
+      "role": "確認義務・地域連携実務",
+      "first_person": "僕",
+      "specialty": "疑義照会・実務手順",
+      "images": {
+        "normal": "assets/chars/takagi_normal.webp",
+        "tense": "assets/chars/takagi_tense.webp",
+        "smile": "assets/chars/takagi_smile.webp"
+      }
+    },
+    {
+      "id": "takaaki",
+      "name": "諸伏高明",
+      "role": "歴史文献・古典薬学考証官",
+      "first_person": "私",
+      "specialty": "生薬・漢方・薬学史の論理構造",
+      "images": {
+        "normal": "assets/chars/takaaki_normal.webp",
+        "tense": "assets/chars/takaaki_tense.webp",
+        "smile": "assets/chars/takaaki_smile.webp"
+      }
+    },
+    {
+      "id": "kansuke",
+      "name": "大和敢助",
+      "role": "地域医療・現場検証チーフ",
+      "first_person": "オレ",
+      "specialty": "実務・疑義照会・現場トラブル対応",
+      "images": {
+        "normal": "assets/chars/kansuke_normal.webp",
+        "tense": "assets/chars/kansuke_tense.webp",
+        "smile": "assets/chars/kansuke_smile.webp"
+      }
+    },
+    {
+      "id": "akai",
+      "name": "赤井秀一",
+      "role": "精密標的・PK/PD狙撃",
+      "first_person": "俺",
+      "specialty": "薬物動態・分子標的",
+      "images": {
+        "normal": "assets/chars/akai_normal.webp",
+        "tense": "assets/chars/akai_tense.webp",
+        "smile": "assets/chars/akai_smile.webp"
+      }
+    },
+    {
+      "id": "okiya",
+      "name": "沖矢昴",
+      "role": "大学院・製剤工学研究顧問",
+      "first_person": "私",
+      "specialty": "物理・製剤・構造解析",
+      "images": {
+        "normal": "assets/chars/okiya_normal.webp",
+        "tense": "assets/chars/okiya_tense.webp",
+        "smile": "assets/chars/okiya_smile.webp"
+      }
+    },
+    {
+      "id": "amuro",
+      "name": "安室透",
+      "role": "臨床実務・公衆衛生統制",
+      "first_person": "僕",
+      "specialty": "実務・衛生・危機統制",
+      "images": {
+        "normal": "assets/chars/amuro_normal.webp",
+        "tense": "assets/chars/amuro_tense.webp",
+        "smile": "assets/chars/amuro_smile.webp"
+      }
+    },
+    {
+      "id": "jodie",
+      "name": "ジョディ・スターリング",
+      "role": "国際薬事・FDA規制担当特派員",
+      "first_person": "私",
+      "specialty": "法規・国際承認・安全性情報",
+      "images": {
+        "normal": "assets/chars/jodie_normal.webp",
+        "tense": "assets/chars/jodie_tense.webp",
+        "smile": "assets/chars/jodie_smile.webp"
+      }
+    },
+    {
+      "id": "james",
+      "name": "ジェイムズ・ブラック",
+      "role": "国際臨床試験統括ディレクター",
+      "first_person": "私",
+      "specialty": "臨床試験・統計・疫学",
+      "images": {
+        "normal": "assets/chars/james_normal.webp",
+        "tense": "assets/chars/james_tense.webp",
+        "smile": "assets/chars/james_smile.webp"
+      }
+    },
+    {
+      "id": "vermouth",
+      "name": "ベルモット",
+      "role": "匿名情報提供者・偽造薬品監視",
+      "first_person": "私",
+      "specialty": "毒物・代謝・相互作用",
+      "images": {
+        "normal": "assets/chars/vermouth_normal.webp",
+        "tense": "assets/chars/vermouth_tense.webp",
+        "smile": "assets/chars/vermouth_smile.webp"
+      }
+    },
+    {
+      "id": "gin",
+      "name": "ジン",
+      "role": "闇市場・違法薬物ルート調査対象",
+      "first_person": "俺",
+      "specialty": "毒薬・劇薬・法規制の盲点",
+      "images": {
+        "normal": "assets/chars/gin_normal.webp",
+        "tense": "assets/chars/gin_tense.webp",
+        "smile": "assets/chars/gin_smile.webp"
+      }
+    },
+    {
+      "id": "chianti",
+      "name": "キャンティ",
+      "role": "一点狙い・禁忌事項スナイパー",
+      "first_person": "あたし",
+      "specialty": "併用禁忌・重篤副作用の即断",
+      "images": {
+        "normal": "assets/chars/chianti_normal.webp",
+        "tense": "assets/chars/chianti_tense.webp",
+        "smile": "assets/chars/chianti_smile.webp"
+      }
+    },
+    {
+      "id": "kir",
+      "name": "水無怜奈",
+      "role": "医療報道キャスター・潜入記者",
+      "first_person": "私",
+      "specialty": "医薬品情報・添付文書・リスク伝達",
+      "images": {
+        "normal": "assets/chars/kir_normal.webp",
+        "tense": "assets/chars/kir_tense.webp",
+        "smile": "assets/chars/kir_smile.webp"
+      }
+    },
+    {
+      "id": "araide",
+      "name": "新出智明",
+      "role": "臨床内科医・地域医療アドバイザー",
+      "first_person": "私",
+      "specialty": "病態・薬物治療・処方意図",
+      "images": {
+        "normal": "assets/chars/araide_normal.webp",
+        "tense": "assets/chars/araide_tense.webp",
+        "smile": "assets/chars/araide_smile.webp"
+      }
+    },
+    {
+      "id": "matsuda",
+      "name": "松田陣平",
+      "role": "危機管理・緊急処置タスクフォース",
+      "first_person": "俺",
+      "specialty": "救急薬学・中毒処置・解毒薬",
+      "images": {
+        "normal": "assets/chars/matsuda_normal.webp",
+        "tense": "assets/chars/matsuda_tense.webp",
+        "smile": "assets/chars/matsuda_smile.webp"
+      }
+    },
+    {
+      "id": "chihaya",
+      "name": "萩原千速",
+      "role": "迅速対応・災害医療ロジスティクス",
+      "first_person": "私",
+      "specialty": "災害薬事・緊急供給・衛生管理",
+      "images": {
+        "normal": "assets/chars/chihaya_normal.webp",
+        "tense": "assets/chars/chihaya_tense.webp",
+        "smile": "assets/chars/chihaya_smile.webp"
+      }
+    },
+    {
+      "id": "yui",
+      "name": "上原由衣",
+      "role": "地域連携・服薬フォロー担当",
+      "first_person": "私",
+      "specialty": "服薬指導・アドヒアランス・在宅医療",
+      "images": {
+        "normal": "assets/chars/yui_normal.webp",
+        "tense": "assets/chars/yui_tense.webp",
+        "smile": "assets/chars/yui_smile.webp"
+      }
+    },
+    {
+      "id": "shiratori",
+      "name": "白鳥任三郎",
+      "role": "薬事法規・行政監査官",
+      "first_person": "私",
+      "specialty": "薬機法・薬剤師法・制度改正",
+      "images": {
+        "normal": "assets/chars/shiratori_normal.webp",
+        "tense": "assets/chars/shiratori_tense.webp",
+        "smile": "assets/chars/shiratori_smile.webp"
+      }
+    },
+    {
+      "id": "chiba",
+      "name": "千葉和伸",
+      "role": "データアーカイブ・記録係",
+      "first_person": "僕",
+      "specialty": "衛生・統計・公衆衛生データ",
+      "images": {
+        "normal": "assets/chars/chiba_normal.webp",
+        "tense": "assets/chars/chiba_tense.webp",
+        "smile": "assets/chars/chiba_smile.webp"
+      }
+    },
+    {
+      "id": "shukichi",
+      "name": "羽田秀吉",
+      "role": "戦略思考・記憶術アドバイザー",
+      "first_person": "僕",
+      "specialty": "薬物動態計算・多段階推論",
+      "images": {
+        "normal": "assets/chars/shukichi_normal.webp",
+        "tense": "assets/chars/shukichi_tense.webp",
+        "smile": "assets/chars/shukichi_smile.webp"
+      }
+    },
+    {
+      "id": "kazami",
+      "name": "風見裕也",
+      "role": "実務統括・情報管理官",
+      "first_person": "私",
+      "specialty": "薬局管理・麻薬向精神薬・安全管理",
+      "images": {
+        "normal": "assets/chars/kazami_normal.webp",
+        "tense": "assets/chars/kazami_tense.webp",
+        "smile": "assets/chars/kazami_smile.webp"
+      }
+    },
+    {
+      "id": "shinichi",
+      "name": "工藤新一",
+      "role": "高校生探偵・推理統括",
+      "first_person": "オレ",
+      "specialty": "全科目横断・因果推理",
+      "images": {
+        "normal": "assets/chars/shinichi_normal.webp",
+        "tense": "assets/chars/shinichi_tense.webp",
+        "smile": "assets/chars/shinichi_smile.webp"
+      }
+    },
+    {
+      "id": "kid",
+      "name": "怪盗キッド",
+      "role": "怪盗・盲点と裏側の案内人",
+      "first_person": "オレ",
+      "specialty": "法規の盲点・偽造とすり替えの見破り",
+      "images": {
+        "normal": "assets/chars/kid_normal.webp",
+        "tense": "assets/chars/kid_tense.webp",
+        "smile": "assets/chars/kid_smile.webp"
+      }
+    }
+  ]
+}
