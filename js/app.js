@@ -33,7 +33,7 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=5`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=6`; }
 /* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
 const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
@@ -58,6 +58,103 @@ function showScreen(id) {
   stopAuto();
 }
 
+/* ============ テキストのページ分け（実測） ============ */
+let measureEl = null;
+function textFits(text, narration) {
+  const body = $("#textBody"), box = $("#textBox");
+  if (!body || !box || body.clientHeight === 0) return null; // 測れないときは null
+  if (!measureEl) {
+    measureEl = document.createElement("p");
+    measureEl.className = "text-body";
+    measureEl.setAttribute("aria-hidden", "true");
+    measureEl.style.cssText = "position:absolute;left:0;top:0;height:auto;visibility:hidden;pointer-events:none;overflow:hidden";
+    box.appendChild(measureEl);
+  }
+  measureEl.classList.toggle("narration", !!narration);
+  measureEl.style.width = body.clientWidth + "px";
+  measureEl.textContent = text;
+  return measureEl.scrollHeight <= body.clientHeight + 1;
+}
+function splitUnits(text, pattern) {
+  return text.match(pattern) || [text];
+}
+function paginateText(text, narration) {
+  if (!text) return [text];
+  const fits = (t) => textFits(t, narration);
+  const whole = fits(text);
+  if (whole === true) return [text];
+  if (whole === null) {
+    /* 測れない環境では保守的な文字数で、文の切れ目で分ける */
+    const limit = window.innerWidth <= 900 ? 44 : 96;
+    if (text.length <= limit) return [text];
+    const parts = splitUnits(text, /[^。！？\n]+[。！？]+[」』）)]*|[^。！？\n]+/g);
+    const out = []; let c = "";
+    parts.forEach(p => {
+      if (c && (c + p).length > limit) { out.push(c); c = p; } else c += p;
+      while (c.length > limit) { out.push(c.slice(0, limit)); c = c.slice(limit); }
+    });
+    if (c) out.push(c);
+    return out;
+  }
+  const sentences = splitUnits(text, /[^。！？\n]+[。！？]+[」』）)]*|[^。！？\n]+/g);
+  const chunks = [];
+  let cur = "";
+  const flush = () => { if (cur) { chunks.push(cur); cur = ""; } };
+  const addUnit = (unit) => {
+    if (fits(cur + unit) !== false) { cur += unit; return; }
+    if (cur && !/[。！？、，・：；）」』はがをにへとでもやの]$/.test(cur)) {
+      /* 単語の途中で切れないよう、助詞や読点の後で早めに改ページできないか探す */
+      for (let i = Math.max(1, cur.length - 16); i < cur.length; i++) {
+        if (!/[、，・はがをにへとでもやの：；）」』]/.test(cur[i - 1])) continue;
+        const head = cur.slice(0, i), tail = cur.slice(i);
+        if (fits(head) !== false && fits(tail + unit) !== false) {
+          chunks.push(head); cur = tail + unit; return;
+        }
+      }
+    }
+    flush();
+    if (fits(unit) !== false) { cur = unit; return; }
+    /* 1文が収まらない場合は読点などの切れ目で分ける */
+    const clauses = splitUnits(unit, /[^、，；：・]+[、，；：・]?/g);
+    if (clauses.length > 1) { clauses.forEach(addUnit); return; }
+    /* 読点も無い長文は単語の切れ目で分ける */
+    if (window.Intl && Intl.Segmenter) {
+      const words = [...new Intl.Segmenter("ja", { granularity: "word" }).segment(unit)].map(s => s.segment);
+      if (words.length > 1) { words.forEach(addUnit); return; }
+    }
+    /* それでも収まらない場合は、収まる最大の長さで分ける（助詞・記号の後を優先） */
+    let rest = unit;
+    while (rest && fits(rest) === false) {
+      let lo = 1, hi = rest.length;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        if (fits(rest.slice(0, mid)) !== false) lo = mid; else hi = mid - 1;
+      }
+      let cut = lo;
+      const tail = rest.slice(Math.max(0, cut - 12), cut);
+      const m = tail.match(/.*[、，・はがをにへとでもやの：；）」』]/);
+      if (m && m[0].length >= 4) cut = cut - tail.length + m[0].length;
+      chunks.push(rest.slice(0, cut));
+      rest = rest.slice(cut);
+    }
+    cur = rest;
+  };
+  sentences.forEach(addUnit);
+  flush();
+  return chunks.length ? chunks : [text];
+}
+/* 表示後にまだ溢れる場合（画面回転・文字サイズ変更）の安全策として文字を少し縮める */
+function fitTextBody() {
+  const body = $("#textBody");
+  if (!body) return;
+  body.style.fontSize = "";
+  let scale = 1;
+  while (body.scrollHeight > body.clientHeight + 1 && scale > 0.78) {
+    scale -= 0.04;
+    body.style.fontSize = scale + "em";
+  }
+}
+
 /* ============ シナリオ構築 ============ */
 function buildChapter(ci) {
   const era = GAME_DATA.eras[ci];
@@ -67,30 +164,11 @@ function buildChapter(ci) {
   const steps = [];
   let n = 0;
   const add = (s) => { s.id = "s" + (n++); steps.push(s); return s; };
-  /* 長い文章は文の切れ目でページ分けし、テキストボックスに収める */
-  const splitText = (text) => {
-    const limit = window.innerWidth <= 900 ? 64 : 118;
-    if (!text || text.length <= limit) return [text];
-    const parts = text.match(/[^。！？]+[。！？]?/g) || [text];
-    const chunks = []; let cur = "";
-    const pushLong = (part) => {
-      const clauses = part.match(/[^、]+、?/g) || [part];
-      clauses.forEach(cl => {
-        if (cur && (cur + cl).length > limit) { chunks.push(cur); cur = cl; }
-        else cur += cl;
-        while (cur.length > limit + 18) { chunks.push(cur.slice(0, limit)); cur = cur.slice(limit); }
-      });
-    };
-    parts.forEach(part => {
-      if (part.length > limit) { const combined = cur + part; cur = ""; pushLong(combined); }
-      else if (cur && (cur + part).length > limit) { chunks.push(cur); cur = part; }
-      else cur += part;
-    });
-    if (cur) chunks.push(cur);
-    return chunks.length ? chunks : [text];
-  };
+  /* 長い文章は、テキストボックスの実寸で測って文の切れ目でページ分けする。
+     文字数だけの目安では、画面の高さや文字サイズ設定で末尾が見切れるため。 */
+  const splitText = (text, speaker) => paginateText(text, !speaker);
   const line = (o) => {
-    const chunks = splitText(o.text);
+    const chunks = splitText(o.text, o.speaker);
     let first = null;
     chunks.forEach((chunk, i) => {
       const step = Object.assign({}, o, { type: "line", text: chunk });
@@ -161,6 +239,7 @@ function buildChapter(ci) {
 
 /* ============ ゲーム進行 ============ */
 function startChapter(ci, epStart) {
+  showScreen("screenGame"); /* テキストボックスの実寸を測れる状態にしてから組み立てる */
   const built = buildChapter(ci);
   G = {
     ci, era: built.era, steps: built.steps, byId: built.byId,
@@ -172,7 +251,6 @@ function startChapter(ci, epStart) {
     const target = built.steps.find(s => s.ep === epStart && s.card);
     if (target) G.stepId = target.id;
   }
-  showScreen("screenGame");
   renderStep(true);
   saveAuto();
 }
@@ -233,6 +311,8 @@ function renderLine(s) {
   const body = $("#textBody");
   body.classList.toggle("narration", !s.speaker);
   fullText = s.text;
+  body.textContent = s.text;
+  fitTextBody();
   typeText(s.text);
   if (!s._logged) {
     s._logged = true;
@@ -424,6 +504,7 @@ function snapshot() {
 function saveAuto() { if (G) store.set("pa_auto", snapshot()); }
 function restore(snap) {
   mode = snap.mode || mode; syncModeUI();
+  showScreen("screenGame"); /* 実寸を測れる状態にしてから組み立てる */
   const built = buildChapter(snap.ci);
   G = { ci: snap.ci, era: built.era, steps: built.steps, byId: built.byId, stepId: snap.stepId,
     history: snap.history || [], log: snap.log || [], gauges: snap.gauges, score: snap.score,
@@ -508,7 +589,10 @@ function openSettings() {
   });
 }
 function saveSettings() { store.set("pa_settings", settings); }
-function applyFont() { document.documentElement.style.setProperty("--text-size", (settings.fontSize / 100) + "rem"); }
+function applyFont() {
+  document.documentElement.style.setProperty("--font-scale", settings.fontSize / 100);
+  fitTextBody();
+}
 
 /* ============ 章選択・登場人物 ============ */
 function buildChapters() {
@@ -631,5 +715,10 @@ function init() {
   $("#btnNextChapter").addEventListener("click", () => startChapter(Math.min(7, G.ci + 1), 0));
   $("#btnResultChapters").addEventListener("click", () => { buildChapters(); showScreen("screenChapters"); });
   $("#btnResultTitle").addEventListener("click", () => showScreen("screenTitle"));
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(fitTextBody, 120);
+  });
 }
 document.addEventListener("DOMContentLoaded", init);

@@ -16,7 +16,9 @@
   --panel-soft:rgba(16,20,31,.72);
   --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
   --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
-  --text-size:1.08rem;
+  --text-base:.97rem;
+  --font-scale:1.12;
+  --text-size:calc(var(--text-base) * var(--font-scale));
   --ease-out:cubic-bezier(.22,1,.36,1);
   --ease-spring:cubic-bezier(.34,1.25,.64,1);
   --textbox-h:clamp(164px,22dvh,198px);
@@ -229,8 +231,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
 }
 @keyframes plateIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .text-body{
-  font-size:var(--text-size);line-height:1.92;letter-spacing:.04em;white-space:pre-wrap;
-  height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-right:14px;
+  font-size:var(--text-size);line-height:1.85;letter-spacing:.04em;white-space:pre-wrap;
+  height:100%;overflow:hidden;padding-right:14px;
 }
 .text-body::-webkit-scrollbar{display:none}
 .text-body.narration{color:#e9dfc6;font-family:var(--serif);letter-spacing:.06em}
@@ -386,7 +388,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
-  :root{--text-size:1.01rem;--textbox-h:clamp(168px,24dvh,208px)}
+  :root{--text-base:.92rem;--textbox-h:clamp(176px,26dvh,224px)}
   .title-inner{justify-content:center}
   .menu-btn.primary::before{left:0}
   .page-head{gap:9px;padding-left:calc(12px + var(--safe-l));padding-right:calc(12px + var(--safe-r))}
