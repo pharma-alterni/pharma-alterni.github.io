@@ -239,7 +239,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
 .next-mark{position:absolute;right:24px;bottom:13px;color:var(--gold-bright);font-size:.8rem;animation:bob 1.15s ease-in-out infinite;transition:opacity .2s ease}
 @keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(4px);opacity:1}}
 .choice-layer{
-  position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;
   background:rgba(4,6,10,.56);padding:calc(84px + var(--safe-t)) 16px calc(92px + var(--safe-b));
   overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
@@ -416,7 +416,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
   .text-box{width:calc(100vw - 20px);padding:27px 21px 32px;bottom:calc(12px + var(--safe-b))}
   .name-plate{left:18px;font-size:.94rem;padding:6px 16px 6px 13px}
   .help-btn{right:calc(12px + var(--safe-r));bottom:calc(var(--textbox-h) + 20px + var(--safe-b));min-height:46px;padding:9px 18px 9px 22px;font-size:.88rem}
-  .choice-layer{padding-top:calc(122px + var(--safe-t));padding-bottom:calc(86px + var(--safe-b));gap:14px;justify-content:center}
+  .choice-layer{padding-top:calc(122px + var(--safe-t));padding-bottom:calc(86px + var(--safe-b));gap:14px;justify-content:safe center}
   #screenGame.choice-open .help-btn{top:calc(118px + var(--safe-t));right:calc(12px + var(--safe-r))}
   .choice-btn{font-size:.94rem;padding:13px 17px 13px 58px;min-height:54px}
   .help-grid{grid-template-columns:1fr}
@@ -470,4 +470,11 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
 @media (prefers-contrast:more){
   :root{--ink-dim:#ddd2b8;--ink-faint:#c9bda0;--line:rgba(233,208,155,.75);--line-soft:rgba(233,208,155,.45)}
   .text-box,.choice-btn,.modal-panel{background:#07090f}
+}
+
+/* 背の低い画面では選択肢を詰めて全て見えるようにする */
+@media (max-height:720px){
+  .choice-layer{padding-top:calc(96px + var(--safe-t));padding-bottom:calc(24px + var(--safe-b));gap:10px}
+  .choice-btn{min-height:48px;padding:10px 16px 10px 54px;font-size:.92rem;line-height:1.55}
+  .choice-list{gap:8px}
 }

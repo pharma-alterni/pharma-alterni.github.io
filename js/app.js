@@ -14,7 +14,7 @@ const HAIBARA_INTRO = ["いい？", "覚えておいて。", "ここが要点よ
 const CHAPTER_FRAME = [
   { open:"1928年、ロンドン。偶然の発見が、感染症と戦う人類の切り札になる——その始まりの培養皿が、いま目の前にある。", close:"アオカビの小さな阻止円から始まった物語は、抗菌薬の時代を切り開いた。だが、耐性菌との戦いは今も続いている。" },
   { open:"1961年。薬は人を救うはずだった。その信頼が崩れたとき、社会は薬とどう向き合うのかを問われた。", close:"悲劇を繰り返さないための仕組みが、少しずつ形になった。安全は、祈りではなく制度で守るものになった。" },
-  { open:"1973年、東京。約6,000株のカビとの格闘の先に、心臓と血管を守る薬の種が眠っていた。", close:"コレステロールを下げる薬は、世界の循環器医療を変えた。効く薬ほど、使い分けと見守りが要る。" },
+  { open:"1973年、東京。約6,000株のカビを探索し続けた先に、心臓と血管を守る薬の種が眠っていた。", close:"コレステロールを下げる薬は、世界の循環器医療を変えた。効く薬ほど、使い分けと見守りが要る。" },
   { open:"1998年。がんの原因を分子のレベルで狙い撃つ時代が、静かに幕を開けようとしていた。", close:"標的を定めて撃つ医療は、耐性と副作用という新しい宿題を残しながらも、確かに前へ進んだ。" },
   { open:"1897年、ドイツ。一つの化学反応が、痛みと熱に苦しむ人々の日常を変えていく。", close:"アスピリンから始まった合成と製剤の工夫は、現代のDDSへと受け継がれている。" },
   { open:"2015年、日本。長寿の国で、薬は暮らしのすぐそばにある。だからこそ、薬剤師の目が要る。", close:"地域で人を支える医療は、一人ひとりの暮らしを見ることから始まる。その中心に、薬剤師がいる。" },
@@ -33,7 +33,7 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=6`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=7`; }
 /* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
 const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
@@ -221,7 +221,7 @@ function buildChapter(ci) {
   });
 
   line({ bg: era.bg_map.success[0], chars: [], speaker: null, text: frame.close });
-  line({ bg: "bg_020", chars: [{ id: "conan", expr: "smile", pos: "left" }, { id: "haibara", expr: "smile", pos: "right" }], speaker: "conan", text: "この時代の真実は、つかめたな。次の時代でも、薬の裏側を見抜いていこうぜ。" });
+  line({ bg: "bg_020", chars: [{ id: "conan", expr: "smile", pos: "left" }, { id: "haibara", expr: "smile", pos: "right" }], speaker: "conan", text: "この時代の真実はつかめたな。次の時代でも、薬の裏側を見抜いていこうぜ。" });
   add({ type: "end", bg: "bg_020" });
 
   /* next接続: choiceの各分岐末尾を次のchoice直前ステップへ */
@@ -370,6 +370,13 @@ function renderChoice(s) {
   $("#choiceLead").innerHTML =
     `<span class="choice-crisis">${esc(s.turn.crisis.replace(/^第\d+局\s*/, ""))}</span>` +
     `<span class="choice-ask">どうする？</span>`;
+  if (!s._shuffled) { /* 不正解の位置が固定されないよう一度だけ並び替える */
+    for (let i = s.options.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [s.options[i], s.options[j]] = [s.options[j], s.options[i]];
+    }
+    s._shuffled = true;
+  }
   const list = $("#choiceList"); list.innerHTML = "";
   s.options.forEach((o, i) => {
     const b = document.createElement("button");
