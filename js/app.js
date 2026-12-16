@@ -31,7 +31,20 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=3`; }
+/* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
+const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
+  '<rect width="600" height="800" fill="#2b3240"/>' +
+  '<circle cx="300" cy="300" r="120" fill="#454f61"/>' +
+  '<path d="M110 800c0-150 85-230 190-230s190 80 190 230z" fill="#454f61"/></svg>');
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (img && img.tagName === "IMG" && /assets\/chars\//.test(img.getAttribute("src") || "") && !img.dataset.fallback) {
+    img.dataset.fallback = "1";
+    img.src = CHAR_FALLBACK;
+  }
+}, true);
 function bgImg(id) { return GAME_DATA.bg[id] ? GAME_DATA.bg[id].file : `assets/bg/${id}.webp`; }
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function toast(msg) {
@@ -159,7 +172,7 @@ function renderTachie(s) {
   const el = map.center;
   const img = el.querySelector("img");
   const src = charImg(c.id, c.expr);
-  if (img.getAttribute("src") !== src) img.src = src;
+  if (img.getAttribute("src") !== src) { delete img.dataset.fallback; img.src = src; }
   img.alt = CHAR[c.id].name;
   el.classList.add("show", "speaking");
 }
