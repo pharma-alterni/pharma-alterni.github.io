@@ -1,12 +1,12 @@
 {
   "project": "薬学時報 PHARMA ALTERNI",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "architecture": "novel_game_separated_files",
   "image_loader_fallback_order": [
     ".webp",
     "darkroom_fallback"
   ],
-  "total_bg_images": 100,
+  "total_bg_images": 199,
   "generated_count": 100,
   "character_cast_source_zip": "コナンキャラ画像_高画質3表情版（35名・105枚）＋追加5名（15枚）＋ウォッカ（3枚）",
   "total_characters": 41,
@@ -1394,5 +1394,7 @@
         "smile": "assets/chars/kid_smile.webp"
       }
     }
-  ]
+  ],
+  "pending_bg_images": 99,
+  "positioning": "薬学生向けに薬学の転換点を学ぶ教材（全17章85話）"
 }
