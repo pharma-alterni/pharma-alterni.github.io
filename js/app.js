@@ -33,7 +33,7 @@ let mode = store.get("pa_mode", "story");
 let G = null; // game state
 let typeTimer = null, autoTimer = null, typing = false, fullText = "";
 
-function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=7`; }
+function charImg(id, expr) { return `assets/chars/${id}_${expr || "normal"}.webp?v=8`; }
 /* 画像がまだ届いていない人物は、壊れた表示にせずシルエットで出す */
 const CHAR_FALLBACK = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">' +
@@ -629,6 +629,7 @@ function buildChapters() {
   }));
 }
 function buildCast() {
+  $("#castCount").textContent = `全${GAME_DATA.characters.length}名`;
   $("#castGrid").innerHTML = GAME_DATA.characters.map((c, i) => `
     <div class="cast-card" style="--i:${Math.min(i, 14)}">
       <span class="cast-no">No.${String(i + 1).padStart(2, "0")}</span>
@@ -641,6 +642,45 @@ function buildCast() {
         <p class="cast-spec">専門：${esc(c.specialty)}</p>
       </div>
     </div>`).join("");
+}
+/* 博士の資料：阿笠博士の紹介と、章ごとの資料・参謀の助言 */
+function buildAgasa() {
+  const a = CHAR.agasa;
+  const hero = `
+    <div class="cast-card agasa-hero" style="--i:0">
+      <img class="cast-face" src="${charImg("agasa", "normal")}" alt="${esc(a.name)}">
+      <div>
+        <h3>${esc(a.name)}</h3>
+        <p class="cast-org">${esc(a.org)}</p>
+        <p class="cast-role">${esc(a.role)}</p>
+        <p class="cast-bio">${esc(a.bio)}</p>
+        <p class="agasa-note">「${esc(a.greeting)}」</p>
+        <p class="cast-spec">専門：${esc(a.specialty)}</p>
+      </div>
+    </div>`;
+  const cards = GAME_DATA.eras.map((era, ci) => {
+    const hints = (era.advisor_hints && era.advisor_hints.agasa) || [];
+    return `
+    <div class="cast-card" style="--i:${Math.min(ci + 1, 14)}">
+      <div>
+        <h3>${CHAPTER_NUM[ci]}　${esc(era.year)} ${esc(era.location)}</h3>
+        <p class="cast-role">${esc(era.title)}</p>
+        <p class="cast-bio">${esc(era.opening_exam_note)}</p>
+        <p class="agasa-note"><b>赤ペン</b>　${esc(era.opening_red)}</p>
+        <p class="agasa-note"><b>青ペン</b>　${esc(era.opening_blue)}</p>
+        ${hints.map(h => `<p class="agasa-note"><b>博士の助言</b>　${esc(h)}</p>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+  $("#agasaGrid").innerHTML = hero + cards;
+}
+function setCastTab(agasa) {
+  $("#tabCast").classList.toggle("on", !agasa);
+  $("#tabAgasa").classList.toggle("on", agasa);
+  $("#tabCast").setAttribute("aria-selected", String(!agasa));
+  $("#tabAgasa").setAttribute("aria-selected", String(agasa));
+  $("#castGrid").classList.toggle("hidden", agasa);
+  $("#agasaGrid").classList.toggle("hidden", !agasa);
 }
 
 /* ============ オート・スキップ ============ */
@@ -683,7 +723,9 @@ function syncModeUI() {
   $("#modeDesc").textContent = MODES[mode];
 }
 function init() {
-  applyFont(); syncModeUI(); buildChapters(); buildCast();
+  applyFont(); syncModeUI(); buildChapters(); buildCast(); buildAgasa();
+  $("#tabCast").addEventListener("click", () => setCastTab(false));
+  $("#tabAgasa").addEventListener("click", () => setCastTab(true));
   document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
     mode = b.dataset.mode; store.set("pa_mode", mode); syncModeUI();
   }));

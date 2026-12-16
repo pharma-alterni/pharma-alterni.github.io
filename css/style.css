@@ -159,6 +159,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
 .cast-role{color:var(--gold-bright);font-size:.85rem;margin-bottom:7px;letter-spacing:.03em}
 .cast-bio{color:var(--ink-dim);font-size:.84rem;line-height:1.75}
 .cast-spec{margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft);color:var(--ink-faint);font-size:.74rem;letter-spacing:.06em;line-height:1.6}
+.cast-tabs{position:relative;z-index:3;display:flex;gap:8px;justify-content:center;padding:12px 14px 2px}
+.cast-tab{min-height:44px;padding:8px 22px;border:1px solid var(--line);border-radius:999px;background:rgba(16,20,31,.72);color:var(--ink-dim);font-size:.9rem;letter-spacing:.14em;transition:transform .1s var(--ease-out),background .18s,color .18s}
+.cast-tab:active{transform:scale(.96)}
+.cast-tab.on{background:var(--paper);color:#17130c;font-weight:700;border-color:var(--paper)}
+#screenCast .cast-grid{height:calc(100% - 130px)}
+.agasa-grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.agasa-hero{grid-column:1/-1}
+.agasa-note{margin-top:9px;color:var(--ink-dim);font-size:.84rem;line-height:1.75}
+.agasa-note b{color:var(--gold-bright);font-weight:700}
+@media (max-width:900px){
+  #screenCast .cast-grid{height:calc(100% - 126px)}
+  .agasa-grid{grid-template-columns:1fr}
+  .cast-tab{padding:8px 18px}
+}
 
 /* ---------- game stage ---------- */
 .stage-bg{position:absolute;inset:0;background-size:cover;background-position:center}

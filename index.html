@@ -6,7 +6,7 @@
 <title>薬学時報 PHARMA ALTERNI</title>
 <meta name="description" content="薬学の歴史を巡る物語。参謀たちとともに、薬の真実を追う。">
 <meta name="theme-color" content="#07090f">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <div id="app">
@@ -52,9 +52,14 @@
     <header class="page-head">
       <button type="button" class="head-btn" data-back="title">← タイトルへ</button>
       <div class="page-head-title"><span class="head-kicker">CAST</span><h2>登場人物</h2></div>
-      <span class="head-note"></span>
+      <span class="head-note" id="castCount"></span>
     </header>
+    <div class="cast-tabs" role="tablist" aria-label="登場人物と博士の資料">
+      <button type="button" class="cast-tab on" id="tabCast" role="tab" aria-selected="true">登場人物</button>
+      <button type="button" class="cast-tab" id="tabAgasa" role="tab" aria-selected="false">博士の資料</button>
+    </div>
     <div class="cast-grid" id="castGrid"></div>
+    <div class="cast-grid agasa-grid hidden" id="agasaGrid"></div>
   </section>
 
   <section id="screenGame" class="screen">
@@ -142,7 +147,7 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 </div>
-<script src="js/data.js?v=7"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
 </body>
 </html>
