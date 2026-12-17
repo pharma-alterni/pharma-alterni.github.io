@@ -2,9 +2,9 @@
 const $ = (s) => document.querySelector(s);
 const CHAR = Object.fromEntries(GAME_DATA.characters.map(c => [c.id, c]));
 const MODES = {
-  story: "物語モード：助け舟を使いながら読み進めます。",
-  study: "学習モード：助け舟なし。知識確認と解説で確かめます。",
-  exercise: "演習モード：助け舟あり。判断の正確さで評価します。"
+  story: "物語モード　助け舟を使いながら読み進めます。",
+  study: "学習モード　助け舟なし。知識確認と解説で確かめます。",
+  exercise: "演習モード　助け舟あり。判断の正確さで評価します。"
 };
 const CHAPTER_NUM = ["第一章", "第二章", "第三章", "第四章", "第五章", "第六章", "第七章", "第八章", "第九章", "第十章", "第十一章", "第十二章", "第十三章", "第十四章", "第十五章", "第十六章", "最終章"];
 const EP_NUM = ["第一話","第二話","第三話","第四話","第五話"];
@@ -205,7 +205,7 @@ function buildChapter(ci) {
     const a1 = adv[ei % adv.length], a2 = adv[(ei + 2) % adv.length];
     const epBg = eraBgs[1 + ei * 2] || era.main_bg;
     const epBg2 = eraBgs[2 + ei * 2] || epBg;
-    line({ bg: epBg, chars: [], speaker: null, ep: ei, text: `${EP_NUM[ei]}「${turn.crisis.replace(/^第\d+局\s*/, "")}」`, card: { kicker: CHAPTER_NUM[ci] + "　" + EP_NUM[ei], title: turn.crisis.replace(/^第\d+局\s*/, ""), sub: "科目：" + turn.subjects.join("・") } });
+    line({ bg: epBg, chars: [], speaker: null, ep: ei, text: `${EP_NUM[ei]}「${turn.crisis.replace(/^第\d+局\s*/, "")}」`, card: { kicker: CHAPTER_NUM[ci] + "　" + EP_NUM[ei], title: turn.crisis.replace(/^第\d+局\s*/, ""), sub: "科目　" + turn.subjects.join("・") } });
     line({ bg: epBg, chars: pair(a1, a2, "tense", "normal"), speaker: a1, ep: ei, text: (CHAR[a1].quote_tense || "状況は待ってくれない。判断を急ごう。") });
     line({ bg: epBg2, chars: pair(a1, a2, "normal", "tense"), speaker: a2, ep: ei, text: turn.prompt_hint });
     const choice = add({ type: "choice", bg: epBg2, chars: pair(a1, a2, "tense", "tense"), ep: ei, turn, lead: "どうする？" });
@@ -401,7 +401,7 @@ function renderChoice(s) {
 }
 function chooseOption(s, o) {
   stopAuto();
-  G.log.push({ speaker: null, text: "選択：" + o.label });
+  G.log.push({ speaker: null, text: "選択　" + o.label });
   G.history.push(G.stepId);
   G.stepId = o.next;
   const ns = curStep();
@@ -556,7 +556,6 @@ function openSaveLoad(kind) {
 function openGameMenu() {
   openModal("メニュー", `
     <div class="game-menu-list">
-      <button type="button" class="menu-btn" data-gm="materials"><span class="menu-label">博士の資料</span><span class="menu-en">ARCHIVE</span></button>
       <button type="button" class="menu-btn" data-gm="log"><span class="menu-label">ログ</span><span class="menu-en">LOG</span></button>
       <button type="button" class="menu-btn" data-gm="auto"><span class="menu-label">オート${G && G.auto ? "（再生中）" : ""}</span><span class="menu-en">AUTO</span></button>
       <button type="button" class="menu-btn" data-gm="skip"><span class="menu-label">スキップ</span><span class="menu-en">SKIP</span></button>
@@ -566,8 +565,7 @@ function openGameMenu() {
     </div>`);
   document.querySelectorAll("[data-gm]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.gm;
-    if (k === "materials") openMaterials();
-    else if (k === "log") openLog();
+    if (k === "log") openLog();
     else if (k === "auto") { closeModal(); toggleAuto(); }
     else if (k === "skip") { closeModal(); skipRead(); }
     else if (k === "save") openSaveLoad("save");
@@ -670,7 +668,7 @@ function buildCast() {
         <p class="cast-org">${esc(c.org)}</p>
         <p class="cast-role">${esc(c.role)}</p>
         <p class="cast-bio">${esc(c.bio)}</p>
-        <p class="cast-spec">専門：${esc(c.specialty)}</p>
+        <p class="cast-spec">専門　${esc(c.specialty)}</p>
       </div>
     </div>`).join("");
 }
@@ -686,7 +684,7 @@ function buildAgasa() {
         <p class="cast-role">${esc(a.role)}</p>
         <p class="cast-bio">${esc(a.bio)}</p>
         <p class="agasa-note">「${esc(a.greeting)}」</p>
-        <p class="cast-spec">専門：${esc(a.specialty)}</p>
+        <p class="cast-spec">専門　${esc(a.specialty)}</p>
       </div>
     </div>`;
   const cards = GAME_DATA.eras.map((era, ci) => {

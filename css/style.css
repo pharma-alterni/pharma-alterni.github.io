@@ -416,11 +416,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold-brigh
   .chapter-item .thumb{height:138px}
   .cast-card{padding:13px;gap:13px}
   .cast-face{width:82px;height:112px}
+  .game-head{gap:6px;padding-left:calc(8px + var(--safe-l));padding-right:calc(8px + var(--safe-r))}
   .game-head-title{display:none}
   .game-head-right{display:none}
-  .game-head-left{flex-shrink:0}
+  .game-head-left{gap:6px;flex-shrink:1;min-width:0}
   .game-menu-btn{display:inline-flex;margin-left:auto}
   .head-btn{padding:8px 13px;font-size:.82rem}
+  .game-head .head-btn{padding:8px 10px;font-size:.78rem;letter-spacing:.02em}
   .gauge-bar{
     top:calc(66px + var(--safe-t));left:calc(10px + var(--safe-l));right:calc(10px + var(--safe-r));
     flex-direction:row;justify-content:space-between;gap:8px;padding:8px 11px;
